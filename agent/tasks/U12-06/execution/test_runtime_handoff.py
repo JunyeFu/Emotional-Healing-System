@@ -33,13 +33,28 @@ def test_original_candidate_manifest_preserves_input_identity():
         assert hashlib.sha256((archive / item['path']).read_bytes()).hexdigest() == item['byte_sha256']
 
 
-def test_all_claimed_package_bytes_and_identity_unchanged():
+def test_claimed_input_bytes_and_recorded_design_supplement_preserved():
     sources = read(TASK / 'inputs/sources.json')
-    for path in DISPATCH.rglob('*'):
-        if path.is_file():
-            previous = git_bytes(ROOT, sources['frozen_dispatch_baseline_commit'], path.relative_to(ROOT).as_posix())
-            assert path.read_bytes() == previous or path.read_bytes().replace(b'\r\n', b'\n') == previous
     manifest = read(DISPATCH / 'package_manifest.json')
+    original = json.loads(git_bytes(ROOT, sources['frozen_dispatch_baseline_commit'],
+                                   (DISPATCH / 'package_manifest.json').relative_to(ROOT).as_posix()))
+    assert manifest['source_files'] == original['source_files']
+    for item in original['source_files']:
+        path = DISPATCH / item['package_path']
+        previous = git_bytes(ROOT, sources['frozen_dispatch_baseline_commit'], path.relative_to(ROOT).as_posix())
+        assert path.read_bytes() == previous or path.read_bytes().replace(b'\r\n', b'\n') == previous
+    # The recorded Oct-08 migration updates the wrapper and adds a separate
+    # design supplement; neither replaces the original twelve input snapshots.
+    impact = read(GOV / 'audit_upgrade/input_impacts/U12-06_design-baseline-20261008.json')
+    assert impact['disposition'] == 'ADDITIVE_DESIGN_UPDATE_ORIGINAL_CLAIM_INPUT_RETAINED'
+    assert impact['retained_input_snapshot_id'] == sources['frozen_input_snapshot_id']
+    assert impact['candidate_identity'] == sources['frozen_candidate_identity']
+    snapshot_hash = runpy.run_path(str(GOV / '14_validate_ready_task_packages.py'))['sha256']
+    assert manifest['design_updates']
+    for item in manifest['design_updates']:
+        assert item['package_path'].startswith('design_updates/')
+        assert snapshot_hash(DISPATCH / item['package_path']) == item['sha256']
+    assert manifest['current_scope_acceptance'] == 'PENDING_NOT_INHERITED_FROM_ORIGINAL_REVIEW'
     assert manifest['input_snapshot_id'] == sources['frozen_input_snapshot_id']
     assert manifest['candidate_identity'] == sources['frozen_candidate_identity']
 

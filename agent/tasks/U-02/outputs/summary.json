@@ -1,8 +1,8 @@
 {
   "task_id": "U-02",
   "title": "U-02 固定与原生自适应呈现适配 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "U-02注册状态DONE仅保留原范围。当前任务更新为固定与原生自适应呈现适配；处理类型REVISE_FOR_NEW_BASELINE。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "U-02原DONE与签收仅覆盖原范围。本批增加A目标Storm粒子层实际离屏与同机QPC候选证据；固定A/原生B整包、其他天气及真实联合呈现和独立签收仍待。",
   "historical_acceptance": {
     "reviewer": "傅钧烨",
     "date": "2026-09-21 +08:00",
@@ -32,7 +32,8 @@
         "A/B信息载体表",
         "信号不可用故事板",
         "ODES-20261008设计交付：呈现已有效下发的G与真实X，主运动和装饰延迟分开，禁止本地擅改控制；设计文件和示意已交付，真实执行及独立复核仍待完成。",
-        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：presentation_latency、cumulative_rule；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。"
+        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：presentation_latency、cumulative_rule；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。",
+        "第21批新增A目标粒子投影/绘制与显式同机QPC开发连接；只验证Storm离屏，未实现B原生天气。"
       ]
     },
     {
@@ -50,7 +51,8 @@
       "heading": "验证与结果",
       "paragraphs": [
         "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。",
+        "第21批Storm合成计划驱动实际相机粒子绘制，61项检查通过；A不读X，B抽象圈排除。直接QPC位于Python调用区间，Unity Stopwatch起点不一致已避开；不是延迟/跨设备校准或联合TCP验收。"
       ]
     },
     {
@@ -70,7 +72,8 @@
       "heading": "上下游交接",
       "paragraphs": [
         "原依赖：F-03、F-05、V-03；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：A/B信息载体表；信号不可用故事板；输入隔离验收清单"
+        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：A/B信息载体表；信号不可用故事板；输入隔离验收清单",
+        "第21批A目标层/同机QPC候选交接见U-02限定记录；下一项为真实2.5TCP、目标相机与回执同次运行，再接B原生天气、可靠X/G及TD。离屏像素不转为有效G/整周期/真人验收，领取输入及原签收保持。"
       ]
     },
     {
@@ -85,7 +88,8 @@
       "paragraphs": [
         "新修订状态：ORIGINAL_DONE_NEW_SCOPE_REQUIRES_REVIEW",
         "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。"
-      ]
+      ],
+      "keep_together": true
     },
     {
       "heading": "审阅来源",
@@ -129,6 +133,13 @@
       "id": "U-02-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "固定与原生自适应呈现适配；新业务证据未由文档刷新取得。"
+    },
+    {
+      "id": "U02-TARGET-20261106",
+      "status": "OFFSCREEN_A_TARGET_VERIFIED_INTEGRATED_PRESENTATION_PENDING",
+      "description": "A目标层Storm离屏像素与同机QPC候选通过；其余天气、B原生及真实联合呈现未验收。",
+      "source": "agent/tasks/U-02/evidence/target-render-20261106.json",
+      "keep_together": true
     }
   ],
   "next_task": "按业务注册表及实际依赖推进",
@@ -212,6 +223,10 @@
     {
       "path": "agent/design/design-foundation-20261008/operational-design.json",
       "label": "操作设计 operational-design.json"
+    },
+    {
+      "label": "A目标离屏与同机时钟限定证据",
+      "path": "agent/tasks/U-02/evidence/target-render-20261106.json"
     }
   ],
   "previous_conclusion_202609": "U-02历史DONE及真实签收保留原范围。本轮固定执行目录、取回127份原证据，修复累计锁定生命周期、合同合法空步骤和开发录像链。实际Unity回归105项EditMode、3项PlayMode通过；120帧新演示非空且五阶段可读，独立复审无开放P0-P3。新补丁未追加真人签署。",

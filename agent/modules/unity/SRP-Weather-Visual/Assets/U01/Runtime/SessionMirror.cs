@@ -10,10 +10,11 @@ namespace SRP.U01
     public sealed class SessionMirror
     {
         private readonly Dictionary<string, EventIdentity> appliedEvents = new();
+        private ManifestDto trainingManifest;
 
         public SessionMirror(string schemaVersion)
         {
-            if (schemaVersion != "2.1" && schemaVersion != "2.2") throw new ArgumentException("Unsupported schema", nameof(schemaVersion));
+            if (schemaVersion != "2.1" && schemaVersion != "2.2" && schemaVersion != "2.3" && schemaVersion != "2.4" && schemaVersion != "2.5") throw new ArgumentException("Unsupported schema", nameof(schemaVersion));
             SchemaVersion = schemaVersion;
         }
 
@@ -26,6 +27,20 @@ namespace SRP.U01
         public int ModulePosition { get; private set; } = -1;
         public string Segment { get; private set; }
         public TelemetryFrameDto LatestTelemetry { get; private set; }
+        public int TrainingBlockIndex { get; private set; } = -1;
+        public int TrainingRenderedBlockIndex { get; private set; } = -1;
+        public string TrainingMaterialVersion { get; private set; }
+        public string TrainingEventId { get; private set; }
+        public ControlEventDto BoundedControl { get; private set; }
+        public string AssignmentArm => trainingManifest?.assignment_arm;
+        public bool TrainingCompleted => TrainingRenderedBlockIndex == 7;
+
+        public bool ConfirmTrainingRendered(string eventId)
+        {
+            if ((SchemaVersion != "2.4" && SchemaVersion != "2.5") || Status != MirrorStatus.Prepared || eventId != TrainingEventId) return false;
+            TrainingRenderedBlockIndex = TrainingBlockIndex;
+            return true;
+        }
 
         public ApplyResult ApplyControl(ControlEventDto value, string rawJson)
         {
@@ -69,28 +84,66 @@ namespace SRP.U01
             switch (value.event_type)
             {
                 case "prepare" when Status == MirrorStatus.Created:
+                    if ((SchemaVersion == "2.4" || SchemaVersion == "2.5")) trainingManifest = value.payload.manifest;
                     Status = MirrorStatus.Prepared;
                     return new ApplyResult("applied");
+                case "training" when (SchemaVersion == "2.4" || SchemaVersion == "2.5") && Status == MirrorStatus.Prepared:
+                    var payload = value.payload;
+                    if (payload.assignment_arm != trainingManifest.assignment_arm ||
+                        payload.block_index != TrainingBlockIndex + 1 ||
+                        (TrainingMaterialVersion != null && payload.material_version != TrainingMaterialVersion) ||
+                        (payload.block_index >= 1 && payload.block_index <= 4 &&
+                         payload.block_id != trainingManifest.weather_sequence[payload.block_index - 1]))
+                        return new ApplyResult("rejected", "TRAINING_SCOPE_MISMATCH");
+                    if (TrainingBlockIndex != TrainingRenderedBlockIndex)
+                        return new ApplyResult("rejected", "TRAINING_PREVIOUS_BLOCK_NOT_RENDERED");
+                    TrainingBlockIndex = payload.block_index;
+                    TrainingMaterialVersion = payload.material_version;
+                    TrainingEventId = value.event_id;
+                    return new ApplyResult("applied");
                 case "start" when Status == MirrorStatus.Prepared || Status == MirrorStatus.Paused:
+                    if ((SchemaVersion == "2.4" || SchemaVersion == "2.5") && !TrainingCompleted)
+                        return new ApplyResult("rejected", "TRAINING_COMPLETION_REQUIRED");
                     Status = MirrorStatus.Running;
                     return new ApplyResult("applied");
                 case "pause" when Status == MirrorStatus.Running:
+                    BoundedControl = null;
                     Status = MirrorStatus.Paused;
                     return new ApplyResult("applied");
                 case "abort" when Status == MirrorStatus.Prepared || Status == MirrorStatus.Running || Status == MirrorStatus.Paused:
+                    BoundedControl = null;
                     Status = MirrorStatus.Aborted;
                     return new ApplyResult("applied");
                 case "end" when Status == MirrorStatus.Running:
+                    BoundedControl = null;
                     Status = MirrorStatus.Completed;
                     return new ApplyResult("applied");
                 case "module" when Status == MirrorStatus.Running:
+                    BoundedControl = null;
                     ModuleId = value.payload.module_id;
                     ModulePosition = value.payload.module_position;
                     Segment = null;
                     return new ApplyResult("applied");
                 case "segment" when Status == MirrorStatus.Running && value.payload.module_id == ModuleId &&
                                            value.payload.module_position == ModulePosition:
+                    BoundedControl = null;
                     Segment = value.payload.segment;
+                    return new ApplyResult("applied");
+                case "breath_control" when SchemaVersion == "2.5" && Status != MirrorStatus.Created && Status != MirrorStatus.Prepared:
+                    var plan = value.payload;
+                    var config = trainingManifest.bounded_control_config;
+                    var parameters = config.modules.For(ModuleId);
+                    if (plan.module_id != ModuleId || plan.module_position != ModulePosition || parameters == null ||
+                        plan.candidate_id != config.candidate_id || plan.parameter_set_id != parameters.parameter_set_id ||
+                        plan.scale > parameters.slowdown_limit ||
+                        (trainingManifest.assignment_arm == "fixed_open_loop" &&
+                         (plan.scale != 0 || plan.actual_feedback_mode != "NOT_PRESENTED")) ||
+                        (plan.action == "START_NEW_CYCLE" && (Status != MirrorStatus.Running || Segment != "closed_loop")))
+                        return new ApplyResult("rejected", "BOUNDED_MIRROR_MISMATCH");
+                    foreach (var step in plan.steps)
+                        if (step.duration_ns > Math.Round(parameters.absolute_step_limits_seconds.For(step.step_id) * 1e9))
+                            return new ApplyResult("rejected", "BOUNDED_STEP_LIMIT");
+                    BoundedControl = value;
                     return new ApplyResult("applied");
                 default:
                     return new ApplyResult("rejected", "CONTROL_TRANSITION_INVALID");

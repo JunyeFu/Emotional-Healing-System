@@ -1,4 +1,4 @@
-"""Tests of current facts, not acceptance tests for an implemented T-02."""
+"""Current backend candidate facts remain separate from UI and real acceptance."""
 import asyncio
 from hashlib import sha256
 import json
@@ -44,15 +44,28 @@ def test_archive_keeps_checkout_bytes(item):
         assert not original.exists()
 
 
-def test_current_contract_does_not_claim_implemented_requests():
+def test_current_contract_bounds_implemented_requests_to_development():
     assert CONTRACT['business_status'] == 'READY'
     assert CONTRACT['claimant'] is None and CONTRACT['reviewer'] is None
-    assert CONTRACT['request_protocol_status'] == 'NOT_IMPLEMENTED'
-    assert CONTRACT['request_schema'] is None and CONTRACT['request_ack_schema'] is None
-    assert CONTRACT['manual_mark_core_action'] is False
+    assert CONTRACT['request_protocol_status'] == 'DEVELOPMENT_CANDIDATE_IMPLEMENTED'
+    assert (ROOT / CONTRACT['request_schema']).is_file()
+    assert CONTRACT['request_result_message_type'] == 'operator_result'
+    assert CONTRACT['manual_mark_core_action'] is True
+    assert CONTRACT['manual_mark_runtime_versions'] == ['2.4']
     assert CONTRACT['operator_ack_is_unity_ack'] is False
     assert CONTRACT['alarm_ack_changes_quality_or_session'] is False
-    assert CONTRACT['required_evidence_status'] == 'NOT_DELIVERED'
+    assert CONTRACT['required_evidence_status'] == 'NATIVE_CALLBACKS_TESTED_DESKTOP_AND_REAL_ACCEPTANCE_PENDING'
+    local = CONTRACT['local_operator_candidate_20261106']
+    assert local['runtime_modes'] == ['dev_mock', 'dev_replay']
+    assert local['default_enabled'] is False and local['formal_collection_allowed'] is False
+    assert local['toe_ui_acceptance'] is None and local['new_human_signoff'] is None
+    ui = local['workbench_candidate']
+    assert ui['native_callbacks_tested'] is True and ui['desktop_unobstructed_tested'] is False
+    assert ui['saved_default_paired'] is False and ui['cold_unpaired_disabled'] is True
+    assert ui['small_window_layout_accepted'] is False
+    assert ui['small_window_software_checked'] is True
+    assert ui['first_software_capture_after_prime_checked'] is True
+    assert ui['physical_first_frame_verified'] is False
 
 
 @pytest.mark.parametrize('action', ['manual_mark', 'set_threshold', 'set_weather', 'end', 'resume'])

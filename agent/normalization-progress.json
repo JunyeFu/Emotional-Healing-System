@@ -218,6 +218,13 @@
       "description": "I/G/X事件与受限适应步骤合同；新业务证据未由文档刷新取得。"
     },
     {
+      "task_id": "F-05",
+      "id": "F-05-BOUND-20261106",
+      "status": "OFFSCREEN_A_TARGET_VERIFIED_INTEGRATED_PRESENTATION_PENDING",
+      "description": "原生回调/分层消费及本批A目标离屏/同机QPC候选通过；2.5联合TCP呈现、实际回执、B原生天气、可靠X/G和TD仍待。",
+      "source": "agent/tasks/U-02/evidence/target-render-20261106.json"
+    },
+    {
       "task_id": "G-01",
       "id": "G01-N01",
       "status": "FIXED",
@@ -275,9 +282,9 @@
     {
       "task_id": "G-02",
       "id": "G02-N04",
-      "status": "OPEN_DOWNSTREAM_TEACHING_EXPOSURE",
-      "description": "P-01仅在核心start登记暴露，新版条件教学接入与退出阻断由P-01/U12-11完成，当前尚未正式闭环",
-      "source": "agent/modules/data-governance/docs/downstream_contracts.md"
+      "status": "DEVELOPMENT_TEACHING_EXPOSURE_IMPLEMENTED_REAL_ACCEPTANCE_PENDING",
+      "description": "首显示前耐久登记/核心复用、两组退出及A-01导出已有开发证据；登记/显示/完成/理解分开，真实教学、批准和完整链仍待证据。",
+      "source": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
     },
     {
       "task_id": "G-02",
@@ -302,15 +309,22 @@
     {
       "task_id": "P-01",
       "id": "P01-N03",
-      "status": "OPEN_DOWNSTREAM_TEACHING_EXPOSURE",
-      "description": "核心前条件教学尚未接入；P-01/U12-11冻结后登记首次暴露并补退出再预约负测，本轮未关闭",
-      "source": "agent/modules/srp_session_core/README.md"
+      "status": "DEVELOPMENT_TEACHING_EXPOSURE_IMPLEMENTED_REAL_ACCEPTANCE_PENDING",
+      "description": "首次教学前耐久登记、同一回执复用及两组首显示前后退出消费已有开发证据；登记/显示/完成/理解分开，真实教学与完整链仍未验收。",
+      "source": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
     },
     {
       "task_id": "P-01",
       "id": "P-01-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "I/G分离与受限控制的会话编排；新业务证据未由文档刷新取得。"
+    },
+    {
+      "task_id": "P-01",
+      "id": "P-01-BOUND-20261106",
+      "status": "DEVELOPMENT_RECEIPTS_EXPORTS_VERIFIED_DRAW_PENDING",
+      "description": "2.5步骤/撤下回执与Unity原生回调、P-02/A-01分层消费已验证；实际绘制/时钟映射、可靠X/G对应和TD仍待。",
+      "source": "agent/tasks/U-01/evidence/breath-receipts-20261106.json"
     },
     {
       "task_id": "P-02",
@@ -347,6 +361,13 @@
       "description": "理想、引导、实际及适应成本记录；新业务证据未由文档刷新取得。"
     },
     {
+      "task_id": "P-02",
+      "id": "P-02-BOUND-20261106",
+      "status": "DEVELOPMENT_RECEIPTS_EXPORTS_VERIFIED_DRAW_PENDING",
+      "description": "2.5步骤/撤下回执与Unity原生回调、P-02/A-01分层消费已验证；实际绘制/时钟映射、可靠X/G对应和TD仍待。",
+      "source": "agent/tasks/U-01/evidence/breath-receipts-20261106.json"
+    },
+    {
       "task_id": "U-01",
       "id": "U01-N01",
       "status": "FIXED",
@@ -379,6 +400,27 @@
       "id": "U-01-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "Unity控制镜像与实际呈现回执；新业务证据未由文档刷新取得。"
+    },
+    {
+      "task_id": "U-01",
+      "id": "U-01-CONSUMER-20261106",
+      "status": "LOCAL_CONSUMER_TESTED",
+      "description": "实际C#消费者修复版本、候选正式模式、步骤字段与缺manifest边界；同轮真实TCP验证19条控制/ACK、教学暴露登记、封存和重放，输入/时钟为合成。",
+      "source": "agent/tasks/U-01/evidence/v23-consumer-20261106.json"
+    },
+    {
+      "task_id": "U-01",
+      "id": "U-01-TRAINING-RENDER-20261106",
+      "status": "FRAMES_ONLY_VIEW_OCCLUDED",
+      "description": "2.4隔离组件及固定A真实180秒/八块软件帧/重放通过；系统提示遮挡，不作无遮挡显示或真人教学验收。",
+      "source": "agent/tasks/U-01/evidence/v24-consumer-20261106.json"
+    },
+    {
+      "task_id": "U-01",
+      "id": "U-01-V25-RECEIPTS",
+      "status": "OFFSCREEN_A_TARGET_VERIFIED_INTEGRATED_PRESENTATION_PENDING",
+      "description": "原生回调/分层消费及本批A目标离屏/同机QPC候选通过；2.5联合TCP呈现、实际回执、B原生天气、可靠X/G和TD仍待。",
+      "source": "agent/tasks/U-02/evidence/target-render-20261106.json"
     },
     {
       "task_id": "U-02",
@@ -420,6 +462,14 @@
       "id": "U-02-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "固定与原生自适应呈现适配；新业务证据未由文档刷新取得。"
+    },
+    {
+      "task_id": "U-02",
+      "id": "U02-TARGET-20261106",
+      "status": "OFFSCREEN_A_TARGET_VERIFIED_INTEGRATED_PRESENTATION_PENDING",
+      "description": "A目标层Storm离屏像素与同机QPC候选通过；其余天气、B原生及真实联合呈现未验收。",
+      "source": "agent/tasks/U-02/evidence/target-render-20261106.json",
+      "keep_together": true
     },
     {
       "task_id": "T-01",
@@ -468,6 +518,20 @@
       "id": "T-01-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "双设备只读显示服务于新测量；新业务证据未由文档刷新取得。"
+    },
+    {
+      "task_id": "T-01",
+      "id": "T-01-CONSUMER-20261106",
+      "status": "LOCAL_CONSUMER_TESTED",
+      "description": "统一验证器驱动2.3适配器接收与拒绝；真实TD自带Python核对9例，包括候选正式模式、错步骤、缺字段和旧逐模块决策引用。旧手动模拟与BigRun入口不改。",
+      "source": "agent/tasks/T-01/evidence/v23-adapter-20261106.json"
+    },
+    {
+      "task_id": "T-01",
+      "id": "T-01-CONSUMER-V24-20261106",
+      "status": "LOCAL_CONSUMER_TESTED",
+      "description": "2.4及旧版13例在TD自带Python通过；仅实际适配器，无TOE界面和设备。",
+      "source": "agent/tasks/T-01/evidence/v24-adapter-20261106.json"
     },
     {
       "task_id": "R-01",
@@ -1023,8 +1087,8 @@
     {
       "task_id": "T-02",
       "id": "T02-N02",
-      "status": "OPEN_TD_REQUEST_AND_DURABLE_MARK",
-      "description": "真实TCP TD请求仍统一拒绝，内部manual_mark不支持；请求handler/ACK/耐久标记及正向权限验收仍缺",
+      "status": "DEV_BACKEND_TESTED_FORMAL_PENDING",
+      "description": "2.4开发请求合同、显式能力、人工标记与耐久闭环已测试；默认/旧版拒绝保留，正式操作资格仍缺。",
       "source": "agent/tasks/T-02/outputs/current-operator-contract.json"
     },
     {
@@ -1048,6 +1112,27 @@
       "description": "操作台消费I/G/X及研究许可；新业务证据未由文档刷新取得。"
     },
     {
+      "task_id": "T-02",
+      "id": "T02-OPERATOR-20261106",
+      "status": "LOCAL_NATIVE_CLIENT_TESTED",
+      "description": "上一后台批次669项回归及两组TD原生Python互通/封存重放通过；当时未运行TOE，不能代替界面或真人验收。",
+      "source": "agent/tasks/T-02/evidence/operator-candidate-20261106.json"
+    },
+    {
+      "task_id": "T-02",
+      "id": "T02-UI-20261106",
+      "status": "NATIVE_CALLBACKS_TESTED_DESKTOP_PENDING",
+      "description": "上一UI批次756项回归、12项原生合成回调、封存重放及无配对冷启动通过；当时首帧/640布局/鼠标视频未通过，原证据保留。",
+      "source": "agent/tasks/T-02/evidence/operator-ui-20261106.json"
+    },
+    {
+      "task_id": "T-02",
+      "id": "T02-LAYOUT-20261106",
+      "status": "SOFTWARE_LAYOUT_AND_PRIME_CHECKED_DESKTOP_PENDING",
+      "description": "105项回归；640/1280最终软件画面及两次无配对冷启动首次捕获可读。物理首帧、快速切换/实际鼠标视频与真人验收仍待。",
+      "source": "agent/tasks/T-02/evidence/operator-layout-20261106.json"
+    },
+    {
       "task_id": "A-01",
       "id": "A01-N01",
       "status": "FIXED_LEGACY_RULES_AND_AUTHORITY",
@@ -1064,8 +1149,8 @@
     {
       "task_id": "A-01",
       "id": "A01-N03",
-      "status": "OPEN_OFFLINE_PIPELINE_AND_DIFF_REPORT",
-      "description": "存储读取及核心重放不等于同步、事件、L3重建和自动差报告，完整AC未交付",
+      "status": "CANDIDATE_PIPELINE_REAL_DIFF_PENDING",
+      "description": "六类输入分析候选与新分配归档只读消费已实现并验证；真实同步、独立事件与在线/离线差异原件仍缺。",
       "source": "agent/tasks/A-01/outputs/current-rebuild.json"
     },
     {
@@ -1080,6 +1165,28 @@
       "id": "A-01-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "I/G/X原始证据离线重建；新业务证据未由文档刷新取得。"
+    },
+    {
+      "task_id": "A-01",
+      "id": "A01-RUNTIME-20261106",
+      "status": "LOCAL_ARCHIVE_CONSUMER_TESTED",
+      "description": "56项联合回归和两份既有合成运行归档核对通过；原分配/教学范围保留，实际G/X不由回执生成。",
+      "source": "agent/tasks/A-01/evidence/runtime-archive-20261106.json"
+    },
+    {
+      "task_id": "A-01",
+      "id": "A01-TEACHING-EVENTS-20261106",
+      "status": "LOCAL_EXIT_CHAIN_TESTED",
+      "description": "102项联合验证及两组四个教学退出案例通过：1暴露、0/1显示、0完成，原分配保留；前测/显示/门凭证仍合成，真实入口和批准不变。",
+      "source": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
+    },
+    {
+      "task_id": "A-01",
+      "id": "A-01-V25-RECEIPTS",
+      "status": "DEVELOPMENT_RECEIPTS_EXPORTS_VERIFIED_DRAW_PENDING",
+      "description": "原生合成回调与封存/A-01只读消费通过，原始投递与接受报告分开；无实际绘制、时钟映射、完整周期或新真人验收。",
+      "source": "agent/tasks/U-01/evidence/breath-receipts-20261106.json",
+      "keep_together": true
     },
     {
       "task_id": "A-02",
@@ -1177,6 +1284,13 @@
       "description": "原创性与最近工作全文审查；新业务证据未由文档刷新取得。"
     },
     {
+      "task_id": "W-01",
+      "id": "W01-20261106-L3",
+      "status": "L3_FULL_SECTIONS_REVIEWED_BREATHCOACH_ACCESS_PENDING",
+      "description": "L3已补15页PDF及方法/结果/讨论，BreathCoach真人验证未操作且完整期刊方法仍缺；未取得新颖性签收",
+      "source": "agent/tasks/W-01/evidence/targeted-literature-20261106.json"
+    },
+    {
       "task_id": "I-01",
       "id": "I01-N01",
       "status": "CLARIFIED_RECORDING_AND_OPTIONAL_TD",
@@ -1200,9 +1314,9 @@
     {
       "task_id": "I-01",
       "id": "I01-N04",
-      "status": "OPEN_TEACHING_EXPOSURE_INTEGRATION",
-      "description": "核心start登记不能覆盖教学后退出，需P-01/U12-11完成首次条件教学前登记",
-      "source": "agent/modules/srp_session_core/README.md"
+      "status": "DEVELOPMENT_INTEGRATION_IMPLEMENTED_REAL_ACCEPTANCE_PENDING",
+      "description": "首次教学前同一耐久登记/核心复用、两组退出及A-01导出已由开发证据支持；真实教学与完整链仍缺",
+      "source": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
     },
     {
       "task_id": "I-01",
@@ -1228,7 +1342,7 @@
       "task_id": "Q-01",
       "id": "Q01-N03",
       "status": "OPEN_REAL_ACTIVITY_AND_ROLES",
-      "description": "E-01负责人、15名真实人员及资格未落实，材料DONE不表示Level A或最终渲染通过",
+      "description": "当前8评审及2名重建子集的真实能力、独立性、负责人和资格未落实；旧15人仅属历史，材料DONE不表示活动完成",
       "source": "agent/tasks/Q-01/TASK.md"
     },
     {
@@ -1245,6 +1359,20 @@
       "description": "构念与多步骤独立重建材料；新业务证据未由文档刷新取得。"
     },
     {
+      "task_id": "Q-01",
+      "id": "Q01-20261106-CURRENT-MATERIALS",
+      "status": "CURRENT_CANDIDATE_AND_CHINESE_INPUT_PREPARED",
+      "description": "8/2/12及中文输入保持；现补12例无答案规则输入和协调人候选，真实审阅及视觉检查仍待完成",
+      "source": "agent/tasks/Q-01/evidence/current-review-materials-20261106.json"
+    },
+    {
+      "task_id": "Q-01",
+      "id": "Q01-20261106-RECONSTRUCTION",
+      "status": "LOCAL_RULE_INPUTS_AND_PRIVATE_CRITERIA_PREPARED",
+      "description": "12例36时点输入与准则分发分离；未作原三帧/最终渲染或真人独立重建验收",
+      "source": "agent/tasks/Q-01/evidence/reconstruction-inputs-20261106.json"
+    },
+    {
       "task_id": "Q-02",
       "id": "Q02-N01",
       "status": "FIXED_CURRENT_PROCESS_AND_TEMPLATE",
@@ -1254,8 +1382,8 @@
     {
       "task_id": "Q-02",
       "id": "Q02-N02",
-      "status": "OPEN_SAMPLE_AND_ROLE_FREEZE",
-      "description": "旧24至32与E-02当前12至16人数口径不同；当前人数、轮次和真实负责人未冻结",
+      "status": "CANDIDATE_ALIGNED_REAL_FREEZE_AND_ROLE_PENDING",
+      "description": "当前12学生/8需求子集/两轮6人候选已对齐；旧范围保留历史，活动冻结、实际完成和角色仍缺",
       "source": "agent/tasks/Q-02/outputs/current-level-b.json"
     },
     {
@@ -1270,6 +1398,13 @@
       "id": "Q-02-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "校园需求与方案认知访谈；新业务证据未由文档刷新取得。"
+    },
+    {
+      "task_id": "Q-02",
+      "id": "Q02-20261106-MATERIALS",
+      "status": "LOCAL_CANDIDATES_AND_EMPTY_TEMPLATES_READY",
+      "description": "当前11题文分成A7/B8，新增需求/完整成本空模板；真实素材、访谈和独立复核未执行",
+      "source": "agent/tasks/Q-02/evidence/levelb-materials-20261106.json"
     },
     {
       "task_id": "Q-03",
@@ -1324,6 +1459,27 @@
       "id": "X-01-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "新两臂随机化与阶段人数；新业务证据未由文档刷新取得。"
+    },
+    {
+      "task_id": "X-01",
+      "id": "X-01-TRAINING-20261105",
+      "status": "LOCAL_CANDIDATE_TESTED_FORMAL_ENTRY_PENDING",
+      "description": "一次教学暴露回执由P-01复用、P-02耐久记录/重放；分配新合同已另交付，教学显示/流程完成及正式入口仍缺。",
+      "source": "agent/modules/communication/contracts/condition-training-exposure-candidate.md"
+    },
+    {
+      "task_id": "X-01",
+      "id": "X-01-WILLIAMS-20261106",
+      "status": "V2_LIST_STORE_CORE_REPLAY_TESTED_DEV_ONLY",
+      "description": "前批Python开发范围记录：分配2.1前测引用与2.4 Python文字预览、核心和重放已接通，联合532项回归通过；Unity2.4显示、实际教学、真实前测来源和正式冻结仍缺。",
+      "source": "agent/modules/communication/contracts/williams-v2-development.md"
+    },
+    {
+      "task_id": "X-01",
+      "id": "X-01-TRAINING-RENDER-20261106",
+      "status": "FRAMES_ONLY_VIEW_OCCLUDED",
+      "description": "2.4隔离组件及固定A真实180秒/八块软件帧/重放通过；系统提示遮挡，不作无遮挡显示或真人教学验收。",
+      "source": "agent/tasks/U-01/evidence/v24-consumer-20261106.json"
     },
     {
       "task_id": "X-02",
@@ -1451,7 +1607,7 @@
       "task_id": "E-01",
       "id": "E01-N02",
       "status": "OPEN_REAL_ACTIVITY_AND_MATERIAL_FREEZE",
-      "description": "批准、15名人员、评分含义冻结、真实结果及签署未完成，CLI报告不自带完整原始来源束",
+      "description": "当前8评审/2子集的真实角色、活动凭证、实际材料/准则冻结、独立回答/视觉检查及签署未完成",
       "source": "agent/tasks/E-01/outputs/current-execution.md"
     },
     {
@@ -1461,10 +1617,17 @@
       "description": "Level A专家与独立重建执行；新业务证据未由文档刷新取得。"
     },
     {
+      "task_id": "E-01",
+      "id": "E01-20261106-CURRENT-HANDOFF",
+      "status": "CURRENT_CANDIDATE_ALIGNED_ACTIVITY_NOT_RUN",
+      "description": "12例规则输入与准则候选已补，实际采用/人员/凭证/执行仍待取得",
+      "source": "agent/tasks/Q-01/evidence/current-review-materials-20261106.json"
+    },
+    {
       "task_id": "E-02",
       "id": "E02-N01",
       "status": "FIXED_ARCHIVE_AND_CURRENT_RULES",
-      "description": "两旧第8步方案实际归档，三层/重复理解/固定12人不再作当前执行门",
+      "description": "两旧第8步方案仍归档；旧固定12人验收不冒充当前冻结，当前设计另有12人候选且仍待真实批准",
       "source": "agent/tasks/E-02/outputs/current-execution.md"
     },
     {
@@ -1478,7 +1641,7 @@
       "task_id": "E-02",
       "id": "E02-N03",
       "status": "OPEN_REAL_FREEZE_ACTIVITY_AND_CLOSURE",
-      "description": "人数/阈值与材料冻结、实际批准/角色/记录、真实构建复测和签署未完成",
+      "description": "当前12/8/两轮6人设计候选已对齐；实际批准、角色、材料/人数冻结、记录和新构建回归未完成",
       "source": "agent/tasks/E-02/outputs/current-execution.json"
     },
     {
@@ -1486,6 +1649,13 @@
       "id": "E-02-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "Level B需求与认知活动执行；新业务证据未由文档刷新取得。"
+    },
+    {
+      "task_id": "E-02",
+      "id": "E02-20261106-HANDOFF",
+      "status": "LOCAL_MATERIALS_ALIGNED_REAL_EXECUTION_PENDING",
+      "description": "单条件题文与需求/成本模板由Q-02统一提供；真实活动、双人编码及修订关闭另取证",
+      "source": "agent/tasks/Q-02/evidence/levelb-materials-20261106.json"
     },
     {
       "task_id": "B-01",
@@ -2037,6 +2207,13 @@
       "description": "固定与原生自适应公平教学；新业务证据未由文档刷新取得。"
     },
     {
+      "task_id": "U12-03",
+      "id": "U12-03-TRAINING-RENDER-20261106",
+      "status": "FRAMES_ONLY_VIEW_OCCLUDED",
+      "description": "2.4隔离组件及固定A真实180秒/八块软件帧/重放通过；系统提示遮挡，不作无遮挡显示或真人教学验收。",
+      "source": "agent/tasks/U-01/evidence/v24-consumer-20261106.json"
+    },
+    {
       "task_id": "U12-04",
       "id": "U1204-N01",
       "status": "FIXED_ACTUAL_RELOCATION",
@@ -2151,6 +2328,41 @@
       "id": "U12-06-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "新方案正式入口与运行许可衔接；新业务证据未由文档刷新取得。"
+    },
+    {
+      "task_id": "U12-06",
+      "id": "U12-06-TRAINING-20261105",
+      "status": "LOCAL_CANDIDATE_TESTED_FORMAL_ENTRY_PENDING",
+      "description": "一次教学暴露回执由P-01复用、P-02耐久记录/重放；分配新合同已另交付，教学显示/流程完成及正式入口仍缺。",
+      "source": "agent/modules/communication/contracts/condition-training-exposure-candidate.md"
+    },
+    {
+      "task_id": "U12-06",
+      "id": "U12-06-WILLIAMS-20261106",
+      "status": "V2_LIST_STORE_CORE_REPLAY_TESTED_DEV_ONLY",
+      "description": "前批Python开发范围记录：分配2.1前测引用与2.4 Python文字预览、核心和重放已接通，联合532项回归通过；Unity2.4显示、实际教学、真实前测来源和正式冻结仍缺。",
+      "source": "agent/modules/communication/contracts/williams-v2-development.md"
+    },
+    {
+      "task_id": "U12-06",
+      "id": "U12-06-CONSUMER-20261106",
+      "status": "LOCAL_CONSUMER_TESTED",
+      "description": "前批2.3互通范围记录：异步运行主机与同一P-02代理完成教学暴露登记；两种组身份的真实本机TCP用例通过。隔离Unity C#客户端另完成19条控制/ACK与封存重放，教学界面仍未接入。",
+      "source": "agent/tasks/U-01/evidence/v23-consumer-20261106.json"
+    },
+    {
+      "task_id": "U12-06",
+      "id": "U12-06-TRAINING-RENDER-20261106",
+      "status": "FRAMES_ONLY_VIEW_OCCLUDED",
+      "description": "2.4隔离组件及固定A真实180秒/八块软件帧/重放通过；系统提示遮挡，不作无遮挡显示或真人教学验收。",
+      "source": "agent/tasks/U-01/evidence/v24-consumer-20261106.json"
+    },
+    {
+      "task_id": "U12-06",
+      "id": "U1206-DEVELOPMENT-CHAIN-20261106",
+      "status": "LOCAL_EXIT_CHAIN_TESTED",
+      "description": "102项联合验证及两组四个教学退出案例通过：1暴露、0/1显示、0完成，原分配保留；前测/显示/门凭证仍合成，真实入口和批准不变。",
+      "source": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
     },
     {
       "task_id": "U12-07",

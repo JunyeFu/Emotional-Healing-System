@@ -35,6 +35,18 @@ DESCRIPTIONS = {
     'rr_span_s': 'Sum of RR values assigned by their ending beat; may differ from fixed window duration at boundaries.',
     'measured_at': 'Original questionnaire timestamp; no contact fields permitted.',
     'measurement_delay_s': 'Observed delay from prespecified measurement time, seconds.',
+    'archive_hash': 'Existing P-02 sealed archive identity, bound by runtime_index into the six-family bundle.',
+    'original_arm': 'Original archived allocated arm; independent of completion, teaching and questionnaire results.',
+    'joint_cell_probability': 'Original remaining-pool arm/order joint probability; not a new per-module draw.',
+    'arm_behavior_probability': 'Original probability of the allocated arm at its actual allocation position.',
+    'order_probability_given_arm': 'Original probability of the whole Williams order conditional on allocated arm.',
+    'pre_measurement_receipt_id': 'Original opaque pre-measurement reference; this export does not validate the questionnaire service.',
+    'recorded_python_monotonic_ns': 'P-02 Python-host receipt/record time in nanoseconds; not a mapped consumer clock.',
+    'rendered_monotonic_ns': 'Original consumer-local render timestamp in nanoseconds; no cross-process mapping inferred.',
+    'presentation_scope': 'text_plan_preview is a candidate text plan, without demonstrated teaching clips or voice.',
+    'candidate_only': 'Candidate preview marker; does not grant research or teaching acceptance.',
+    'source_record_id': 'Original P-02 record reference; not a new exposure or authorization receipt.',
+    'payload_json': 'Full archived event/control payload; exposure registration, display and flow completion remain distinct facts.',
 }
 
 

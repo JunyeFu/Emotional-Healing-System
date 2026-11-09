@@ -14,33 +14,65 @@ namespace SRP.U01
         private TelemetryReceiver telemetry;
         private SessionMirror mirror;
         private RenderReceiptGate receiptGate;
+        private TrainingReceiptGate trainingReceiptGate;
+        private BreathReceiptGate breathReceiptGate;
         private string clientInstanceId;
         private int observedConnectionGeneration;
+        private bool textPreviewOnly;
 
         public SessionMirror Mirror => mirror;
+        public bool HasVerifiedSameHostClock { get; private set; }
         public string LastFailure { get; private set; }
+        public event Action<ControlEventDto> ControlAccepted;
+
+        public void ConfigureTextPreviewConnection(int previewControlPort)
+        {
+            if (isActiveAndEnabled || mirror != null) throw new InvalidOperationException("Configure before first enable");
+            schemaVersion = "2.4";
+            controlPort = previewControlPort;
+            textPreviewOnly = true;
+        }
+
+        public void ConfigureBoundedDevelopmentConnection(int previewControlPort)
+        {
+            if (isActiveAndEnabled || mirror != null) throw new InvalidOperationException("Configure before first enable");
+            WindowsQpcClock.NowNs();
+            HasVerifiedSameHostClock = true;
+            schemaVersion = "2.5";
+            controlPort = previewControlPort;
+            textPreviewOnly = true; // Target-only loopback preview; no UDP X source.
+        }
 
         private void OnEnable()
         {
             mirror ??= new SessionMirror(schemaVersion);
             clientInstanceId ??= "unity-" + Guid.NewGuid().ToString("N");
             receiptGate ??= new RenderReceiptGate(clientInstanceId);
+            trainingReceiptGate ??= new TrainingReceiptGate(clientInstanceId);
+            breathReceiptGate ??= new BreathReceiptGate(clientInstanceId);
             observedConnectionGeneration = 0;
             control = new ReliableControlClient(schemaVersion, clientInstanceId, controlPort);
-            telemetry = new TelemetryReceiver(telemetryPort);
             control.Start();
-            try { telemetry.Start(); }
-            catch (System.Net.Sockets.SocketException) { LastFailure = "TELEMETRY_BIND_FAILED"; }
+            if (!textPreviewOnly)
+            {
+                telemetry = new TelemetryReceiver(telemetryPort);
+                try { telemetry.Start(); }
+                catch (System.Net.Sockets.SocketException) { LastFailure = "TELEMETRY_BIND_FAILED"; }
+            }
         }
 
         private void Update()
         {
             while (control.TryDequeue(out var json)) ConsumeControl(json);
-            while (telemetry.TryDequeue(out var json)) ConsumeTelemetry(json);
+            if (telemetry != null) while (telemetry.TryDequeue(out var json)) ConsumeTelemetry(json);
             if (control.ConnectionGeneration != observedConnectionGeneration)
             {
                 observedConnectionGeneration = control.ConnectionGeneration;
                 foreach (var receipt in receiptGate.ConfirmedReceipts())
+                    control.Send(ProtocolCodec.ToJson(receipt));
+                foreach (var receipt in trainingReceiptGate.ConfirmedReceipts())
+                    control.Send(ProtocolCodec.ToJson(receipt));
+                foreach (var receipt in breathReceiptGate.ConfirmedReceipts())
                     control.Send(ProtocolCodec.ToJson(receipt));
             }
         }
@@ -68,6 +100,19 @@ namespace SRP.U01
             var ackSent = control.Send(ProtocolCodec.ToJson(ack));
             if (!ackSent) LastFailure = "ACK_SEND_FAILED";
             receiptGate.Register(message, result, mirror);
+            if (ackSent && result.Accepted)
+            {
+                trainingReceiptGate.Register(message, result, mirror, Time.frameCount);
+                breathReceiptGate.Register(message, result, mirror, Time.frameCount);
+                ControlAccepted?.Invoke(message);
+                if (result.Result == "duplicate_ignored" &&
+                    trainingReceiptGate.TryGetConfirmed(message.event_id, out var trainingReceipt) &&
+                    !control.Send(ProtocolCodec.ToJson(trainingReceipt))) LastFailure = "TRAINING_RECEIPT_SEND_FAILED";
+                if (result.Result == "duplicate_ignored" && message.event_type == "breath_control")
+                    foreach (var receipt in breathReceiptGate.ConfirmedReceipts())
+                        if (receipt.event_id == message.event_id && !control.Send(ProtocolCodec.ToJson(receipt)))
+                            LastFailure = "BREATH_RECEIPT_SEND_FAILED";
+            }
             if (ackSent && result.Result == "duplicate_ignored" &&
                 receiptGate.TryGetConfirmed(message.event_id, out var priorReceipt) &&
                 !control.Send(ProtocolCodec.ToJson(priorReceipt)))
@@ -100,9 +145,24 @@ namespace SRP.U01
             return true;
         }
 
-        private static long NowNs()
+        private long NowNs()
         {
+            if (HasVerifiedSameHostClock) return WindowsQpcClock.NowNs();
             return (long)(Stopwatch.GetTimestamp() * (1_000_000_000.0 / Stopwatch.Frequency));
+        }
+
+        public bool ConfirmTrainingRendered(string eventId)
+        {
+            if (!trainingReceiptGate.TryConfirm(eventId, mirror, Time.frameCount, NowNs(), out var receipt)) return false;
+            if (!control.Send(ProtocolCodec.ToJson(receipt))) LastFailure = "TRAINING_RECEIPT_SEND_FAILED";
+            return true;
+        }
+
+        public bool ConfirmBreathRendered(string eventId, string stepId)
+        {
+            if (!breathReceiptGate.TryConfirm(eventId, stepId, mirror, Time.frameCount, NowNs(), out var receipt)) return false;
+            if (!control.Send(ProtocolCodec.ToJson(receipt))) LastFailure = "BREATH_RECEIPT_SEND_FAILED";
+            return true;
         }
 
     }

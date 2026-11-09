@@ -1,0 +1,391 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srp.local/contracts/td-operator-v1.schema.json",
+  "title": "Candidate TD operator request and result v1.0; runtime 2.4 development only",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/operator_request"
+    },
+    {
+      "$ref": "#/$defs/operator_result"
+    },
+    {
+      "$ref": "#/$defs/operator_pair"
+    },
+    {
+      "$ref": "#/$defs/operator_pair_result"
+    }
+  ],
+  "$defs": {
+    "operator_request": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "runtime_schema_version": {
+          "const": "2.4"
+        },
+        "candidate_only": {
+          "const": true
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "action": {
+          "enum": [
+            "manual_mark",
+            "abort"
+          ]
+        },
+        "message_type": {
+          "const": "operator_request"
+        },
+        "capability_token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{32,128}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "runtime_schema_version",
+        "candidate_only",
+        "session_id",
+        "request_id",
+        "action",
+        "message_type",
+        "capability_token"
+      ],
+      "additionalProperties": false
+    },
+    "operator_result": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "runtime_schema_version": {
+          "const": "2.4"
+        },
+        "candidate_only": {
+          "const": true
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "action": {
+          "enum": [
+            "manual_mark",
+            "abort"
+          ]
+        },
+        "message_type": {
+          "const": "operator_result"
+        },
+        "status": {
+          "enum": [
+            "applied",
+            "rejected",
+            "failed"
+          ]
+        },
+        "reason_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z0-9_]{1,96}$"
+        },
+        "durably_recorded": {
+          "type": "boolean"
+        },
+        "control_delivery": {
+          "enum": [
+            "not_required",
+            "unity_applied",
+            "failed",
+            "not_attempted"
+          ]
+        },
+        "control_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "runtime_schema_version",
+        "candidate_only",
+        "session_id",
+        "request_id",
+        "action",
+        "message_type",
+        "status",
+        "reason_code",
+        "durably_recorded",
+        "control_delivery",
+        "control_event_ids"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "applied"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "durably_recorded": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "applied"
+              },
+              "action": {
+                "const": "abort"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "control_event_ids": {
+                "minItems": 1
+              },
+              "control_delivery": {
+                "enum": [
+                  "unity_applied",
+                  "failed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "manual_mark"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "control_event_ids": {
+                "maxItems": 0
+              },
+              "control_delivery": {
+                "enum": [
+                  "not_required",
+                  "not_attempted"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "operator_pair": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "runtime_schema_version": {
+          "const": "2.4"
+        },
+        "candidate_only": {
+          "const": true
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "message_type": {
+          "const": "operator_pair"
+        },
+        "capability_token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{32,128}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "runtime_schema_version",
+        "candidate_only",
+        "session_id",
+        "request_id",
+        "message_type",
+        "capability_token"
+      ],
+      "additionalProperties": false
+    },
+    "operator_pair_result": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "runtime_schema_version": {
+          "const": "2.4"
+        },
+        "candidate_only": {
+          "const": true
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "message_type": {
+          "const": "operator_pair_result"
+        },
+        "authorized": {
+          "type": "boolean"
+        },
+        "core_status": {
+          "enum": [
+            null,
+            "PREPARED",
+            "RUNNING",
+            "PAUSED",
+            "COMPLETED",
+            "ABORTED"
+          ]
+        },
+        "allowed_actions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "manual_mark",
+              "abort"
+            ]
+          }
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "TD_OPERATOR_NOT_AUTHORIZED"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "runtime_schema_version",
+        "candidate_only",
+        "session_id",
+        "request_id",
+        "message_type",
+        "authorized",
+        "core_status",
+        "allowed_actions",
+        "reason_code"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "authorized": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "core_status": {
+                "const": null
+              },
+              "allowed_actions": {
+                "maxItems": 0
+              },
+              "reason_code": {
+                "const": "TD_OPERATOR_NOT_AUTHORIZED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "authorized": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "core_status": {
+                "type": "string"
+              },
+              "reason_code": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "authorized": {
+                "const": true
+              },
+              "core_status": {
+                "enum": [
+                  "PREPARED",
+                  "RUNNING",
+                  "PAUSED"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "allowed_actions": {
+                "const": [
+                  "manual_mark",
+                  "abort"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "allowed_actions": {
+                "const": []
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

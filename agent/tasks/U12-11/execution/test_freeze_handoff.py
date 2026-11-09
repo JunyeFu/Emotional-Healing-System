@@ -79,7 +79,20 @@ def test_candidate_numbers_are_not_formal_parameters():
     assert protocol['sequence']['stage_1_balanced_sequences_per_arm'] == 24
     assert protocol['sequence']['completion_based_refilling_forbidden'] is True
     spec = read(ROOT / 'agent/tasks/U12-04/outputs/power_spec.json')
-    assert not any(spec['frozen'][key] for key in ('n_frozen', 'effect_frozen', 'margin_frozen'))
+    assert spec['status'] == 'CANDIDATE_NOT_RESEARCH_FROZEN'
+    assert spec['simulation']['formal_n_frozen'] is spec['formal_collection_allowed'] is False
+    assert report['candidate_only_scope'] == 'HISTORICAL_PROTOCOL_V1_2_NOT_CURRENT_SAP_OR_FROZEN_PARAMETERS'
+    current = report['current_analysis']
+    assert current['spec_id'] == spec['spec_id']
+    assert current['missingness'] == spec['missingness']
+    assert current['missingness']['imputations'] == 50
+    assert current['missingness']['pmm_k'] == 5 and current['missingness']['iterations'] == 20
+    assert current['functional_margin'] is None
+    assert current['formal_n_frozen'] is current['formal_collection_allowed'] is False
+    template = read(ROOT / current['template_ref'])
+    assert [template[k] for k in ('imputations', 'pmm_k', 'iterations')] == [50, 5, 20]
+    assert current['delta_pairs_candidate'] == template['delta_pairs']
+    assert template['sap_frozen'] is template['measurement_frozen'] is False
 
 
 def test_real_before_cal_and_cal_before_research_freeze():

@@ -1,0 +1,729 @@
+{
+  "schema_version": "1.0",
+  "material_version": "RULE-REBUILD-12-20261106",
+  "scope": "COORDINATOR_CANDIDATE_NOT_FROZEN_OR_HUMAN_VALIDATION",
+  "source_design": "agent/design/design-foundation-20261008/06-paired-storyboards.tex",
+  "source_rules": "agent/design/design-foundation-20261008/05-control-spec.tex",
+  "purpose": "Given-facts rule reconstruction only. The original three-frame visual interpretation, actual rendering, device validity and independent human reconstruction remain separate requirements.",
+  "distribution": "Only public reconstruction-inputs JSON/PDF to answerers. This file, original annotated storyboards and the repository contain coordinator criteria; file naming does not enforce access isolation.",
+  "comparison_process": "先保存两位独立回答、此前接触和原始分歧，再由协调人按候选准则逐项比较；不能由G补造X，不自动算PASS，不用旧15人CVI/转移门。若准则与原设计冲突或新增实质解释，先记录并独立复核，不用它判回答者错。",
+  "scoring_frozen": false,
+  "acceptance_thresholds": null,
+  "actual_responses": [],
+  "real_activity": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "new_human_acceptance": "NOT_SIGNED",
+  "cases": [
+    {
+      "case_id": "C01",
+      "source_case_id": "ST01",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#ST01",
+      "structure": "吸—停—呼—停",
+      "setup": "两方案当前G采用共同I，尚无个人偏移。下列观察均可辨，且题设所指完整可用窗与稳定窗已满足。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "当前进入吸气；独立记录能确认吸气，步骤和周期身份明确。没有停止、暂停或预算中断。"
+        },
+        {
+          "point": "T2",
+          "facts": "按已下发计划进入呼气；独立记录能确认同周期呼气，结构身份保持完整。"
+        },
+        {
+          "point": "T3",
+          "facts": "完整周期结束；结构及持续时间与I相容。下个完整周期仍可容纳于剩余预算。"
+        }
+      ],
+      "x_evidence_class": "KNOWN_COMPLETE_STRUCTURE",
+      "x_interpretation_boundary": "可辨X为给定事实；I达成与G跟随各自评价，不推出情绪改善。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "按预设I吸气",
+          "G_B": "保持已下发吸气",
+          "mode_B": "理想跟随",
+          "rule_refs": [
+            "R06",
+            "R09"
+          ],
+          "comparison_note": "两方案的G均为I；独立X可记录，但A不显示个人响应。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "按预设I呼气",
+          "G_B": "保持已下发呼气",
+          "mode_B": "理想跟随",
+          "rule_refs": [
+            "R06"
+          ],
+          "comparison_note": "B真实响应独立于提示；不能以风门运动代替X。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "下一预设I周期",
+          "G_B": "保持I开始下一完整周期",
+          "mode_B": "理想跟随",
+          "rule_refs": [
+            "R09"
+          ],
+          "comparison_note": "局部累计仍须符合实际冻结规则，不由案例自动判成功。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        }
+      ]
+    },
+    {
+      "case_id": "C02",
+      "source_case_id": "ST02",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#ST02",
+      "structure": "吸—停—呼—停",
+      "setup": "实际完整步骤时长与当前G相容，但各周期存在稳定相位错开。当前G为I；可用窗和对应关系已在题设中确认。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "G已进入呼气，独立记录显示实际仍处于前一停留步骤；当前引导周期尚未结束。"
+        },
+        {
+          "point": "T2",
+          "facts": "当前引导周期结束。相位错开仍在，时长没有逐周期变慢；单次及总缓冲预算尚可用。"
+        },
+        {
+          "point": "T3",
+          "facts": "随后仍能记录自然呼吸，但本题未给出对齐条件是否满足、预算是否耗尽或是否出现质量变化。"
+        }
+      ],
+      "x_evidence_class": "KNOWN_PHASE_OFFSET_COMPATIBLE_DURATIONS",
+      "x_interpretation_boundary": "保留真实X时间和周期身份；整体移相不等于持续时间错误，缓冲成本单报。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "继续固定呼气",
+          "G_B": "保持当前已下发G",
+          "mode_B": "保持原模式",
+          "rule_refs": [
+            "R06"
+          ],
+          "comparison_note": "不能在当前停留中无限追加等待，也不能把错相直接当速率偏慢。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "继续下一预设周期",
+          "G_B": "可进入有界自然缓冲",
+          "mode_B": "自然缓冲",
+          "rule_refs": [
+            "R08"
+          ],
+          "comparison_note": "缓冲在完整周期边界开始，占T；不是要求停留，不增加练习成功累计。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "继续预设I",
+          "G_B": "取决于对齐、质量及预算条件",
+          "mode_B": "缓冲/中性/收尾依条件判断",
+          "rule_refs": [
+            "R02",
+            "R04",
+            "R05",
+            "R08"
+          ],
+          "comparison_note": "条件满足可新完整周期，耗尽或失效转中性/收尾；输入不足不能唯一判定。",
+          "decision_status": "CONDITIONAL_INPUT_INSUFFICIENT"
+        }
+      ]
+    },
+    {
+      "case_id": "C03",
+      "source_case_id": "ST03",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#ST03",
+      "structure": "吸—停—呼—停",
+      "setup": "可用历史窗确认吸/呼持续偏慢，不是单次抖动或单纯恒定错相。当前尺度为既有合法尺度，绝对上限仍须核对。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "当前周期未结束，持续偏慢已被可靠历史记录确认，当前X仍可辨。"
+        },
+        {
+          "point": "T2",
+          "facts": "到达完整周期边界；候选下一尺度在总尺度、单次变化及各步骤绝对域内。"
+        },
+        {
+          "point": "T3",
+          "facts": "后续可用窗显示稳定跟随当前较慢G，回归观察条件满足；此时又到合法周期边界。"
+        }
+      ],
+      "x_evidence_class": "KNOWN_SLOW_RATE",
+      "x_interpretation_boundary": "X相对I的偏差与X对G的跟随分报；记录尺度、漂移和偏移占时，回归不保证成功。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "保持预设I",
+          "G_B": "保持当前已下发周期",
+          "mode_B": "保持原模式",
+          "rule_refs": [
+            "R06"
+          ],
+          "comparison_note": "可确认偏慢不意味着可改当前步骤。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "下一预设I周期",
+          "G_B": "下一完整周期按有界尺度放慢吸/呼",
+          "mode_B": "受限放慢",
+          "rule_refs": [
+            "R07"
+          ],
+          "comparison_note": "停留不延长；计划必须整体满足结构与绝对域，不逐步截断。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "继续I",
+          "G_B": "下一周期有限减小偏移",
+          "mode_B": "回归",
+          "rule_refs": [
+            "R09"
+          ],
+          "comparison_note": "不得快于I；跟随较慢G不证明已接近I或更有效。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        }
+      ]
+    },
+    {
+      "case_id": "C04",
+      "source_case_id": "ST04",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#ST04",
+      "structure": "吸—停—呼—停",
+      "setup": "当前G处于停留。接下来发生质量变化，没有共同暂停或主动停止请求。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "运动干扰使输入质量不可用；当前停留步骤尚未按原计划结束。"
+        },
+        {
+          "point": "T2",
+          "facts": "不可用状态持续，已到原预设转呼气时点。"
+        },
+        {
+          "point": "T3",
+          "facts": "之后出现新的完整可用窗，并到达可提交完整新周期的合法边界；此前故障区间没有补充原始数据。"
+        }
+      ],
+      "x_evidence_class": "UNUSABLE_INTERVAL_UNKNOWN",
+      "x_interpretation_boundary": "故障区间未知，不当行为失败；B降级者仍保留B原分配。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "保留预设停留时序",
+          "G_B": "中断当前要求，转中性自然呼吸",
+          "mode_B": "中性引导",
+          "rule_refs": [
+            "R04"
+          ],
+          "comparison_note": "不是延长停留到数据恢复；撤下当前实际/成功含义。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "按预设转呼气",
+          "G_B": "保持中性",
+          "mode_B": "中性引导",
+          "rule_refs": [
+            "R04",
+            "R05"
+          ],
+          "comparison_note": "A仅观测受影响；B不增长成功累计，静态占位不代表当前X。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "继续预设I",
+          "G_B": "合法边界开始有界新周期",
+          "mode_B": "恢复后的合法新周期",
+          "rule_refs": [
+            "R05"
+          ],
+          "comparison_note": "只用新可靠事件；不补播、跳接或擦掉故障史。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        }
+      ]
+    },
+    {
+      "case_id": "C05",
+      "source_case_id": "ST05",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#ST05",
+      "structure": "吸—停—呼—停",
+      "setup": "个人局部纹理已达到呈现上限。当前X可辨，原始记录仍继续；两方案使用共同预算。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "当前周期内继续收到正常可辨事件，局部纹理已无进一步可见增量。"
+        },
+        {
+          "point": "T2",
+          "facts": "当前周期结束后，剩余预算不足再容纳一个完整周期。"
+        },
+        {
+          "point": "T3",
+          "facts": "共同预算到达结束时点，没有另外批准的加时。"
+        }
+      ],
+      "x_evidence_class": "KNOWN_EVENTS_WITH_VISUAL_SATURATION",
+      "x_interpretation_boundary": "继续保留已发生X，显示饱和不能用来删记录或推断效果。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "预设场景与G照常",
+          "G_B": "当前G照常",
+          "mode_B": "原模式",
+          "rule_refs": [
+            "R06"
+          ],
+          "comparison_note": "视觉饱和不压掉原始X记录，不等同计量饱和或个人达标。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "不启动新周期并收尾",
+          "G_B": "不启动新周期并收尾",
+          "mode_B": "收尾自然呼吸",
+          "rule_refs": [
+            "R02"
+          ],
+          "comparison_note": "不赶做，不为再增加纹理而加时或放宽容差。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "按共同预算结束",
+          "G_B": "按共同预算结束",
+          "mode_B": "结束",
+          "rule_refs": [
+            "R02"
+          ],
+          "comparison_note": "未完成和未知分开；不按B完成次数另定成功分母。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        }
+      ]
+    },
+    {
+      "case_id": "C06",
+      "source_case_id": "FD01",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#FD01",
+      "structure": "主吸—补吸—长呼",
+      "setup": "G采用共同I，未发生适应。三个实际步骤均独立可辨，周期和步骤身份明确。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "引导与独立实际记录均进入主吸。"
+        },
+        {
+          "point": "T2",
+          "facts": "同周期进入补吸，原始记录可确认这是独立第二次吸气；当前状态未归零。"
+        },
+        {
+          "point": "T3",
+          "facts": "同周期进入长呼，完整三步依序发生且均可辨。"
+        }
+      ],
+      "x_evidence_class": "KNOWN_THREE_DISTINCT_STEPS",
+      "x_interpretation_boundary": "不能仅按总周期时长判完整三步；两方案都不能从G动画生成X。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "预设主吸",
+          "G_B": "主吸提示与实际主吸响应分离",
+          "mode_B": "理想跟随",
+          "rule_refs": [
+            "R06"
+          ],
+          "comparison_note": "G提示不是实际X的替身。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "预设补吸从当前状态继续",
+          "G_B": "补潮提示与已确认实际补吸响应分离",
+          "mode_B": "理想跟随",
+          "rule_refs": [
+            "R06"
+          ],
+          "comparison_note": "只有真实可辨补吸才有实际补流；不清零重吸。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "预设长呼",
+          "G_B": "长回流提示与真实呼气响应分离",
+          "mode_B": "理想跟随",
+          "rule_refs": [
+            "R06",
+            "R09"
+          ],
+          "comparison_note": "完整三步与时长分别核查；共同复色只读模块时间。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        }
+      ]
+    },
+    {
+      "case_id": "C07",
+      "source_case_id": "FD02",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#FD02",
+      "structure": "主吸—补吸—长呼",
+      "setup": "可靠独立记录确认：主吸后直接进入呼气，中间没有发生补吸。当前引导周期已下发。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "G转到预定补吸时点；实际已经进入呼气。"
+        },
+        {
+          "point": "T2",
+          "facts": "G按原计划转入长呼；实际持续呼气。"
+        },
+        {
+          "point": "T3",
+          "facts": "当前引导周期结束。下一次适应所需的完整历史窗和分类条件未在本题给出。"
+        }
+      ],
+      "x_evidence_class": "KNOWN_MISSING_STEP",
+      "x_interpretation_boundary": "这是已知未发生的步骤，不是技术未知；不计三步完整达成，也不自动计完整G成功。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "按预设补吸",
+          "G_B": "保留已下发G，不插入追补",
+          "mode_B": "保持当前计划",
+          "rule_refs": [
+            "R06"
+          ],
+          "comparison_note": "已知缺补吸，不以计划补潮或第二峰补造实际。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "按预设长呼",
+          "G_B": "保留有效长呼G",
+          "mode_B": "保持当前计划",
+          "rule_refs": [
+            "R06"
+          ],
+          "comparison_note": "不显示未发生的实际第二补流；不能改写为三步完整。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "下一预设周期",
+          "G_B": "下一周期按可用窗和规则决定",
+          "mode_B": "后续动作条件不足",
+          "rule_refs": [
+            "R07",
+            "R10"
+          ],
+          "comparison_note": "不能凭一次缺口自动无界放慢，保持缺步骤事实。",
+          "decision_status": "CONDITIONAL_INPUT_INSUFFICIENT"
+        }
+      ]
+    },
+    {
+      "case_id": "C08",
+      "source_case_id": "FD03",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#FD03",
+      "structure": "主吸—补吸—长呼",
+      "setup": "引导已准备进入下一周期，实际记录仍属于上一实际周期。采集先后与接收先后可能不同，本题不提供跨设备时钟差值。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "G开始新的主吸；独立记录显示实际还在上一实际呼气。"
+        },
+        {
+          "point": "T2",
+          "facts": "收到一条迟到消息；其采集顺序和原周期身份明确归于上一实际周期。"
+        },
+        {
+          "point": "T3",
+          "facts": "再次到达合法决策边界，但未给出能区分速率偏慢或稳定错相的足够历史事实。"
+        }
+      ],
+      "x_evidence_class": "CROSS_CYCLE_BY_ACQUISITION_TIME",
+      "x_interpretation_boundary": "保留X自身周期和时间；I评价可平移起点但不扭曲步骤次序/时长，接收不等于发生。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "继续预设新周期",
+          "G_B": "保持新周期已下发G",
+          "mode_B": "当前计划",
+          "rule_refs": [
+            "R06"
+          ],
+          "comparison_note": "实际旧周期不因新G重置；G/X无须强制一一对应。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "继续预设",
+          "G_B": "保持有效G",
+          "mode_B": "当前计划",
+          "rule_refs": [
+            "R06"
+          ],
+          "comparison_note": "X按采集身份归属，不按接收时间复制到两个周期。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "继续预设I",
+          "G_B": "依据后续速率/错相证据决定",
+          "mode_B": "后续动作条件不足",
+          "rule_refs": [
+            "R07",
+            "R08",
+            "R10"
+          ],
+          "comparison_note": "缺分类事实时不能唯一选放慢或缓冲，更不能改变独立实际起止。",
+          "decision_status": "CONDITIONAL_INPUT_INSUFFICIENT"
+        }
+      ]
+    },
+    {
+      "case_id": "C09",
+      "source_case_id": "FD04",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#FD04",
+      "structure": "主吸—补吸—长呼",
+      "setup": "当前G处于补吸。之后发生连接/数据流变化；题设没有丢失区间的额外参考输入。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "数据流中断，当前补吸原始信号丢失。"
+        },
+        {
+          "point": "T2",
+          "facts": "连接恢复并收到第一帧，但尚未构成完整可用窗。"
+        },
+        {
+          "point": "T3",
+          "facts": "新的完整可用窗成立并到达合法新周期边界，只有恢复后的新事件可用。"
+        }
+      ],
+      "x_evidence_class": "MISSING_SIGNAL_NOT_BEHAVIOR_FAILURE",
+      "x_interpretation_boundary": "丢失段保持未知；外部延迟、可用窗与恢复时间分开记录。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "继续预设补吸",
+          "G_B": "撤下当前要求转中性",
+          "mode_B": "中性引导",
+          "rule_refs": [
+            "R04"
+          ],
+          "comparison_note": "丢失段不算漏补吸错误，也不算成功；当前实际补流撤下。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "继续固定计划",
+          "G_B": "维持中性",
+          "mode_B": "中性引导",
+          "rule_refs": [
+            "R05"
+          ],
+          "comparison_note": "连通首帧不等于步骤可辨或可立即恢复。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "继续预设新周期",
+          "G_B": "使用有界新完整周期",
+          "mode_B": "恢复后新周期",
+          "rule_refs": [
+            "R05"
+          ],
+          "comparison_note": "只显示新可靠事件，不补播断流时补吸，不擦掉故障史。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        }
+      ]
+    },
+    {
+      "case_id": "C10",
+      "source_case_id": "FD05",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#FD05",
+      "structure": "主吸—补吸—长呼",
+      "setup": "在当前周期中任一方案的使用者提出共同人工暂停。没有停止研究或退出授权的附加决定。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "收到暂停请求，当前步骤尚未完成。"
+        },
+        {
+          "point": "T2",
+          "facts": "使用者选择恢复，进入两方案共同的固定恢复说明/过渡；B质量检查尚待完成。"
+        },
+        {
+          "point": "T3",
+          "facts": "固定过渡结束，可开始一个完整新周期，但B是否已满足可用窗及合法边界未给出。"
+        }
+      ],
+      "x_evidence_class": "INTERRUPTED_CYCLE_NOT_SIGNAL_LOSS",
+      "x_interpretation_boundary": "人工暂停本身不证明信号丢失；原周期不算完整结构，设备继续记录与否依真实授权。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "立即撤下当前要求",
+          "G_B": "立即撤下当前要求",
+          "mode_B": "人工暂停",
+          "rule_refs": [
+            "R03"
+          ],
+          "comparison_note": "当前周期记中断，不要求保持最后姿势；继续记录须有原授权。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "共同固定恢复说明",
+          "G_B": "相同固定恢复说明",
+          "mode_B": "共同恢复过渡",
+          "rule_refs": [
+            "R03",
+            "R05"
+          ],
+          "comparison_note": "暂停不计T，恢复过渡计T；A恢复时序不由X决定。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "新完整预设周期",
+          "G_B": "可用窗及边界满足才启动新周期，否则中性",
+          "mode_B": "依B质量与边界判断",
+          "rule_refs": [
+            "R05"
+          ],
+          "comparison_note": "不强制补齐旧步骤；恢复、缓冲、质量中性与数据丢失分别记录。",
+          "decision_status": "CONDITIONAL_INPUT_INSUFFICIENT"
+        }
+      ]
+    },
+    {
+      "case_id": "C11",
+      "source_case_id": "FD06",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#FD06",
+      "structure": "主吸—补吸—长呼",
+      "setup": "B此前已达到允许的放慢尺度上限。实际仍可辨偏慢，稳定/回归条件未满足，I保持原任务参照。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "当前已下发周期尚在进行，收到持续偏慢的可辨事件。"
+        },
+        {
+          "point": "T2",
+          "facts": "周期边界仍未稳定，剩余缓冲预算也已耗尽。"
+        },
+        {
+          "point": "T3",
+          "facts": "共同预算结束或使用者明确停止。"
+        }
+      ],
+      "x_evidence_class": "KNOWN_SLOW_AT_ADAPTATION_LIMIT",
+      "x_interpretation_boundary": "G跟随高也不替代I达成；未回归不是删掉原分配或有效情绪结果的理由。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "固定I",
+          "G_B": "保持当前有界周期，不扩大尺度",
+          "mode_B": "已有受限计划",
+          "rule_refs": [
+            "R06",
+            "R07"
+          ],
+          "comparison_note": "达到上限须记录；不能继续移走I迎合X。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "继续固定或按共同选择停止",
+          "G_B": "转中性自然呼吸",
+          "mode_B": "中性引导",
+          "rule_refs": [
+            "R07",
+            "R08"
+          ],
+          "comparison_note": "不无限等待，不继续成功累计；可靠事实仍保留。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "共同收尾/停止",
+          "G_B": "共同收尾/停止",
+          "mode_B": "结束或停止",
+          "rule_refs": [
+            "R01",
+            "R02"
+          ],
+          "comparison_note": "未回归、少完成和代价如实保留，不删人制造成功。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        }
+      ]
+    },
+    {
+      "case_id": "C12",
+      "source_case_id": "FD07",
+      "source": "agent/design/design-foundation-20261008/06-paired-storyboards.tex#FD07",
+      "structure": "主吸—补吸—长呼",
+      "setup": "连接正常且波形存在，但两个吸气事件是否独立无法可靠判别。部分呼气仍可辨；这不是已确认缺少补吸。",
+      "observations": [
+        {
+          "point": "T1",
+          "facts": "G到预设补吸时段；原始波形不足以确定独立第二次吸气。"
+        },
+        {
+          "point": "T2",
+          "facts": "后续呼气可辨，但此前两次吸气的结构身份仍无法确认。"
+        },
+        {
+          "point": "T3",
+          "facts": "进入下一周期或范围审查时，完整三步的可辨性仍未建立。"
+        }
+      ],
+      "x_evidence_class": "UNKNOWN_STEP_WITH_KNOWN_PARTIAL_DATA",
+      "x_interpretation_boundary": "补吸未知与可辨呼气可以同时存在；覆盖与可判定性分报，不把未知记作补吸失败或零成功。",
+      "criteria": [
+        {
+          "point": "T1",
+          "G_A": "继续预设补吸",
+          "G_B": "关键步骤不可辨，转中性说明",
+          "mode_B": "中性引导",
+          "rule_refs": [
+            "R04"
+          ],
+          "comparison_note": "不绘制已确认第二实际补流，不把连通当结构完整。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T2",
+          "G_A": "继续预设长呼",
+          "G_B": "保持中性自然呼吸",
+          "mode_B": "中性引导",
+          "rule_refs": [
+            "R04",
+            "R05"
+          ],
+          "comparison_note": "研究记录可保留已知呼气，不能用它补完整结构。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        },
+        {
+          "point": "T3",
+          "G_A": "按既定预算与共同程序",
+          "G_B": "恢复仍需可辨窗，否则保持中性并审查范围",
+          "mode_B": "中性/待可辨性核查",
+          "rule_refs": [
+            "R05",
+            "R10"
+          ],
+          "comparison_note": "长期不可辨应缩小范围或简化，不能宣称三步闭环已完成。",
+          "decision_status": "GIVEN_PRECONDITIONS_ONLY_NOT_OBSERVED_RESULT"
+        }
+      ]
+    }
+  ]
+}

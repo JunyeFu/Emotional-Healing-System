@@ -1,8 +1,8 @@
 {
   "task_id": "A-01",
   "title": "A-01 I/G/X原始证据离线重建 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "A-01注册状态WAIT_DEP仅保留原范围。当前任务更新为I/G/X原始证据离线重建；处理类型REVISE_FOR_NEW_BASELINE。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "A-01保持WAIT_DEP、owner空值和原签收边界。2.5只读消费已将3条原始投递与2条核心接受的软件报告分表，35操作重放一致，原件未改；不补步骤、完整周期、时钟映射或有效G/X。真实测量、访问权限和独立复核仍待。",
   "historical_acceptance": {
     "reviewer": "未签署",
     "date": "尚未发生",
@@ -32,7 +32,9 @@
         "重建输入表",
         "独立算法规格",
         "ODES-20261008设计交付：在独立X重建中保留中断/缺步骤/未知/跨周期，不读取在线成功为真值；设计文件和示意已交付，真实执行及独立复核仍待完成。",
-        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：phase_identifiability；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。"
+        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：phase_identifiability；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。",
+        "2026-11-06：prepare消费runtime_index，沿既有RawEvidenceBundle/P-02封存身份保留原分配、控制及教学/呈现回执。未提供索引的旧输入保持；输出五张原事实表与限定复核JSON，不自动生成计分G/X或时钟映射。",
+        "第20批：2.5步骤/撤下回执保留客户端、Unity原始时点/帧与控制/周期身份；重发、迟到报告和当前控制上下文分开。Unity解析/镜像/回调、P-02保存及A-01分表已接。"
       ]
     },
     {
@@ -50,14 +52,22 @@
       "heading": "验证与结果",
       "paragraphs": [
         "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。",
+        "分析模块、归档新用例与A-01合同联合56项 /165.83s通过；含18项新归档用例、原收益/无差异/更差/地板/缺失及缺设备不删PANAS等现有回归。软件情景不是研究结果。",
+        "既有2.3/2.4合成本机运行原件分别消费19/27条控制、0/8条教学回执，严格封存与确定重放通过，禁网络读取且原件字节保持。核心呈现回执和独立X均为0，四模块仍为MODULE_NOT_OBSERVED；不存在用教学帧补成核心G/X。",
+        "本批原有跨模块18项复核通过，确认已调用真实G-02/X-01/P-01/P-02/A-01。新四项教学退出先因缺事件表失败，补齐后归档22项、分析及教学生命周期等联合102项 /184.92s通过；门凭证/时钟/显示仍合成，不能支持完整LIVE或研究资格。",
+        "第20批12项定向例与397项核心/存储回归通过；Unity 2022 A/B各8解析例、14/15镜像控制及各7回调检查，旧2.4及更早版本回归通过。全部新回调为合成，没有2.5实际绘制或联合TCP演示。",
+        "实际C#合成包封存为3投递/2报告，35操作重放一致；完整六输入A-01只读消费且原件未改，X事件为0，不推断整周期或时钟映射。"
       ]
     },
     {
       "heading": "偏离与修复闭环",
       "paragraphs": [
         "旧同反馈与固定Target口径已从当前任务范围撤回；旧PF界、原功效或同Actual题不能自动复用。",
-        "真实缺口：重建输入表；独立算法规格；差异与缺失报告"
+        "真实缺口：重建输入表；独立算法规格；差异与缺失报告",
+        "发现原prepare忽略新归档上下文；现核对规范化表的原组别/顺序/randomized。教学导出曾丢预览范围、索引曾未绑定原封存身份，新增反例失败后补齐；直接消费已有archive_hash，不再建另一套哈希。非合成批次拒绝把dev归档列入正式队列。",
+        "补齐A-01登记暴露/流程完成事件导出，不再只看逐块显示数。四案例保留G-02已暴露退出、X-01原预约与分配、0/1显示和0完成，原件不变。复制原件的只读SQL查看曾产生本机sidecar，保留并单列；关闭读取连接后对已关闭合成副本做不可变读取，未改原数据文件。",
+        "修复Unity撤下周期null变空字符串的跨语言差异，Python与Unity同步限制模板步骤身份/顺序。软件首帧报告不补前序或完整周期，迟到报告不按收到时点重写原始时钟。"
       ]
     },
     {
@@ -70,7 +80,10 @@
       "heading": "上下游交接",
       "paragraphs": [
         "原依赖：P-02、S-02；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：重建输入表；独立算法规格；差异与缺失报告"
+        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：重建输入表；独立算法规格；差异与缺失报告",
+        "P-02/X-01提供同一封存会话和原分配；S-01/S-02仍需实际时钟映射、有效G及独立X/误差依据。前测引用只保留原值，不代替问卷服务核验；教学evidence_mode不证明桌面或真人。A-03原领取设计不刷新，A-05真实锁定分析仍未执行。",
+        "A-01新增runtime_training_events.csv，只读导出两类既有原事件和实际事件计数；材料版本、暴露回执、原分配及Python记录时间保留。零显示不代替零暴露，零事件也不证明无先前暴露；离线不重查当前门或重分配。CLI与直接API输出一致；真实前测来源、批准、可靠X和完整LIVE链另取。",
+        "第20批P-01/F-05/U-01/P-02/A-01共同交接步骤/撤下报告；Unity实际绘制、时钟映射与可靠X/G对应、TD只读消费仍待。报告与原始投递分开，A-01已消费2.5；未接入正式研究入口或扩张原领取/签收。X-03可选策略不作首版前置。"
       ]
     },
     {
@@ -83,8 +96,9 @@
     {
       "heading": "收尾与下一包",
       "paragraphs": [
-        "新修订状态：NEW_SCOPE_NOT_EXECUTED",
-        "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。"
+        "新修订状态：SOFTWARE_CANDIDATE_TESTED_REAL_EVIDENCE_PENDING",
+        "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。",
+        "下一执行门为对应活动权限、真实波形/标注与时间映射、参数及原件责任人；现有原件只有开发运行，不能据此关闭AC1–AC3。显示遮挡待办沿U-01单独处理，整体修复目标保持进行中。"
       ]
     },
     {
@@ -109,8 +123,8 @@
     },
     {
       "id": "A01-N03",
-      "status": "OPEN_OFFLINE_PIPELINE_AND_DIFF_REPORT",
-      "description": "存储读取及核心重放不等于同步、事件、L3重建和自动差报告，完整AC未交付",
+      "status": "CANDIDATE_PIPELINE_REAL_DIFF_PENDING",
+      "description": "六类输入分析候选与新分配归档只读消费已实现并验证；真实同步、独立事件与在线/离线差异原件仍缺。",
       "source": "agent/tasks/A-01/outputs/current-rebuild.json"
     },
     {
@@ -123,6 +137,25 @@
       "id": "A-01-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "I/G/X原始证据离线重建；新业务证据未由文档刷新取得。"
+    },
+    {
+      "id": "A01-RUNTIME-20261106",
+      "status": "LOCAL_ARCHIVE_CONSUMER_TESTED",
+      "description": "56项联合回归和两份既有合成运行归档核对通过；原分配/教学范围保留，实际G/X不由回执生成。",
+      "source": "agent/tasks/A-01/evidence/runtime-archive-20261106.json"
+    },
+    {
+      "id": "A01-TEACHING-EVENTS-20261106",
+      "status": "LOCAL_EXIT_CHAIN_TESTED",
+      "description": "102项联合验证及两组四个教学退出案例通过：1暴露、0/1显示、0完成，原分配保留；前测/显示/门凭证仍合成，真实入口和批准不变。",
+      "source": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
+    },
+    {
+      "id": "A-01-V25-RECEIPTS",
+      "status": "DEVELOPMENT_RECEIPTS_EXPORTS_VERIFIED_DRAW_PENDING",
+      "description": "原生合成回调与封存/A-01只读消费通过，原始投递与接受报告分开；无实际绘制、时钟映射、完整周期或新真人验收。",
+      "source": "agent/tasks/U-01/evidence/breath-receipts-20261106.json",
+      "keep_together": true
     }
   ],
   "next_task": "按业务注册表及实际依赖推进",
@@ -194,6 +227,22 @@
     {
       "path": "agent/design/design-foundation-20261008/operational-design.json",
       "label": "操作设计 operational-design.json"
+    },
+    {
+      "label": "新分配与教学归档消费证据",
+      "path": "agent/tasks/A-01/evidence/runtime-archive-20261106.json"
+    },
+    {
+      "label": "唯一分析入口及六类输入格式",
+      "path": "agent/modules/srp_analysis/README.md"
+    },
+    {
+      "label": "暴露/显示/完成分离及教学退出跨模块证据",
+      "path": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
+    },
+    {
+      "label": "2.5回执及跨语言消费证据",
+      "path": "agent/tasks/U-01/evidence/breath-receipts-20261106.json"
     }
   ],
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",

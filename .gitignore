@@ -34,6 +34,12 @@ Desktop.ini
 *.csv
 !agent/tasks/Q-02/outputs/responses.csv
 !agent/tasks/Q-02/outputs/revisions.csv
+!agent/tasks/Q-02/outputs/needs-interviews.csv
+!agent/tasks/Q-02/outputs/costs.csv
+!agent/tasks/Q-01/outputs/current-roster.csv
+!agent/tasks/Q-01/outputs/current-expert-reviews.csv
+!agent/tasks/Q-01/outputs/current-reconstruction-responses.csv
+!agent/tasks/Q-01/outputs/language-review.csv
 !**/当前解锁独立任务包/**/inputs/*.csv
 !**/24_团队任务与项目治理/audit_upgrade/*.csv
 !requirements.txt

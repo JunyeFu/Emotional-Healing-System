@@ -1,0 +1,90 @@
+{
+  "task_id": "T-01",
+  "date": "2026-11-06",
+  "scope": "TOUCHDESIGNER_BUNDLED_PYTHON_ADAPTER_ONLY_NO_TOE_UI_OR_DEVICE",
+  "python_version": "3.11.10",
+  "checks": [
+    {
+      "name": "telemetry-v24",
+      "accepted": true,
+      "expected": true,
+      "code": null
+    },
+    {
+      "name": "formal-telemetry",
+      "accepted": false,
+      "expected": false,
+      "code": "CONTRACT_CANDIDATE_FORMAL_FORBIDDEN"
+    },
+    {
+      "name": "bad-step",
+      "accepted": false,
+      "expected": false,
+      "code": "CONTRACT_INVALID_STEP_ID"
+    },
+    {
+      "name": "stale-policy",
+      "accepted": false,
+      "expected": false,
+      "code": "CONTRACT_WILLIAMS_POLICY_REFERENCE_FORBIDDEN"
+    },
+    {
+      "name": "telemetry-v23",
+      "accepted": true,
+      "expected": true,
+      "code": null
+    },
+    {
+      "name": "formal-telemetry",
+      "accepted": false,
+      "expected": false,
+      "code": "CONTRACT_CANDIDATE_FORMAL_FORBIDDEN"
+    },
+    {
+      "name": "bad-step",
+      "accepted": false,
+      "expected": false,
+      "code": "CONTRACT_INVALID_STEP_ID"
+    },
+    {
+      "name": "unknown-version",
+      "accepted": false,
+      "expected": false,
+      "code": "CONTRACT_UNSUPPORTED_VERSION"
+    },
+    {
+      "name": "stale-policy-reference",
+      "accepted": false,
+      "expected": false,
+      "code": "CONTRACT_WILLIAMS_POLICY_REFERENCE_FORBIDDEN"
+    },
+    {
+      "name": "missing-step",
+      "accepted": false,
+      "expected": false,
+      "code": "CONTRACT_MISSING_FIELD"
+    },
+    {
+      "name": "legacy-v21-telemetry-formal-rejected",
+      "accepted": false,
+      "expected": false,
+      "code": "FORMAL_V21_REJECTED"
+    },
+    {
+      "name": "legacy-v21-telemetry",
+      "accepted": true,
+      "expected": true,
+      "code": null
+    },
+    {
+      "name": "legacy-v22-telemetry",
+      "accepted": true,
+      "expected": true,
+      "code": null
+    }
+  ],
+  "pass": true,
+  "new_human_signoff": null,
+  "toe_ui_tested": false,
+  "adapter_source_changed": false
+}

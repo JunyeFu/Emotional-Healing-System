@@ -1,8 +1,8 @@
 {
   "task_id": "U-01",
   "title": "U-01 Unity控制镜像与实际呈现回执 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "U-01注册状态DONE仅保留原范围。当前任务更新为Unity控制镜像与实际呈现回执；处理类型REVISE_FOR_NEW_BASELINE。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "U-01原DONE与签收保持原范围。2.5解析/镜像/回调及分层消费已有开发证据，本批A目标Storm离屏绘制与同机QPC候选通过；联合TCP、实际回执、B原生天气和最终显示未验收，主工程6000未迁移。",
   "historical_acceptance": {
     "reviewer": "傅钧烨",
     "date": "2026-09-07 +08:00",
@@ -27,10 +27,14 @@
     {
       "heading": "实际交付",
       "paragraphs": [
-        "本轮交付当前TASK、专项交接、design-revision.json及来源更新；不声称运行或研究已完成。",
+        "设计基线材料包括当前TASK、专项交接、design-revision.json与来源索引；2026-11-06新增软件修复及验证分层见本节，真实研究仍未完成。",
         "Unity控制镜像与实际呈现回执修订交接",
         "控制镜像说明",
-        "呈现时间证据规格"
+        "呈现时间证据规格",
+        "2026-11-06消费者增量：实际C#消费者修复版本、候选正式模式、步骤字段与缺manifest边界；同轮真实TCP验证19条控制/ACK、教学暴露登记、封存和重放，输入/时钟为合成。",
+        "2026-11-06追加2.4实际消费者、文字预览组件及独立帧回执。显示/流程完成与控制ACK分离，主工程版本和原签收不变；桌面遮挡失败及未运行范围单独保留。",
+        "第20批：2.5步骤/撤下回执保留客户端、Unity原始时点/帧与控制/周期身份；重发、迟到报告和当前控制上下文分开。Unity解析/镜像/回调、P-02保存及A-01分表已接。",
+        "第21批新增A目标粒子投影/绘制与显式同机QPC开发连接；只验证Storm离屏，未实现B原生天气。"
       ]
     },
     {
@@ -48,14 +52,20 @@
       "heading": "验证与结果",
       "paragraphs": [
         "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。",
+        "本轮联合422项Python回归通过；各证据按源码/解释器/隔离Editor/TCP互通分层，不转成主工程呈现、真实设备或真人验收。",
+        "隔离2022.3.62f3中，2.4实际C#消费者58例、27条新控制、57条旧控制、6个镜像反例及4项帧回执门通过。固定A文字Player在真实Python计时180.0557秒内回报八块帧，完成同轮TCP、封存及重放；核心时钟仍为合成。系统安全提示遮挡桌面，软件帧不能证明无遮挡显示，另一组与640小窗尚未运行。 联合573项Python回归通过；TD自带Python3.11.10的13例遥测接收/拒绝通过。",
+        "第20批12项定向例与397项核心/存储回归通过；Unity 2022 A/B各8解析例、14/15镜像控制及各7回调检查，旧2.4及更早版本回归通过。全部新回调为合成，没有2.5实际绘制或联合TCP演示。",
+        "实际C#合成包封存为3投递/2报告，35操作重放一致；完整六输入A-01只读消费且原件未改，X事件为0，不推断整周期或时钟映射。",
+        "第21批Storm合成计划驱动实际相机粒子绘制，61项检查通过；A不读X，B抽象圈排除。直接QPC位于Python调用区间，Unity Stopwatch起点不一致已避开；不是延迟/跨设备校准或联合TCP验收。"
       ]
     },
     {
       "heading": "偏离与修复闭环",
       "paragraphs": [
         "旧同反馈与固定Target口径已从当前任务范围撤回；旧PF界、原功效或同Actual题不能自动复用。",
-        "真实缺口：控制镜像说明；呈现时间证据规格；异常回执表"
+        "真实缺口：控制镜像说明；呈现时间证据规格；异常回执表",
+        "修复Unity撤下周期null变空字符串的跨语言差异，Python与Unity同步限制模板步骤身份/顺序。软件首帧报告不补前序或完整周期，迟到报告不按收到时点重写原始时钟。"
       ]
     },
     {
@@ -68,7 +78,8 @@
       "heading": "上下游交接",
       "paragraphs": [
         "原依赖：F-01、F-03、F-05、P-01；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：控制镜像说明；呈现时间证据规格；异常回执表"
+        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：控制镜像说明；呈现时间证据规格；异常回执表",
+        "第21批A目标层/同机QPC候选交接见U-02限定记录；下一项为真实2.5TCP、目标相机与回执同次运行，再接B原生天气、可靠X/G及TD。离屏像素不转为有效G/整周期/真人验收，领取输入及原签收保持。"
       ]
     },
     {
@@ -82,7 +93,8 @@
       "heading": "收尾与下一包",
       "paragraphs": [
         "新修订状态：ORIGINAL_DONE_NEW_SCOPE_REQUIRES_REVIEW",
-        "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。"
+        "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。",
+        "下一显示验证须由用户手动取消系统提示，再核对无遮挡固定A、B与640小窗；不以现有帧回执代替桌面观察。实际教学还需配对示范/配音、同预算观察与活动批准；主工程6000、可靠X、A/B实际控制、正式冻结和真人复核另取证。"
       ]
     },
     {
@@ -121,6 +133,24 @@
       "id": "U-01-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "Unity控制镜像与实际呈现回执；新业务证据未由文档刷新取得。"
+    },
+    {
+      "id": "U-01-CONSUMER-20261106",
+      "status": "LOCAL_CONSUMER_TESTED",
+      "description": "实际C#消费者修复版本、候选正式模式、步骤字段与缺manifest边界；同轮真实TCP验证19条控制/ACK、教学暴露登记、封存和重放，输入/时钟为合成。",
+      "source": "agent/tasks/U-01/evidence/v23-consumer-20261106.json"
+    },
+    {
+      "id": "U-01-TRAINING-RENDER-20261106",
+      "status": "FRAMES_ONLY_VIEW_OCCLUDED",
+      "description": "2.4隔离组件及固定A真实180秒/八块软件帧/重放通过；系统提示遮挡，不作无遮挡显示或真人教学验收。",
+      "source": "agent/tasks/U-01/evidence/v24-consumer-20261106.json"
+    },
+    {
+      "id": "U-01-V25-RECEIPTS",
+      "status": "OFFSCREEN_A_TARGET_VERIFIED_INTEGRATED_PRESENTATION_PENDING",
+      "description": "原生回调/分层消费及本批A目标离屏/同机QPC候选通过；2.5联合TCP呈现、实际回执、B原生天气、可靠X/G和TD仍待。",
+      "source": "agent/tasks/U-02/evidence/target-render-20261106.json"
     }
   ],
   "next_task": "按业务注册表及实际依赖推进",
@@ -134,7 +164,7 @@
       "path": "agent/validation/U-01_第二人审核报告_已签署.md"
     },
     {
-      "label": "打开本轮 Unity 验证结果",
+      "label": "原范围软件验证记录",
       "path": "agent/tasks/U-01/evidence/verification.json"
     },
     {
@@ -168,6 +198,26 @@
     {
       "path": "agent/design/design-foundation-20261008/04-review-audit.pdf",
       "label": "当前设计基线 04-review-audit.pdf"
+    },
+    {
+      "label": "2.3消费者分层验证",
+      "path": "agent/tasks/U-01/evidence/v23-consumer-20261106.json"
+    },
+    {
+      "label": "新分配与2.3消费者合同",
+      "path": "agent/modules/communication/contracts/williams-v2-development.md"
+    },
+    {
+      "label": "2.4消费者与验证边界",
+      "path": "agent/tasks/U-01/evidence/v24-consumer-20261106.json"
+    },
+    {
+      "label": "2.5回执及跨语言消费证据",
+      "path": "agent/tasks/U-01/evidence/breath-receipts-20261106.json"
+    },
+    {
+      "label": "A目标离屏与同机时钟限定证据",
+      "path": "agent/tasks/U-02/evidence/target-render-20261106.json"
     }
   ],
   "previous_conclusion_202609": "U-01历史DONE与真实签收保持不变。本轮迁移主机校验入口、隔离新证据并实际重跑Unity：14项EditMode、3项PlayMode通过；19控制、19ACK、12回执及故障矩阵与历史语义一致。实际场景呈现、正式装配和真实设备链仍由下游验证。",
@@ -178,5 +228,6 @@
       "after_section": "实际交付"
     }
   ],
-  "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008"
+  "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
+  "compact_source_links": true
 }

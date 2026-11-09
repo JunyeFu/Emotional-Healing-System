@@ -61,5 +61,58 @@
   "analysis_entrypoint": "agent/runtime/srp-analysis.cmd",
   "real_data_analysis": "NOT_RUN",
   "formal_analysis_authorized": false,
-  "historical_implementation_ref": "../archive/pre-analysis-closure-20261019/outputs/current-rebuild.json"
+  "historical_implementation_ref": "../archive/pre-analysis-closure-20261019/outputs/current-rebuild.json",
+  "local_williams_runtime_consumer_20261106": {
+    "runtime_index_fields": [
+      "research_id",
+      "session_id",
+      "archive_ref",
+      "archive_hash"
+    ],
+    "runtime_versions": [
+      "2.3",
+      "2.4",
+      "2.5"
+    ],
+    "allocation_versions": [
+      "2.0",
+      "2.1"
+    ],
+    "original_allocation_check": "ARM_ORDER_RANDOMIZED_VS_SEALED_CONTEXT",
+    "sealed_replay_required": true,
+    "existing_archive_identity_bound_to_bundle": true,
+    "training_scope_preserved": true,
+    "clock_mapping_inferred": false,
+    "G_or_X_inferred_from_receipts": false,
+    "real_pre_measurement_source_validated": false,
+    "evidence": "agent/tasks/A-01/evidence/runtime-archive-20261106.json",
+    "real_acceptance": null,
+    "increment_evidence": "agent/tasks/U-01/evidence/breath-receipts-20261106.json"
+  },
+  "local_training_event_consumer_20261106": {
+    "output_table": "runtime_training_events.csv",
+    "registered_exposure_separate_from_display_and_completion": true,
+    "teaching_exit_phases": [
+      "before_first_display",
+      "after_first_display"
+    ],
+    "both_arms_tested": true,
+    "original_allocation_retained": true,
+    "offline_reveals_or_live_gate_calls": false,
+    "missing_event_proves_unexposed": false,
+    "full_live_chain_accepted": false,
+    "evidence": "agent/tasks/A-01/evidence/teaching-events-20261106.json",
+    "new_human_signoff": null
+  },
+  "local_breath_receipt_consumer_20261106": {
+    "raw_table": "runtime_breath_receipts.csv",
+    "accepted_report_table": "runtime_breath_presentations.csv",
+    "raw_delivery_and_accepted_reports_separate": true,
+    "clock_mapping_inferred": false,
+    "whole_cycle_presentation_inferred": false,
+    "G_or_X_inferred": false,
+    "source_bytes_preserved": true,
+    "evidence": "agent/tasks/U-01/evidence/breath-receipts-20261106.json",
+    "new_human_signoff": null
+  }
 }

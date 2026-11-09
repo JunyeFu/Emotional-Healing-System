@@ -9,10 +9,35 @@ from frame_clock import RawFrame
 from ring_buffer import RingBuffer
 from .protocol import MODES, NOTIFY_UUID, WRITE_UUID, command, date_command
 
+SERVICE_UUID = "f000efe0-0451-4000-0000-00000000b000"
+STANDARD_NOTIFY = tuple(
+    tuple("0000" + short + "-0000-1000-8000-00805f9b34fb" for short in pair)
+    for pair in (("180d", "2a37"), ("180f", "2a19"))
+)
+ECTRI_SUBSCRIBE_GAP = .5
+ECTRI_READY_DELAY = 1.0
+
+
+class PrivateServiceMissing(ConnectionError):
+    pass
+
+
+def private_endpoints(services):
+    service = services.get_service(SERVICE_UUID)
+    if service is None:
+        raise PrivateServiceMissing("BIGRUN_PRIVATE_SERVICE_MISSING EFE0")
+    rx, tx = (service.get_characteristic(uuid) for uuid in (NOTIFY_UUID, WRITE_UUID))
+    if rx is None or not {"notify", "indicate"}.intersection(rx.properties):
+        raise PrivateServiceMissing("BIGRUN_NOTIFY_UNAVAILABLE EFE3")
+    if tx is None or not {"write", "write-without-response"}.intersection(tx.properties):
+        raise PrivateServiceMissing("BIGRUN_WRITE_UNAVAILABLE EFE1")
+    return rx, tx
+
 
 class BigRunDriver(DeviceDriver):
     def __init__(self, address, recording, *, mode="observe", ecg_hz=None,
-                 acc_hz=None, resp_profile=None, client_factory=None, packet_observer=None):
+                 acc_hz=None, resp_profile=None, client_factory=None, packet_observer=None,
+                 ble_device=None, desktop_profile=False, discovery_observer=None):
         if mode not in {"observe", *MODES}:
             raise ValueError("UNKNOWN_MODE")
         for rate in (ecg_hz, acc_hz):
@@ -21,8 +46,14 @@ class BigRunDriver(DeviceDriver):
         self.address, self.recording, self.mode = address, recording, mode
         self.ecg_hz, self.acc_hz = ecg_hz, acc_hz
         self.client_factory = client_factory
+        self.ble_device = ble_device
+        self.desktop_profile = desktop_profile
+        self.discovery_observer = discovery_observer
+        self.standard_rx = []
+        self.standard_values = {}
         self.packet_observer = packet_observer
         self.client = None
+        self.rx, self.tx = NOTIFY_UUID, WRITE_UUID
         self.failure = None
         self.config = {}
         self.mode_readback_verified = False
@@ -30,6 +61,7 @@ class BigRunDriver(DeviceDriver):
         self._data_received = False
         self._config_event = None
         self._notifying = False
+        self._active_notifications = []
         self._ecg_anchor = None
         self._acc_anchor = None
         self._ecg_index = self._acc_index = 0
@@ -57,22 +89,47 @@ class BigRunDriver(DeviceDriver):
 
     async def connect(self):
         factory = self.client_factory
-        target = self.address
+        target = self.ble_device if self.ble_device is not None else self.address
         options = {}
         self.failure = asyncio.get_running_loop().create_future()
         self._config_event = asyncio.Event()
         if factory is None:
             from bleak import BleakClient, BleakScanner
-            self.connection_phase = "scan"
-            target = await BleakScanner.find_device_by_address(self.address)
-            if target is None:
-                raise ConnectionError("BIGRUN_NOT_ADVERTISING")
+            if self.ble_device is None:
+                self.connection_phase = "scan"
+                target = await BleakScanner.find_device_by_address(self.address)
+                if target is None:
+                    raise ConnectionError("BIGRUN_NOT_ADVERTISING")
             factory = BleakClient
             if sys.platform == "win32":
                 options["winrt"] = {"use_cached_services": False}
+                if self.desktop_profile:
+                    from .winrt_profile import EctriWinRTClient
+                    options.update(backend=EctriWinRTClient, discovery_observer=self.discovery_observer)
+                    # Only specify an address type actually seen in an advertisement.
+                    adv = getattr(getattr(target, "details", None), "adv", None)
+                    kind = getattr(getattr(adv, "bluetooth_address_type", None), "name", "")
+                    if kind in ("RANDOM", "PUBLIC"):
+                        options["winrt"]["address_type"] = kind.lower()
+                else:
+                    options["services"] = [SERVICE_UUID]
         self.connection_phase = "connect_gatt"
         self.client = factory(target, disconnected_callback=self._disconnected, **options)
         await self.client.connect()
+        if self.client_factory is None:
+            self.connection_phase = "discover_services"
+            services = self.client.services
+            try:
+                self.recording.gatt_snapshot(services, self.client.mtu_size)
+            except OSError as exc:
+                raise RuntimeError(f"BIGRUN_GATT_RECORDING_FAILED: {exc}") from exc
+            self.rx, self.tx = private_endpoints(services)
+            if self.desktop_profile:
+                for service_id, char_id in STANDARD_NOTIFY:
+                    service = services.get_service(service_id)
+                    char = service.get_characteristic(char_id) if service is not None else None
+                    if char is not None and "notify" in char.properties:
+                        self.standard_rx.append(char)
         self.connection_phase = "connected_gatt"
         return self.is_connected
 
@@ -129,7 +186,9 @@ class BigRunDriver(DeviceDriver):
     async def _write(self, data):
         if self.failure.done():
             await self.failure
-        await self.client.write_gatt_char(WRITE_UUID, data, response=True)
+        # ECTRI uses ATT Write Command on EFE1 when the characteristic permits it.
+        response = "write-without-response" not in getattr(self.tx, "properties", ())
+        await self.client.write_gatt_char(self.tx, data, response=response)
         if self.failure.done():
             await self.failure
 
@@ -155,13 +214,25 @@ class BigRunDriver(DeviceDriver):
     async def start_streaming(self):
         self._data_received = False
         self.connection_phase = "subscribe"
-        await self.client.start_notify(NOTIFY_UUID, self._notification)
+        def standard_value(sender, data):
+            self.standard_values[str(sender.uuid)] = bytes(data).hex()
+
+        for char in self.standard_rx:
+            await self.client.start_notify(char, standard_value)
+            self._active_notifications.append(char)
+            await asyncio.sleep(ECTRI_SUBSCRIBE_GAP)
+        await self.client.start_notify(self.rx, self._notification)
+        self._active_notifications.append(self.rx)
         self._notifying = True
+        if self.desktop_profile:
+            # Both ECTRI captures wait about 1 s after the private CCCD.
+            await asyncio.sleep(ECTRI_READY_DELAY)
         self.connection_phase = "initialize"
         # ECTRI ManDevice startup: calendar, device info, battery, ECG settings.
         # Calendar time is NOT a sample clock; offline history/settings are untouched.
         await self._write(date_command(datetime.now()))
-        for data in (command(0x0F, 5), command(0x0F, 6), command(0x42, 6),
+        query_storage = (command(0x0F, 0x64, 2),) if self.desktop_profile else ()
+        for data in (command(0x0F, 5), command(0x0F, 6), *query_storage, command(0x42, 6),
                      command(0x42, 1), command(0x42, 0x0B, 0)):
             await self._write(data)
         self.connection_phase = "read_mode"
@@ -183,6 +254,12 @@ class BigRunDriver(DeviceDriver):
             self.mode_readback_verified = True
         self.connection_phase = "start_acquisition"
         await self._write(command(0x14, 4, 0, 1))
+        if self.desktop_profile:
+            # Status reads on the BRT08898 ManDevice path. Do not fetch or
+            # acknowledge historical records, delete data or change belt modes.
+            for query in ((0x0F, 0x65), (0x2E, 2), (0x0F, 0x91),
+                          (0x0F, 0x89), (0x56, 0)):
+                await self._write(command(*query))
         self.connection_phase = "receiving" if self._data_received else "waiting_for_data"
 
     def drain_frame(self):
@@ -204,10 +281,13 @@ class BigRunDriver(DeviceDriver):
         )
 
     async def stop(self):
-        notifying, self._notifying = self._notifying, False
+        self._notifying = False
         try:
-            if self.is_connected and notifying:
-                await self.client.stop_notify(NOTIFY_UUID)
+            for char in reversed(self._active_notifications):
+                if self.is_connected:
+                    await self.client.stop_notify(char)
         finally:
-            if self.is_connected:
+            self._active_notifications.clear()
+            if self.client is not None:
+                # A closed radio link may still own WinRT service handles.
                 await self.client.disconnect()

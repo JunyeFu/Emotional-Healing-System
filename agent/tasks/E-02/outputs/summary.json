@@ -1,8 +1,8 @@
 {
   "task_id": "E-02",
   "title": "E-02 Level B需求与认知活动执行 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "E-02注册状态BLOCKED_EXTERNAL仅保留原范围。当前任务更新为Level B需求与认知活动执行；处理类型REVISE_FOR_NEW_BASELINE。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "E-02保持BLOCKED_EXTERNAL、未领取未签收。与Q-02共用12学生、8需求子集及两轮各6人候选；旧12–16/24–32仅为历史估算。材料交接完成本地订正，活动凭证、真实角色、材料冻结、执行与修订关闭尚未取得。",
   "historical_acceptance": {
     "reviewer": "未签收",
     "date": "无",
@@ -13,7 +13,7 @@
     {
       "heading": "当前结论",
       "paragraphs": [
-        "本包采用固定A与受限适应B整包基线；共享I、独立G/X及同预算。新设计、真实运行与正式许可分别成立。"
+        "前6人发现问题，后6名新人核查修订，两轮均覆盖两条件；不把设计候选写成活动冻结或真实人数。"
       ]
     },
     {
@@ -27,28 +27,22 @@
     {
       "heading": "实际交付",
       "paragraphs": [
-        "本轮交付当前TASK、专项交接、design-revision.json及来源更新；不声称运行或研究已完成。",
-        "Level B需求与认知活动执行修订交接",
-        "访谈原件",
-        "编码分歧"
+        "当前候选人数、单条件A7/B8题蓝图、需求访谈和完整成本交接已对齐Q-02。",
+        "E-02不另造模板；复用responses/revisions/needs-interviews/costs四份空表，实际原话和记录保存在获批仓库外。"
       ]
     },
     {
       "heading": "执行过程与关键决定",
       "paragraphs": [
-        "A固定引导圈及预设场景，本人数据只进入评估，不改变参与者输出",
-        "B数据驱动场景原生受限适应，合法边界调整G后趋向共同I",
-        "I共同理想/G有效下发/X独立实际分离；同预算，未知不补成功",
-        "PANAS-NA前测校正主要候选；I达成/G跟随/成本独立，不沿用旧PF非劣界",
-        "理解题按实际功能适配；SCCI只操纵检查；真实设备与新运行未经本轮验收",
-        "本包专项：Level B需求与认知活动执行"
+        "先取得相应活动凭证、E-01真实关闭、实名执行/两编码/冻结角色及实际材料冻结；不要求整个G-05先DONE，也不由软件结果自动放行。",
+        "首张条件示意前登记暴露；无回执不展示。需求既有经历先问；每人一条件、一次核心，修订轮用新人。",
+        "A不提供本人实际X，专属题不与B作总正确率排名。独立作答和认知追问分计时，未测填null/NOT_MEASURED，不能填零。"
       ]
     },
     {
       "heading": "验证与结果",
       "paragraphs": [
-        "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "81项相关材料、历史再现与步骤测量检查通过；这些检查只支持本地材料一致性，不是12名真人活动或最终Unity回归。"
       ]
     },
     {
@@ -67,8 +61,8 @@
     {
       "heading": "上下游交接",
       "paragraphs": [
-        "原依赖：Q-02、E-01、U12-05；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：访谈原件；编码分歧；可用性及修改证据"
+        "Q-02提供当前题文和四份空模板；E-02取得实际素材/评分复核、执行与成本原件、双人编码原分歧、新人复测及最终构建回归。",
+        "真实活动凭证、执行人/编码者/冻结人和活动冻结仍缺，完成数保持空；取得真实签收后才交Q-03等下游。"
       ]
     },
     {
@@ -81,8 +75,7 @@
     {
       "heading": "收尾与下一包",
       "paragraphs": [
-        "新修订状态：NEW_SCOPE_NOT_EXECUTED",
-        "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。"
+        "本地材料订正完成；真实活动未启动，BLOCKED_EXTERNAL与新签收NOT_SIGNED保持。"
       ]
     },
     {
@@ -96,7 +89,7 @@
     {
       "id": "E02-N01",
       "status": "FIXED_ARCHIVE_AND_CURRENT_RULES",
-      "description": "两旧第8步方案实际归档，三层/重复理解/固定12人不再作当前执行门",
+      "description": "两旧第8步方案仍归档；旧固定12人验收不冒充当前冻结，当前设计另有12人候选且仍待真实批准",
       "source": "agent/tasks/E-02/outputs/current-execution.md"
     },
     {
@@ -108,13 +101,19 @@
     {
       "id": "E02-N03",
       "status": "OPEN_REAL_FREEZE_ACTIVITY_AND_CLOSURE",
-      "description": "人数/阈值与材料冻结、实际批准/角色/记录、真实构建复测和签署未完成",
+      "description": "当前12/8/两轮6人设计候选已对齐；实际批准、角色、材料/人数冻结、记录和新构建回归未完成",
       "source": "agent/tasks/E-02/outputs/current-execution.json"
     },
     {
       "id": "E-02-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "Level B需求与认知活动执行；新业务证据未由文档刷新取得。"
+    },
+    {
+      "id": "E02-20261106-HANDOFF",
+      "status": "LOCAL_MATERIALS_ALIGNED_REAL_EXECUTION_PENDING",
+      "description": "单条件题文与需求/成本模板由Q-02统一提供；真实活动、双人编码及修订关闭另取证",
+      "source": "agent/tasks/Q-02/evidence/levelb-materials-20261106.json"
     }
   ],
   "next_task": "按业务注册表及实际依赖推进",
@@ -170,6 +169,22 @@
     {
       "path": "agent/design/design-foundation-20261008/04-review-audit.pdf",
       "label": "当前设计基线 04-review-audit.pdf"
+    },
+    {
+      "label": "本批材料及失败修复证据",
+      "path": "agent/tasks/Q-02/evidence/levelb-materials-20261106.json"
+    },
+    {
+      "label": "当前参与者题文候选",
+      "path": "agent/tasks/Q-02/outputs/participant-item-blueprint.json"
+    },
+    {
+      "label": "需求访谈空模板",
+      "path": "agent/tasks/Q-02/outputs/needs-interviews.csv"
+    },
+    {
+      "label": "完整成本空模板",
+      "path": "agent/tasks/Q-02/outputs/costs.csv"
     }
   ],
   "previous_conclusion_202609": "E-02仍BLOCKED_EXTERNAL、未领取未签收。两旧第8步方案实际归档，当前四层认知预试、单条件/单次体验和修订关闭交接订正；70项合成/交接检查通过，没有真人预试或新Unity回归。",
@@ -180,5 +195,6 @@
       "after_section": "实际交付"
     }
   ],
-  "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008"
+  "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
+  "operational_design_candidate": "ODES-20261008"
 }

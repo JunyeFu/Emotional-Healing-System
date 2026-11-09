@@ -40,9 +40,16 @@ agent/runtime/srp-analysis.cmd analyze --input D:/SRP-Data/derived/batch-01 --ou
 - `runtime.csv`：`research_id,module_id,kind,start_s,end_s,cycle_id,step_id,phase,I_duration_s,presented`。kind=module/G/adaptation/pause/help/exit；module提供固定起止T，G只导入实际有效提示，presented仅有呈现证据才true。start/end是已经S-01对齐的共同实验秒，不自行推断时钟映射。
 - `annotations.csv`：`research_id,module_id,cycle_id,step_id,phase,start_s,end_s,status,source,validation_ref`。source只认independent_annotation/validated_detector，必须有独立验证引用；status=UNKNOWN或不完整周期保留未知。编号来自离线标注，不抄在线成功/周期标签。
 - `device_index.csv`：`research_id,archive_ref,host_origin_ns`。archive_ref在bundle根内指向归档目录。解码使用P-02严格封存核验；主机接收时间、名义批次时间不冒充已校准设备时钟。
+- 新分配运行原件使用可选`runtime_index.csv`，artifact_id=`runtime_index`、family=`runtime_facts`；字段为`research_id,session_id,archive_ref,archive_hash`。archive_ref在bundle根内指向含archive.json和seal.json的会话目录；archive_hash直接取P-02 seal.json已有的archive_hash，不另建哈希算法。索引本身沿RawEvidenceBundle既有字节身份机制登记，因此原封存身份也进入同一输入身份。不要用别的会话或后来完成的顺序替换原件。
 - 配置模板见[analysis-spec.template.json](analysis-spec.template.json)。未核实字段为null/false，不用演练数值替代；真实时钟映射/事件验证、单位、采样率与门槛由S-01/S-02/Q-03提供。模板的量表题键仅是一般NA10/PA10工作映射，最终表单必须重新核对。
 
 当前运行适配的是上述明确的规范化CSV导出与BigRun P-02包；不会自动识别任意问卷平台列名，也没有实现新的在线呼吸检测器。导出者按字段契约提供实际事实。不能识别的呼吸步骤仍未知，PANAS路径不因此删除。
+
+`runtime_index`提供时，prepare严格核查封存和确定性重放，读取2.3/2.4原分配上下文，核对分配表中的原组别、Williams顺序及randomized标志。输出allocation_witnesses.csv、runtime_control_facts.csv、runtime_training_receipts.csv、runtime_training_events.csv、runtime_render_receipts.csv及runtime_archive_review.json；保留整序列概率、前测引用和源记录编号。索引未覆盖的参与者明确列出；退出和完成字段保持声明原值，另列核心实际状态，不据此删人或重分配。非合成分析不能把dev运行登记为正式队列。
+
+`runtime_training_events.csv`只读保留`condition_training_exposed`及`condition_training_completed`原事件，包括材料版本、不透明暴露回执与原分配引用；使用同一源记录编号、Python记录时间和完整payload_json，不查询当前G-02或重新分配。登记暴露、逐块显示回执和流程完成分别消费；首块显示前退出仍保留原分配及登记事件。事件计数为零只表示该封存内未观察到对应事件，不证明没有先前暴露，也不证明理解或桌面可见。
+
+教学回执与其控制的text_plan_preview/candidate_only范围一起输出；rendered只说明消费者自报软件帧，不能证明无遮挡或真人看见。控制ACK不会生成呈现回执，教学帧不会生成核心G，任何回执均不会生成真实X。Python记录时刻与Unity本地渲染时刻分列，不自动换算时钟。新的原件读取也不自动补写用于计分的runtime.csv、annotations.csv或问卷；规范化时间映射、实际G、独立X和真实前测来源仍由对应原件责任人提供。旧无runtime_index输入行为保持。
 
 ## 计算定义
 
@@ -73,5 +80,7 @@ agent/local/venvs/analysis/Scripts/python.exe -m pytest agent/modules/srp_analys
 ```
 
 新增和历史范围分开核查；旧前测代填功效器移入历史归档，当前入口不再调用。原历史签收、任务状态及领取快照保留。
+
+2.5开发归档另输出runtime_breath_receipts（包括重发的原始投递）及runtime_breath_presentations（核心接受的软件报告），按原件记录ID分别保留。步骤报告不补齐前序缺失、整周期或时钟映射，也不生成有效G/X；2.3/2.4输出结构保持。详见[回执消费证据](../../tasks/U-01/evidence/breath-receipts-20261106.json)。
 
 方法实现依据：[statsmodels MICEData](https://www.statsmodels.org/stable/generated/statsmodels.imputation.mice.MICEData.html)、[MICE update_all](https://www.statsmodels.org/stable/generated/statsmodels.imputation.mice.MICEData.update_all.html)、[OLS HC3](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLSResults.get_robustcov_results.html)、[mice的Barnard-Rubin实现](https://github.com/amices/mice/blob/master/R/barnard.rubin.R)。本地活动统计规格见U12-04，研究主张边界以当前07协议为准。

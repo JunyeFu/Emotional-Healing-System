@@ -1,0 +1,101 @@
+{
+  "material_version": "U12-03-FIXED-ADAPTIVE-TRAINING-v0.2",
+  "status": "CANDIDATE_NOT_RESEARCH_FROZEN",
+  "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
+  "formal_collection_allowed": false,
+  "formal_training_budget_seconds": null,
+  "candidate_budget_seconds": 180,
+  "weather_order": "assignment.weather_sequence",
+  "timeline": [
+    "neutral_preparation",
+    "panas_pre",
+    "allocation_reveal",
+    "condition_training",
+    "core_800s",
+    "panas_post",
+    "effort_comfort",
+    "adapted_understanding_scci_interview"
+  ],
+  "pre_measurement_gate": "allocation_2.1.pre_measurement_receipt_id",
+  "runtime_status": "UNITY_TEXT_COMPONENT_TESTED_DESKTOP_OBSERVATION_OCCLUDED",
+  "common_instruction": "请舒适地跟随，停留不强求，漏步骤不追补。你可以自然呼吸或告诉工作人员停止，体验中不用按键或答题。",
+  "conditions": {
+    "fixed_open_loop": {
+      "label": "固定引导",
+      "cue_mode": "abstract_pacer",
+      "intro": "圆圈是预设引导，场景变化不是你的表现；设备数据只用于评估，不改变画面。",
+      "unavailable": "设备暂时读不到信息时，预设引导和场景仍按原过程继续；画面不会用你的数据判断是否跟上。请继续以舒适为准，也可以自然呼吸或停止。",
+      "recap": "跟随圆圈中的预设引导；场景变化不是对你的评分。无需追补漏过的步骤。你可以随时自然呼吸，或告诉工作人员停止。"
+    },
+    "native_bounded_adaptive": {
+      "label": "场景引导",
+      "cue_mode": "scene_native",
+      "intro": "场景分别显示引导、真实响应和累计变化；引导只在有限范围等待或调整，再继续向预设目标推进，这不是评分。",
+      "unavailable": "设备暂时读不到信息时，画面会说明信息不可用，不把缺失当作已跟上。不要根据暂时缺失的实际反馈追赶；请以舒适为准，也可以自然呼吸或停止。",
+      "recap": "分清引导、实际响应和累计变化；有限等待不保证每一步都跟上，也不要求你追赶。你可以随时自然呼吸，或告诉工作人员停止。"
+    }
+  },
+  "blocks": {
+    "intro": {
+      "seconds": 20,
+      "heading": "认识提示"
+    },
+    "storm": {
+      "seconds": 30,
+      "heading": "吸气、停留、呼气、停留",
+      "body": "先看一轮示范，再舒适地跟随一轮：吸气，吸气后短暂停留，呼气，呼气后短暂停留。两次停留是不同步骤；不必勉强停留。"
+    },
+    "heat": {
+      "seconds": 30,
+      "heading": "吸气、较长呼气",
+      "body": "先看一轮示范，再舒适地跟随一轮：吸气，再用较长的时间呼气，之后开始下一轮。不必用力延长。"
+    },
+    "snow": {
+      "seconds": 30,
+      "heading": "平稳吸气、平稳呼气",
+      "body": "先看一轮示范，再舒适地跟随一轮：平稳吸气，再平稳呼气，两段提示的持续时间相同。以舒适为准。"
+    },
+    "fade": {
+      "seconds": 30,
+      "heading": "吸气、轻补吸气、呼气",
+      "body": "先看一轮示范，再舒适地跟随一轮：先吸气，再轻轻补一次吸气，随后缓缓呼气。两次吸气是不同步骤；无需勉强补气。"
+    },
+    "unavailable": {
+      "seconds": 20,
+      "heading": "信息暂时不可用"
+    },
+    "recap": {
+      "seconds": 20,
+      "heading": "舒适跟随与停止"
+    }
+  },
+  "production": {
+    "weather_cycles": {
+      "demonstration": 1,
+      "invited_practice": 1
+    },
+    "breath_timing_source": "session_manifest.breath_config",
+    "remaining_weather_block_time": "static_orientation_or_rest_no_acceleration",
+    "demonstration_label": "示范记录，不是你当前的状态",
+    "paired_clips": "PENDING",
+    "voice_timing": "PENDING",
+    "actual_display_receipts": "PENDING",
+    "participant_observations": "PENDING",
+    "independent_review": "PENDING",
+    "human_acceptance": "NOT_SIGNED"
+  },
+  "participation": {
+    "conditions_per_participant": 1,
+    "mastery_based_extension": false,
+    "exclude_for_slow_learning": false,
+    "understanding_before_emotion_post": false,
+    "emotion_reporting_requires_understanding_pass": false,
+    "additional_help": "record_reason_duration_content_version_without_changing_assignment",
+    "completion_means": "procedure_and_budget_only_not_mastery"
+  },
+  "historical_material": {
+    "script": "teaching.md",
+    "contract": "contract.json",
+    "scope": "ORIGINAL_TWO_REPRESENTATION_CANDIDATE_NOT_CURRENT_A_SCRIPT"
+  }
+}

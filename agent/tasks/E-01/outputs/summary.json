@@ -1,8 +1,8 @@
 {
   "task_id": "E-01",
   "title": "E-01 Level A专家与独立重建执行 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "E-01注册状态BLOCKED_EXTERNAL仅保留原范围。当前任务更新为Level A专家与独立重建执行；处理类型REVISE_FOR_NEW_BASELINE。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "E-01保持BLOCKED_EXTERNAL、未领取未签收。已承接Q-01的8评审/2重建子集/12例规则输入及协调人准则候选；真实活动凭证、人员、材料采用/准则冻结、独立回答、视觉复核和签署仍未完成。",
   "historical_acceptance": {
     "reviewer": "未签收",
     "date": "无",
@@ -13,7 +13,7 @@
     {
       "heading": "当前结论",
       "paragraphs": [
-        "本包采用固定A与受限适应B整包基线；共享I、独立G/X及同预算。新设计、真实运行与正式许可分别成立。"
+        "评审池8位中含2位重建者，语言人员优先在池内安排；缺能力另列资源，不把候选安排记为真实到场。"
       ]
     },
     {
@@ -27,35 +27,29 @@
     {
       "heading": "实际交付",
       "paragraphs": [
-        "本轮交付当前TASK、专项交接、design-revision.json及来源更新；不声称运行或研究已完成。",
-        "Level A专家与独立重建执行修订交接",
-        "真实活动原件",
-        "失败修订"
+        "Q-01新增14页无逐例答案的规则输入册及协调人准则，E-01复用而不另建版本；原四空表及中文回译隔离输入保持。",
+        "本批没有生成实际人员、回答或评分；文本规则输入不能充当实际三帧或成品画面。"
       ]
     },
     {
       "heading": "执行过程与关键决定",
       "paragraphs": [
-        "A固定引导圈及预设场景，本人数据只进入评估，不改变参与者输出",
-        "B数据驱动场景原生受限适应，合法边界调整G后趋向共同I",
-        "I共同理想/G有效下发/X独立实际分离；同预算，未知不补成功",
-        "PANAS-NA前测校正主要候选；I达成/G跟随/成本独立，不沿用旧PF非劣界",
-        "理解题按实际功能适配；SCCI只操纵检查；真实设备与新运行未经本轮验收",
-        "本包专项：Level A专家与独立重建执行"
+        "实际范围、角色及材料采用成立后，只向回答者发公共输入；完整仓库、原注释故事板和准则不能一并发给回答者。",
+        "先保存各自回答和此前接触，再讨论差异；对照准则若有争议先独立核查，不预填通过或以多数票抹去重大问题。",
+        "原三帧/成品可见性、实际回译和构念审查仍按真实证据执行，transfer_deferred不扩为跨任务转移结论。"
       ]
     },
     {
       "heading": "验证与结果",
       "paragraphs": [
-        "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "65项相关检查及3子用例通过，另6项核心教学登记机制回归通过；仅支持本地输入/准则分离和交接一致，不是8位真人活动。"
       ]
     },
     {
       "heading": "偏离与修复闭环",
       "paragraphs": [
-        "旧同反馈与固定Target口径已从当前任务范围撤回；旧PF界、原功效或同Actual题不能自动复用。",
-        "真实缺口：真实活动原件；失败修订；独立重建结果"
+        "无答案规则输入与私有准则候选已准备，实际采用、准则冻结和独立复核尚未完成。",
+        "活动凭证、实名能力、真实独立回答、三帧/成品检查、修订及签署仍缺。"
       ]
     },
     {
@@ -67,8 +61,8 @@
     {
       "heading": "上下游交接",
       "paragraphs": [
-        "原依赖：Q-01、U12-05；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：真实活动原件；失败修订；独立重建结果"
+        "Q-01统一公共输入与协调人候选，E-01记录实际材料/分发、角色、原回答和分歧；真实原件留获批仓库外。",
+        "文本只支持规则可重建性准备；原三帧/成品检查与真实Level A结果仍须取得，E-02不由软件通过自动解锁。"
       ]
     },
     {
@@ -81,8 +75,7 @@
     {
       "heading": "收尾与下一包",
       "paragraphs": [
-        "新修订状态：NEW_SCOPE_NOT_EXECUTED",
-        "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。"
+        "本地输入已补；真实采用、独立人员与活动批准是执行硬门，业务状态与实际完成空值保持。"
       ]
     },
     {
@@ -102,13 +95,19 @@
     {
       "id": "E01-N02",
       "status": "OPEN_REAL_ACTIVITY_AND_MATERIAL_FREEZE",
-      "description": "批准、15名人员、评分含义冻结、真实结果及签署未完成，CLI报告不自带完整原始来源束",
+      "description": "当前8评审/2子集的真实角色、活动凭证、实际材料/准则冻结、独立回答/视觉检查及签署未完成",
       "source": "agent/tasks/E-01/outputs/current-execution.md"
     },
     {
       "id": "E-01-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "Level A专家与独立重建执行；新业务证据未由文档刷新取得。"
+    },
+    {
+      "id": "E01-20261106-CURRENT-HANDOFF",
+      "status": "CURRENT_CANDIDATE_ALIGNED_ACTIVITY_NOT_RUN",
+      "description": "12例规则输入与准则候选已补，实际采用/人员/凭证/执行仍待取得",
+      "source": "agent/tasks/Q-01/evidence/current-review-materials-20261106.json"
     }
   ],
   "next_task": "按业务注册表及实际依赖推进",
@@ -160,6 +159,30 @@
     {
       "path": "agent/design/design-foundation-20261008/04-review-audit.pdf",
       "label": "当前设计基线 04-review-audit.pdf"
+    },
+    {
+      "label": "当前评审与回译提纲",
+      "path": "agent/tasks/Q-01/outputs/review-guide.md"
+    },
+    {
+      "label": "当前共享候选",
+      "path": "agent/tasks/Q-01/outputs/current-review-plan.json"
+    },
+    {
+      "label": "本批限定验证与实际待办",
+      "path": "agent/tasks/Q-01/evidence/current-review-materials-20261106.json"
+    },
+    {
+      "label": "本批限定证据与真实待办",
+      "path": "agent/tasks/Q-01/evidence/reconstruction-inputs-20261106.json"
+    },
+    {
+      "label": "回答者规则输入册",
+      "path": "human/tasks/Q-01/reconstruction-inputs.pdf"
+    },
+    {
+      "label": "协调人准则候选勿分发",
+      "path": "agent/tasks/Q-01/outputs/reconstruction-coordinator-candidate.json"
     }
   ],
   "previous_conclusion_202609": "E-01仍BLOCKED_EXTERNAL、未领取未签收。三份旧第7步原件实际归档，当前专家/重建执行和G-01消费者订正；38项合成与交接检查通过，无真实专家或活动证据。",
@@ -170,5 +193,6 @@
       "after_section": "实际交付"
     }
   ],
-  "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008"
+  "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
+  "operational_design_candidate": "ODES-20261008"
 }

@@ -32,7 +32,8 @@
         "冻结差异表",
         "参数依据索引",
         "ODES-20261008设计交付：按18组待定项、唯一人数账本与前置证据冻结下一版正式参数；设计文件和示意已交付，真实执行及独立复核仍待完成。",
-        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：buffer_total_limit、formal_sample_size；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。"
+        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：buffer_total_limit、formal_sample_size；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。",
+        "2026-11-05材料同步：活动SAP和机器规格采用HC3、PMM k=5/50次/20轮及Rubin合并，I/G/未知与成本独立报告。current-freeze.json的current_analysis读取活动规格；candidate_only仅保留原v1.2候选，0.075/100次不驱动当前分析。正式值与15项真实回执仍为空。"
       ]
     },
     {
@@ -70,7 +71,8 @@
       "heading": "上下游交接",
       "paragraphs": [
         "原依赖：G-05、E-03、U12-09、A-03-CAL；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：冻结差异表；参数依据索引；真实审批与资源账本"
+        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：冻结差异表；参数依据索引；真实审批与资源账本",
+        "2026-11-05材料同步：活动SAP和机器规格采用HC3、PMM k=5/50次/20轮及Rubin合并，I/G/未知与成本独立报告。current-freeze.json的current_analysis读取活动规格；candidate_only仅保留原v1.2候选，0.075/100次不驱动当前分析。正式值与15项真实回执仍为空。"
       ]
     },
     {
@@ -208,6 +210,18 @@
     {
       "path": "agent/design/design-foundation-20261008/operational-design.json",
       "label": "操作设计 operational-design.json"
+    },
+    {
+      "path": "agent/tasks/U12-04/outputs/sap.md",
+      "label": "当前SAP候选"
+    },
+    {
+      "path": "agent/tasks/U12-04/outputs/power_spec.json",
+      "label": "当前统计规格"
+    },
+    {
+      "path": "agent/modules/srp_analysis/analysis-spec.template.json",
+      "label": "分析配置模板"
     }
   ],
   "previous_conclusion_202609": "U12-11仍WAIT_DEP_EXTERNAL、未领取未签署。四原候选实际归档，15项冻结材料与当前空索引已对齐，G-03交接订正；真实盲态校准、参数、机构/资源回执和第二人仍缺，本轮不冻结N或界值，不放行正式研究。",

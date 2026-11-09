@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKmainfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\newfontfamily\titlelatin{SimHei}[AutoFakeBold=2]
+\newCJKfontfamily\titlecjk{SimHei}[AutoFakeBold=2]
+\usepackage[margin=22mm]{geometry}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[unicode,hidelinks,breaklinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[C]{规则重建候选 · 回答者输入\quad\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.28}
+\emergencystretch=3em
+\raggedbottom
+\newcommand{\reviewtitle}[1]{\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{21}{28}\selectfont #1}\end{center}\vspace{8pt}}
+\newcommand{\reviewsection}[1]{\par\Needspace{9\baselineskip}\vspace{10pt}\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{14}{20}\selectfont #1}\end{center}}
+\newcommand{\reviewsubsection}[1]{\par\Needspace{4\baselineskip}\vspace{4pt}\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{12}{18}\selectfont #1}\end{center}}
+\begin{document}
+
+\reviewtitle{两方案规则独立重建输入}
+材料号：RULE-\allowbreak{}REBUILD-\allowbreak{}12-\allowbreak{}20261106。本册不含逐例对照准则；具体采用、分发范围和人员由实际活动冻结。
+
+
+\reviewsubsection{任务与已知信息}
+请根据共同规则，分别重建两方案在每个时点的有效下发G、独立实际X及模式。A为固定开环，B为数据驱动受限适应；I为共同任务参照。
+
+
+A的本人数据仅用于研究记录，不改变参与者输出。B的提示和本人响应分开；共同暂停、停止及预算规则适用于两方案。
+
+
+本题给定可辨性及相对先后关系，不要求从假想波形识别步骤，不提供真实设备时间或已冻结阈值。未给定的窗口、边界或数值请列为不足，并写出条件分支。
+
+
+这是文本规则重建候选，不是成品画面可读性、实际控制运行或传感器有效性验证。请独立回答后再讨论，保留不确定、异议和此前接触材料的事实。
+
+
+\reviewsubsection{所有案例的共同问题}
+1．每个时点A和B的有效G是什么？哪些普通改变可在当前步骤发生，哪些须等下一合法周期？请指出依据。
+
+
+2．研究记录可知哪些X？A、B参与者各能看到什么实际信息？哪些区间或步骤仍未知，哪些是已知未完成？
+
+
+3．每个时点处于什么模式，进入/\allowbreak{}离开的条件是什么？缺少什么事实时不能作唯一决定？
+
+
+4．哪些I达成、G跟随或成本结论可以记录，哪些不能推出？请保留需进一步测量、冻结或核查的事项。
+
+
+\newpage
+\reviewsection{共同规则输入}
+规则沿用当前控制设计的优先级。先检查高优先级条件；普通改变须服从合法边界，已明确的中断条件可即时撤下要求。以下规则不是阈值已冻结或活动获准的证明。
+
+
+R01　前提：明确停止或不适请求。决定及记录：立即撤下练习要求，记录中断；不等周期结束，不强求补做。
+
+
+R02　前提：暴露预算耗尽/\allowbreak{}不可容纳完整下一周期。决定及记录：不启动新周期，进入收尾自然呼吸；不赶做、不加时。
+
+
+R03　前提：共同人工暂停。决定及记录：当前G标中断，允许自然呼吸；暂停不计有效暴露，单报墙钟时间。
+
+
+R04　前提：Q不可用，包括关键步骤无法辨别。决定及记录：撤下实际响应及成功含义，停止个体化；中断当前要求转中性自然呼吸。
+
+
+R05　前提：中性后可用窗未满足或尚非合法边界。决定及记录：保持中性，不凭第一帧恢复；满足后用有界新周期进入，不跳接旧实际。
+
+
+R06　前提：正常周期未结束。决定及记录：保持已下发G，只更新可靠X响应；禁止在停留中无限等待。
+
+
+R07　前提：偏差持续且速率确实偏慢。决定及记录：在下个完整周期有限放慢；达到总界限则转中性，不不断迁就。
+
+
+R08　前提：稳定相位错开、持续时间仍相容。决定及记录：在周期边界使用一次有界自然缓冲，尝试重新对齐；不是盲目继续放慢。
+
+
+R09　前提：G稳定跟随且可用观察窗满足。决定及记录：有偏移则有限回归；无偏移保持I，不能快于I。
+
+
+R10　前提：未满足上述普通适应条件。决定及记录：保持原模式/\allowbreak{}有界计划，不因小抖动或画面尚未变好而改变节奏。
+
+
+\newpage
+\reviewsection{案例 C01}
+结构：吸—停—呼—停
+
+
+初始条件：两方案当前G采用共同I，尚无个人偏移。下列观察均可辨，且题设所指完整可用窗与稳定窗已满足。
+
+
+\reviewsubsection{T1　给定事实}
+当前进入吸气；独立记录能确认吸气，步骤和周期身份明确。没有停止、暂停或预算中断。
+
+
+\reviewsubsection{T2　给定事实}
+按已下发计划进入呼气；独立记录能确认同周期呼气，结构身份保持完整。
+
+
+\reviewsubsection{T3　给定事实}
+完整周期结束；结构及持续时间与I相容。下个完整周期仍可容纳于剩余预算。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C02}
+结构：吸—停—呼—停
+
+
+初始条件：实际完整步骤时长与当前G相容，但各周期存在稳定相位错开。当前G为I；可用窗和对应关系已在题设中确认。
+
+
+\reviewsubsection{T1　给定事实}
+G已进入呼气，独立记录显示实际仍处于前一停留步骤；当前引导周期尚未结束。
+
+
+\reviewsubsection{T2　给定事实}
+当前引导周期结束。相位错开仍在，时长没有逐周期变慢；单次及总缓冲预算尚可用。
+
+
+\reviewsubsection{T3　给定事实}
+随后仍能记录自然呼吸，但本题未给出对齐条件是否满足、预算是否耗尽或是否出现质量变化。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C03}
+结构：吸—停—呼—停
+
+
+初始条件：可用历史窗确认吸/\allowbreak{}呼持续偏慢，不是单次抖动或单纯恒定错相。当前尺度为既有合法尺度，绝对上限仍须核对。
+
+
+\reviewsubsection{T1　给定事实}
+当前周期未结束，持续偏慢已被可靠历史记录确认，当前X仍可辨。
+
+
+\reviewsubsection{T2　给定事实}
+到达完整周期边界；候选下一尺度在总尺度、单次变化及各步骤绝对域内。
+
+
+\reviewsubsection{T3　给定事实}
+后续可用窗显示稳定跟随当前较慢G，回归观察条件满足；此时又到合法周期边界。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C04}
+结构：吸—停—呼—停
+
+
+初始条件：当前G处于停留。接下来发生质量变化，没有共同暂停或主动停止请求。
+
+
+\reviewsubsection{T1　给定事实}
+运动干扰使输入质量不可用；当前停留步骤尚未按原计划结束。
+
+
+\reviewsubsection{T2　给定事实}
+不可用状态持续，已到原预设转呼气时点。
+
+
+\reviewsubsection{T3　给定事实}
+之后出现新的完整可用窗，并到达可提交完整新周期的合法边界；此前故障区间没有补充原始数据。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C05}
+结构：吸—停—呼—停
+
+
+初始条件：个人局部纹理已达到呈现上限。当前X可辨，原始记录仍继续；两方案使用共同预算。
+
+
+\reviewsubsection{T1　给定事实}
+当前周期内继续收到正常可辨事件，局部纹理已无进一步可见增量。
+
+
+\reviewsubsection{T2　给定事实}
+当前周期结束后，剩余预算不足再容纳一个完整周期。
+
+
+\reviewsubsection{T3　给定事实}
+共同预算到达结束时点，没有另外批准的加时。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C06}
+结构：主吸—补吸—长呼
+
+
+初始条件：G采用共同I，未发生适应。三个实际步骤均独立可辨，周期和步骤身份明确。
+
+
+\reviewsubsection{T1　给定事实}
+引导与独立实际记录均进入主吸。
+
+
+\reviewsubsection{T2　给定事实}
+同周期进入补吸，原始记录可确认这是独立第二次吸气；当前状态未归零。
+
+
+\reviewsubsection{T3　给定事实}
+同周期进入长呼，完整三步依序发生且均可辨。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C07}
+结构：主吸—补吸—长呼
+
+
+初始条件：可靠独立记录确认：主吸后直接进入呼气，中间没有发生补吸。当前引导周期已下发。
+
+
+\reviewsubsection{T1　给定事实}
+G转到预定补吸时点；实际已经进入呼气。
+
+
+\reviewsubsection{T2　给定事实}
+G按原计划转入长呼；实际持续呼气。
+
+
+\reviewsubsection{T3　给定事实}
+当前引导周期结束。下一次适应所需的完整历史窗和分类条件未在本题给出。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C08}
+结构：主吸—补吸—长呼
+
+
+初始条件：引导已准备进入下一周期，实际记录仍属于上一实际周期。采集先后与接收先后可能不同，本题不提供跨设备时钟差值。
+
+
+\reviewsubsection{T1　给定事实}
+G开始新的主吸；独立记录显示实际还在上一实际呼气。
+
+
+\reviewsubsection{T2　给定事实}
+收到一条迟到消息；其采集顺序和原周期身份明确归于上一实际周期。
+
+
+\reviewsubsection{T3　给定事实}
+再次到达合法决策边界，但未给出能区分速率偏慢或稳定错相的足够历史事实。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C09}
+结构：主吸—补吸—长呼
+
+
+初始条件：当前G处于补吸。之后发生连接/\allowbreak{}数据流变化；题设没有丢失区间的额外参考输入。
+
+
+\reviewsubsection{T1　给定事实}
+数据流中断，当前补吸原始信号丢失。
+
+
+\reviewsubsection{T2　给定事实}
+连接恢复并收到第一帧，但尚未构成完整可用窗。
+
+
+\reviewsubsection{T3　给定事实}
+新的完整可用窗成立并到达合法新周期边界，只有恢复后的新事件可用。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C10}
+结构：主吸—补吸—长呼
+
+
+初始条件：在当前周期中任一方案的使用者提出共同人工暂停。没有停止研究或退出授权的附加决定。
+
+
+\reviewsubsection{T1　给定事实}
+收到暂停请求，当前步骤尚未完成。
+
+
+\reviewsubsection{T2　给定事实}
+使用者选择恢复，进入两方案共同的固定恢复说明/\allowbreak{}过渡；B质量检查尚待完成。
+
+
+\reviewsubsection{T3　给定事实}
+固定过渡结束，可开始一个完整新周期，但B是否已满足可用窗及合法边界未给出。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C11}
+结构：主吸—补吸—长呼
+
+
+初始条件：B此前已达到允许的放慢尺度上限。实际仍可辨偏慢，稳定/\allowbreak{}回归条件未满足，I保持原任务参照。
+
+
+\reviewsubsection{T1　给定事实}
+当前已下发周期尚在进行，收到持续偏慢的可辨事件。
+
+
+\reviewsubsection{T2　给定事实}
+周期边界仍未稳定，剩余缓冲预算也已耗尽。
+
+
+\reviewsubsection{T3　给定事实}
+共同预算结束或使用者明确停止。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\newpage
+\reviewsection{案例 C12}
+结构：主吸—补吸—长呼
+
+
+初始条件：连接正常且波形存在，但两个吸气事件是否独立无法可靠判别。部分呼气仍可辨；这不是已确认缺少补吸。
+
+
+\reviewsubsection{T1　给定事实}
+G到预设补吸时段；原始波形不足以确定独立第二次吸气。
+
+
+\reviewsubsection{T2　给定事实}
+后续呼气可辨，但此前两次吸气的结构身份仍无法确认。
+
+
+\reviewsubsection{T3　给定事实}
+进入下一周期或范围审查时，完整三步的可辨性仍未建立。
+
+
+\reviewsubsection{请独立提交}
+按首页共同问题分别回答各时点的A/\allowbreak{}B有效G、研究与可见X、模式和条件分支；引用所用规则，说明无法判定及需要核查之处。不要求猜出未提供的阈值或波形。
+
+
+实际回答、独立完成时间及此前接触材料情况由协调人保存在获批位置，本页不预填结论。
+
+
+\end{document}

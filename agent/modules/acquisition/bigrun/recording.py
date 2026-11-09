@@ -54,6 +54,15 @@ class CandidateRecording:
             }, received_ns)
         return packet
 
+    def gatt_snapshot(self, services, mtu):
+        self.archive.append_l1("bigrun_gatt", {
+            "mtu": mtu, "services": [
+                {"uuid": s.uuid, "characteristics": [
+                    {"uuid": c.uuid, "properties": list(c.properties)} for c in s.characteristics
+                ]} for s in services
+            ],
+        }, time.monotonic_ns())
+
     def connection_status(self, phase, error=None):
         self.archive.append_l1("bigrun_connection", {
             "phase": phase, "error": error, "automatic_resume": False,

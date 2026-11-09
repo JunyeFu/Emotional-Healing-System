@@ -1,0 +1,127 @@
+{
+  "task_id": "A-01",
+  "date": "2026-11-06",
+  "scope": "EXISTING_SYNTHETIC_P02_RUNTIME_ORIGINALS_READONLY_NOT_RESEARCH_ACCEPTANCE",
+  "input_content": "No questionnaire, wave or annotation supplied; only existing runtime originals consumed.",
+  "cases": [
+    {
+      "source": "agent/local/artifacts/advisor-consumers-20261106/live-control/recording/sessions/45024a46a590737451af083e128db81efa13bea8e75a29d7e8f3c476b1b5e3b4",
+      "schema_version": "2.3",
+      "allocation_version": "2.0",
+      "original_arm": "fixed_open_loop",
+      "control_count": 19,
+      "teaching_receipt_count": 0,
+      "render_receipt_count": 0,
+      "actual_X_event_count": 0,
+      "module_statuses": [
+        "MODULE_NOT_OBSERVED",
+        "MODULE_NOT_OBSERVED",
+        "MODULE_NOT_OBSERVED",
+        "MODULE_NOT_OBSERVED"
+      ],
+      "original_bytes_preserved": true,
+      "network_denied": true,
+      "sessions": [
+        {
+          "research_id": "SRP-R-GOLDEN-0001",
+          "session_id": "S-SYNTHETIC-UNITY-LIVE-CONTROL",
+          "archive_ref": "runtime/sessions/45024a46a590737451af083e128db81efa13bea8e75a29d7e8f3c476b1b5e3b4",
+          "archive_hash": "sha256:d4412ead7f227b5280cfa8642dddf73f9e32a684564569ffd8978bfd0764fe6c",
+          "runtime_mode": "dev_replay",
+          "runtime_schema_version": "2.3",
+          "source_policy": "replay",
+          "sealed": true,
+          "replay_valid": true,
+          "operation_count": 24,
+          "core_status": "COMPLETED",
+          "core_reason_code": "COMPLETED",
+          "completed_modules": [
+            "storm",
+            "heat",
+            "fade",
+            "snow"
+          ],
+          "declared_completed": true,
+          "declared_withdrawn": false,
+          "training_receipt_count": 0,
+          "render_receipt_count": 0
+        }
+      ],
+      "unindexed_research_ids": [],
+      "witness_scope": "ARCHIVED_VALUES_REPLAY_VALIDATED_NOT_FULL_RANDOMIZATION_LIST_AUDIT",
+      "pre_measurement_scope": "ARCHIVED_REFERENCE_NOT_QUESTIONNAIRE_SOURCE_VALIDATION",
+      "evidence_class": "SYNTHETIC",
+      "research_acceptance": false,
+      "clock_mapping_inferred": false,
+      "actual_G_or_X_inferred": false,
+      "teaching_desktop_visibility_verified": false
+    },
+    {
+      "source": "agent/local/artifacts/advisor-consumers-20261106/v24-fixed-textonly/recording/sessions/0ffa0fa6b7f1cb313b142c0c6a90a0eb97ca9df4d90d1a145adcfe68d75a834c",
+      "schema_version": "2.4",
+      "allocation_version": "2.1",
+      "original_arm": "fixed_open_loop",
+      "control_count": 27,
+      "teaching_receipt_count": 8,
+      "render_receipt_count": 0,
+      "actual_X_event_count": 0,
+      "module_statuses": [
+        "MODULE_NOT_OBSERVED",
+        "MODULE_NOT_OBSERVED",
+        "MODULE_NOT_OBSERVED",
+        "MODULE_NOT_OBSERVED"
+      ],
+      "original_bytes_preserved": true,
+      "network_denied": true,
+      "sessions": [
+        {
+          "research_id": "SRP-R-GOLDEN-0001",
+          "session_id": "S-SYNTHETIC-UNITY-V24-FIXED-TEXTONLY",
+          "archive_ref": "runtime/sessions/0ffa0fa6b7f1cb313b142c0c6a90a0eb97ca9df4d90d1a145adcfe68d75a834c",
+          "archive_hash": "sha256:17a1e0d0cd6a1aedc63a9843bfc53a7138e71c1a743cf23d24c1640fd93ecd59",
+          "runtime_mode": "dev_replay",
+          "runtime_schema_version": "2.4",
+          "source_policy": "replay",
+          "sealed": true,
+          "replay_valid": true,
+          "operation_count": 47,
+          "core_status": "COMPLETED",
+          "core_reason_code": "COMPLETED",
+          "completed_modules": [
+            "heat",
+            "snow",
+            "storm",
+            "fade"
+          ],
+          "declared_completed": true,
+          "declared_withdrawn": false,
+          "training_receipt_count": 8,
+          "render_receipt_count": 0
+        }
+      ],
+      "unindexed_research_ids": [],
+      "witness_scope": "ARCHIVED_VALUES_REPLAY_VALIDATED_NOT_FULL_RANDOMIZATION_LIST_AUDIT",
+      "pre_measurement_scope": "ARCHIVED_REFERENCE_NOT_QUESTIONNAIRE_SOURCE_VALIDATION",
+      "evidence_class": "SYNTHETIC",
+      "research_acceptance": false,
+      "clock_mapping_inferred": false,
+      "actual_G_or_X_inferred": false,
+      "teaching_desktop_visibility_verified": false
+    }
+  ],
+  "implementation": "agent/modules/srp_analysis/runtime_archives.py",
+  "entrypoint": "agent/runtime/srp-analysis.cmd prepare --bundle <six-family-bundle> --out <new-derived-directory>",
+  "test_source": "agent/modules/tests/session_store/test_analysis_runtime_archive.py",
+  "full_randomization_list_audit": false,
+  "new_human_signoff": null,
+  "real_device_or_locked_research_analysis": "NOT_RUN",
+  "verification": {
+    "joint_analysis_and_A01_tests_passed": 56,
+    "seconds": 165.83,
+    "new_archive_cases": 18,
+    "test_scope": "two arms, original assignment mismatch, seal/integrity, sealed identity binding, exit/PANAS retention, real-formal relabelling refusal, offline immutable read",
+    "prior_failure_disposition": "Missing outputs first failed; four later scope/identity assertions failed, then implemented. Initial fixture attribute corrected to public P-02 context.",
+    "existing_cmd_entrypoint": "PASS_MATCHES_DIRECT_API_OUTPUT",
+    "cli_command": "agent/runtime/srp-analysis.cmd prepare --bundle agent/local/artifacts/advisor-analysis-20261106/v24-fixed-textonly/originals/bundle.json --out agent/local/artifacts/advisor-analysis-20261106/v24-cli-prepared"
+  }
+}

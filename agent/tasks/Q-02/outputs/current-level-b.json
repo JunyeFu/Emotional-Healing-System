@@ -56,7 +56,36 @@
       24,
       32
     ],
-    "status": "CONFLICT_REQUIRES_RESEARCH_FREEZE"
+    "status": "CANDIDATE_ALIGNED_ACTIVITY_FREEZE_PENDING",
+    "candidate": {
+      "unique_students": 12,
+      "needs_interviews_subset": 8,
+      "additional_unique_people_for_needs": 0,
+      "condition_totals": {
+        "abstract_pacer": 6,
+        "scene_native": 6
+      },
+      "rounds": [
+        {
+          "round_id": 1,
+          "unique_students": 6,
+          "purpose": "DISCOVER",
+          "both_conditions_required": true
+        },
+        {
+          "round_id": 2,
+          "unique_students": 6,
+          "purpose": "CHECK_REVISION",
+          "both_conditions_required": true
+        }
+      ],
+      "reuse_people_between_rounds": false,
+      "authority": "agent/design/design-foundation-20261008/07-protocol-candidate.tex sections 5,8.1,10.2",
+      "scope": "DESIGN_CANDIDATE_NOT_ACTIVITY_FREEZE_OR_COMPLETION"
+    },
+    "historical_ranges_scope": "PRESERVED_ORIGINAL_REGISTRY_AND_F02_ESTIMATES_NOT_CURRENT_CANDIDATE",
+    "actual_completed_count": null,
+    "actual_needs_interview_count": null
   },
   "timing": {
     "candidate_self_response_p90_limit_seconds": 300,
@@ -89,5 +118,9 @@
   ],
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
   "current_design_revision": "agent/tasks/Q-02/outputs/design-revision.json",
-  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE"
+  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE",
+  "item_ids_scope": "LEGACY_SYNTHETIC_FIXTURE_ONLY_NOT_CURRENT_PROTOCOL",
+  "current_participant_blueprint": "agent/tasks/Q-02/outputs/participant-item-blueprint.json",
+  "current_blueprint_source": "agent/design/design-foundation-20261008/operational-design.json#/materials/comprehension_items",
+  "current_blueprint_validation": "NOT_EXECUTED_NO_REAL_MEDIA_OR_INDEPENDENT_REVIEW"
 }

@@ -91,20 +91,40 @@ def test_active_links_and_sources_resolve():
             assert (path.parent / link).resolve().exists(), link
 
 
-def test_dispatch_only_refreshes_registry_reference_not_inputs():
+def test_dispatch_preserves_claimed_inputs_with_explicit_scope_supplements():
     validator = runpy.run_path(str(GOV / '14_validate_ready_task_packages.py'))
     expected = validator['sha256'](GOV / '05_可领取任务包.csv')
+    _, _, registry = context()
     for task_id in ('A-03', 'T-02', 'U12-03', 'U12-06', 'V-05'):
         path = GOV / '当前解锁独立任务包' / task_id / 'package_manifest.json'
         original = json.loads(git_bytes(ROOT, '6fa45af', path.relative_to(ROOT).as_posix()))
         current = read(path)
         assert current.pop('registry_sha256') == expected
         original.pop('registry_sha256')
-        assert current == original
-    changes = []
-    for path in (GOV / '当前解锁独立任务包').rglob('*'):
-        if path.is_file():
-            original = git_bytes(ROOT, '6fa45af', path.relative_to(ROOT).as_posix())
-            if path.read_bytes().replace(b'\r\n', b'\n') != original.replace(b'\r\n', b'\n'):
-                changes.append(path)
-    assert len(changes) == 5 and all(path.name == 'package_manifest.json' for path in changes)
+        # October design/analysis supplements were authorized additions, not new claimed inputs.
+        assert current['status'] == registry[task_id]['status']
+        if current['status'] in {'IN_PROGRESS', 'IN_REVIEW'}:
+            assert {key: current[key] for key in original} == original
+        assert current.keys() - original.keys() <= {
+            'design_baseline_id', 'design_updates', 'current_scope_acceptance', 'analysis_software_handoff'}
+        assert current['design_baseline_id'] == 'SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008'
+        assert current['current_scope_acceptance'] == 'PENDING_NOT_INHERITED_FROM_ORIGINAL_REVIEW'
+        # READY packages may be reissued; only claimed snapshots are immutable.
+        for entry in current['source_files']:
+            assert validator['sha256'](path.parent / entry['package_path']) == entry['sha256']
+        if 'analysis_software_handoff' in current:
+            assert current['analysis_software_handoff'] == {
+                'revision': 'ANALYSIS-CLOSURE-20261019',
+                'review_status': 'PENDING_NOT_HUMAN_ACCEPTANCE',
+                'original_input_identity_preserved': True}
+
+
+def test_new_claims_remain_unobserved_without_the_legacy_functional_gate():
+    current, _, _ = context()
+    assert current['claims_scope'].startswith('ORIGINAL_V1_2')
+    claims = current['current_baseline_claims']
+    assert [c['id'] for c in claims] == ['C1', 'C2', 'C3']
+    assert all(c['status'] == 'PLANNED_NOT_OBSERVED' and c['counterexample'] and c['fallback'] for c in claims)
+    assert '不沿用旧PF门' in claims[1]['requires']
+    check = current['targeted_source_check_20261105']
+    assert check['systematic_search_complete'] is check['human_dual_review_complete'] is False

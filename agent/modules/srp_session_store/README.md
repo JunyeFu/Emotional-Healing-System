@@ -28,6 +28,9 @@ SessionArchive.seal(summary, now_ns) -> SessionSeal
 RecordingSessionCore.prepare/apply_operator_request/advance/
     confirm_delivery/transport_failure/finish/snapshot
 
+# 2026-11-05开发增量，原签收范围不变
+RecordingSessionCore.record_condition_training_exposure(material_version, now_ns)
+
 ReplayReader.verify(mode="strict|recover") -> IntegrityReport
 ReplayReader.iter_l0(source_id=None)
 ReplayReader.iter_l1(record_type=None)
@@ -39,6 +42,10 @@ SessionReplayer.replay_core(core_factory=None) -> ReplayReport
 `RecordingSessionCore`和P-01 `ControlServer`、`SessionRuntimeHost`使用同一个代理实例。代理内部仍调用纯`SessionCore`，所以流程、时钟、状态和控制序号权威没有迁移到存储层。普通调用遵循`operation_begin -> SessionCore调用 -> 组件记录 -> operation_commit`；`prepare`在P-01完成合同、语义、隐私和分配检查后，于存储门回调排他建档并耐久写入`operation_begin`，随后P-01才建立`PREPARED`状态和控制输出。
 
 ## 目录与耐久性
+
+教学暴露候选沿用上述耐久操作：只有完整提交后才返回展示许可，写入失败即终止核心并报`TRAINING_EXPOSURE_NOT_COMMITTED`。重放消费原回执和记录的拒绝结果，不调用G-02。原档案兼容，真实教学及准入未由本地回归完成；详见[候选合同](../communication/contracts/condition-training-exposure-candidate.md)。
+
+2026-11-06：2.3开发候选的WilliamsAssignmentBundle及session_prepared分配见证按原记录格式持久化、重放；旧AssignmentBundle不增加字段，旧档案输入与输出格式保留。新记录复原所分配整序列，不重跑随机化；见[分配v2交接](../communication/contracts/williams-v2-development.md)。
 
 ```text
 <root>/sessions/<sha256-derived-session-key>/
@@ -109,3 +116,12 @@ py -3.14 'agent/modules/srp_session_store/generate_stress_report.py'
 ```
 
 golden归档消费P-01四模块轨迹并验证19个控制、19个ACK、12个渲染回执、54个会话事件和46次核心调用。压力证据模拟800秒、32万PLUX样本、10.4万Polar样本和1.6万L1同步帧；在归档对象仍存活时按100秒采样，并同时冻结1 MiB暖机后增长上限和每100秒128 KiB趋势上限。
+
+开发2.4新增[文字教学生命周期耐久接线](../communication/contracts/condition-training-v24-development.md)：保存候选材料、原始显示/完成回执和操作结果，离线重放复原分配2.1前测绑定并消费原拒绝事实，不调用外部门。2.4原始回执追加/操作开始/提交失败均终止并返回错误，不发布新展示许可。合成测试不代替Unity画面或真人教学，原档案及签收不回改。
+# TD操作事实开发增量（2026-11-06）
+
+[TD请求候选](../communication/contracts/td-operator-v1-development.md)沿同一代理记录去令牌请求、授权决定及独立执行/交付结果。td_operator_request/result属于L1原事实，核心操作仍按原方式封存/重放；能力令牌不落盘，离线重放不重新授权。三处写入失败不回成功，正式存储/研究资格保持原边界。
+
+## 2.5候选计划记录（2026-11-06）
+
+同一代理已记录显式2.5候选配置、update_breath_observation输入及候选周期/中断/预算输出，离线重放使用保存输入。提交失败终止并报BOUNDED_CONTROL_NOT_COMMITTED，主机不发布未提交计划。另保存breath_receipt原始投递和核心分类，A-01分开导出原始投递及被接受的软件报告；记录不等于有效G、完整周期呈现或X。见[回执限定证据](../../tasks/U-01/evidence/breath-receipts-20261106.json)。

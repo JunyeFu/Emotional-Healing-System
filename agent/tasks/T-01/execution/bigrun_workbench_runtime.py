@@ -11,7 +11,8 @@ model_module = types.ModuleType('td_bigrun_preview')
 exec(op(SHELL + '/Logic/device_preview_source').text, model_module.__dict__)
 wave_module = types.ModuleType('td_waveform')
 exec(op(SHELL + '/Logic/session_source').text, wave_module.__dict__)
-preview = model_module.BigRunPreview()
+receipt = os.environ.get('SRP_BIGRUN_REPLAY_RECEIPT')
+preview = model_module.BigRunPreview(allow_replay=bool(receipt))
 selected = {'resp': 'resp', 'ecg': 'ecg'}
 page_name = 'home'
 return_page = 'home'
@@ -22,7 +23,12 @@ _opened = False
 
 
 def ingest_monitor(raw, now):
-    return preview.ingest(raw, now)
+    accepted = preview.ingest(raw, now)
+    if receipt and accepted:
+        p = preview.raw
+        with open(receipt, 'a', encoding='utf-8') as f:
+            f.write(json.dumps([p['stream_id'], p['packet_seq'], p['kind'], p['samples']]) + '\n')
+    return accepted
 
 
 def select_curve(source, key):
@@ -102,7 +108,7 @@ def onFrameStart(frame):
             if value in replacements:
                 node.par.text = replacements[value]
             if node.name == 'manual_mode':
-                node.par.text = 'BigRun 待实测'
+                node.par.text = 'BigRun 回放' if receipt else 'BigRun 待实测'
             curve = node.fetch('design_curve', None)
             act = node.fetch('design_action', None)
             if curve:

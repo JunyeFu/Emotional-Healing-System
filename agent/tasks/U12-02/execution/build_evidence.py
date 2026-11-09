@@ -81,6 +81,29 @@ def artifacts():
     return data
 
 
+def check_artifacts(output, generated):
+    """Verify stored bytes and replay content without rewriting historical sources."""
+    index = json.loads((output / "sha256.json").read_text(encoding="utf-8"))
+    if set(index) != set(generated) - {"sha256.json"}:
+        raise ValueError("EVIDENCE_DRIFT:sha256.json")
+    for name, digest in index.items():
+        stored = (output / name).read_bytes()
+        if hashlib.sha256(stored).hexdigest() != digest:
+            raise ValueError("RECORDED_HASH_MISMATCH:" + name)
+        if name == "verification.json":
+            recorded_report = json.loads(stored)
+            replay_report = json.loads(generated[name])
+            recorded_sources = recorded_report.pop("source_text_sha256_lf")
+            replay_sources = replay_report.pop("source_text_sha256_lf")
+            if recorded_report != replay_report:
+                raise ValueError("EVIDENCE_DRIFT:" + name)
+            if recorded_sources != replay_sources:
+                print("SOURCE_METADATA_CHANGED: historical ledger preserved; "
+                      "current source identity is not the historical identity")
+        elif stored != generated[name]:
+            raise ValueError("EVIDENCE_DRIFT:" + name)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true")
@@ -88,10 +111,9 @@ def main():
     output = HERE.parent / "outputs/materials"
     data = artifacts()
     if args.check:
-        for name, content in data.items():
-            if (output / name).read_bytes() != content:
-                raise ValueError("EVIDENCE_DRIFT:" + name)
-        print("PASS: deterministic synthetic materials and byte hashes")
+        check_artifacts(output, data)
+        print("PASS: recorded byte hashes and current synthetic content replay; "
+              "not current/historical source equivalence or real validation")
     else:
         output.mkdir(parents=True, exist_ok=True)
         for name, content in data.items():

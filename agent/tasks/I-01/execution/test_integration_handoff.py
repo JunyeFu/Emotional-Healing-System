@@ -67,3 +67,17 @@ def test_sources_and_software_receipt_identity():
     assert receipt['message_type'] == 'render_receipt'
     assert 'rendered_monotonic_ns' in receipt
     assert 'external_display_time' not in receipt
+
+
+def test_development_teaching_handoff_is_implemented_without_live_acceptance():
+    value = current()
+    assert value['teaching_exposure_registration'] == 'IMPLEMENTED_DEVELOPMENT_CANDIDATE_REAL_ACCEPTANCE_PENDING'
+    assert value['teaching_evidence_scope'] == 'SYNTHETIC_INPUTS_ACTUAL_MODULES_NOT_LIVE_E2E'
+    evidence = json.loads((ROOT / value['teaching_development_evidence']).read_text(encoding='utf-8'))
+    rows = evidence['cases']['cases']
+    assert len(rows) == 4
+    assert {row['original_arm'] for row in rows} == {'fixed_open_loop', 'native_bounded_adaptive'}
+    assert {row['display_receipts'] for row in rows} == {0, 1}
+    assert all(row['exposure_events'] == 1 and row['flow_completion_events'] == 0 for row in rows)
+    assert all(row['original_allocation_retained'] and row['core_X_events'] == 0 for row in rows)
+    assert value['formal_acceptance'] == 'NOT_EVALUATED' and value['observed_evidence'] == []

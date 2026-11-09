@@ -46,3 +46,7 @@ inputs/sources.json列出当前设计来源；领取中原input_snapshot_id及�
 操作级设计已交付；本包具体责任见[专项交接](operational-design-handoff.md)，真实运行与复核仍待执行。
 
 NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：freshness、presentation_latency；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。
+
+## 2026-11-06 2.5开发控制记录增量
+
+P-02已耐久保存显式2.5开发manifest、归一化观察调用、候选计划与中断/预算事件，并可从这些原件离线重放。主机在提交成功后发布；提交失败停止并报 `BOUNDED_CONTROL_NOT_COMMITTED`。第20批另保存原始breath_receipt投递及核心接受/拒绝/重发分类，A-01分表只读消费2.5。软件报告不覆盖真实X/G、外部时钟/实际绘制或原两设备输入要求；详见[F-05候选合同](../../F-05/outputs/bounded-control-candidate.md)及[回执证据](../../U-01/evidence/breath-receipts-20261106.json)。

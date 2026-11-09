@@ -29,6 +29,43 @@ def _hello(**changes):
     return payload
 
 
+def test_reset_after_handshake_closes_client_without_callback_exception():
+    class ResetReader:
+        reads = 0
+
+        def at_eof(self):
+            return False
+
+        async def readline(self):
+            self.reads += 1
+            if self.reads == 1:
+                return (json.dumps(_hello()) + '\n').encode()
+            raise ConnectionResetError('Synthetic Windows connection reset')
+
+    class Writer:
+        closed = False
+
+        def write(self, value):
+            pass
+
+        async def drain(self):
+            pass
+
+        def close(self):
+            self.closed = True
+
+        async def wait_closed(self):
+            pass
+
+    async def scenario():
+        server = ControlServer(SessionCore(), port=0)
+        writer = Writer()
+        await server._handle_client(ResetReader(), writer)
+        assert writer.closed and not server.unity_connected
+
+    asyncio.run(scenario())
+
+
 async def _write(writer, payload):
     writer.write(json.dumps(payload, separators=(",", ":")).encode() + b"\n")
     await writer.drain()

@@ -31,6 +31,9 @@ _EMAIL = re.compile(
 _PHONE_CANDIDATE = re.compile(
     r"(?<!\d)(?:\+|00)?[0-9][0-9\s().-]{6,}[0-9](?!/d)"
 )
+_PUBLIC_REFERENCE = re.compile(
+    r"(?:(?:PERMIT|BIND|ALLOC|X01E)-[0-9a-f]{24}|(?:RSV|AUD)-[0-9a-f]{32})"
+)
 
 
 def _normalized_key(key: str) -> str:
@@ -57,9 +60,11 @@ def _normalize_decimal_digits(value: str) -> str:
 
 
 def _contact_like_value(value: str) -> bool:
-    # Complete typed digests and UUIDs are not contact details embedded in free text.
+    # Complete typed digests, public references and UUIDs are not free-text contacts.
     # Forbidden field names are still checked by the caller before values.
     if re.fullmatch(r"sha256:[0-9a-f]{64}", value):
+        return False
+    if _PUBLIC_REFERENCE.fullmatch(value):
         return False
     if len(value) == 36:
         try:

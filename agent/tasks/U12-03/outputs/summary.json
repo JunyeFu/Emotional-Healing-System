@@ -1,8 +1,8 @@
 {
   "task_id": "U12-03",
   "title": "U12-03 固定与原生自适应公平教学 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "U12-03注册状态IN_REVIEW仅保留原范围。当前任务更新为固定与原生自适应公平教学；处理类型REVISE_FOR_NEW_BASELINE。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "U12-03保持原范围IN_REVIEW和未真人签收事实。v0.2已接2.4 Python与Unity文字预览；固定A真实180秒、八块软件帧和重放通过，桌面被系统提示遮挡。实际示范/配音、B同预算显示、认知观察和批准仍缺，正式预算未冻结。",
   "historical_acceptance": {
     "reviewer": "真实第二人待签署；原独立复核Pauli",
     "date": "原独立审查2026-09-08 +08:00，真人日期待填写",
@@ -32,7 +32,10 @@
         "两条件脚本",
         "预算与问答",
         "ODES-20261008设计交付：以相同中性教学预算准确解释两条件，不教到相同正确率再选择样本；设计文件和示意已交付，真实执行及独立复核仍待完成。",
-        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。"
+        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。",
+        "2026-11-06新增teaching-v2-candidate.md/json：A预设输出及数据隔离，B真实响应/未知/有限等待；按分配顺序组织20+4×30+20+20秒候选预算。旧teaching.md及contract.json原范围字节不改。",
+        "2026-11-06新增教学2.4开发接线：按原分配选择单条件文字、四天气顺序，P-02提交后才发training控制，消费者须另报逐块显示及结束完成。当前只有文字预览，不宣称已播放示范或完成练习；旧教学稿/合同保留原字节。",
+        "2026-11-06追加2.4实际消费者、文字预览组件及独立帧回执。显示/流程完成与控制ACK分离，主工程版本和原签收不变；桌面遮挡失败及未运行范围单独保留。"
       ]
     },
     {
@@ -50,14 +53,17 @@
       "heading": "验证与结果",
       "paragraphs": [
         "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。",
+        "前批范围记录：最新42项流程与24项合同验证、联合532项回归通过。两种组身份各以实际本机TCP及Python合成客户端完成文字预览、核心、封存/重放；计时跳跃、迟到显示、撤回和写入失败不授予完成。没有2.4 Unity画面或真人教学证据。",
+        "隔离2022.3.62f3中，2.4实际C#消费者58例、27条新控制、57条旧控制、6个镜像反例及4项帧回执门通过。固定A文字Player在真实Python计时180.0557秒内回报八块帧，完成同轮TCP、封存及重放；核心时钟仍为合成。系统安全提示遮挡桌面，软件帧不能证明无遮挡显示，另一组与640小窗尚未运行。 联合573项Python回归通过；TD自带Python3.11.10的13例遥测接收/拒绝通过。"
       ]
     },
     {
       "heading": "偏离与修复闭环",
       "paragraphs": [
         "旧同反馈与固定Target口径已从当前任务范围撤回；旧PF界、原功效或同Actual题不能自动复用。",
-        "真实缺口：两条件脚本；预算与问答；真实理解及修订"
+        "真实缺口：两条件真实播放与语音对时、同预算观察、独立理解及修订、真人签收；当前文字候选不替代这些原件。",
+        "旧稿让A解释本人实际反馈，与固定开环基线不符，已另立当前候选并显式归档解释范围。当前仅有文字计划，示范/练习是待制作要求，真实配对片段、语音对时和显示/流程完成回执未齐。"
       ]
     },
     {
@@ -84,7 +90,8 @@
       "heading": "收尾与下一包",
       "paragraphs": [
         "新修订状态：ACTIVE_SCOPE_CHANGED_FROZEN_INPUT_PRESERVED",
-        "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。"
+        "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。",
+        "下一显示验证须由用户手动取消系统提示，再核对无遮挡固定A、B与640小窗；不以现有帧回执代替桌面观察。实际教学还需配对示范/配音、同预算观察与活动批准；主工程6000、可靠X、A/B实际控制、正式冻结和真人复核另取证。"
       ]
     },
     {
@@ -123,6 +130,12 @@
       "id": "U12-03-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "固定与原生自适应公平教学；新业务证据未由文档刷新取得。"
+    },
+    {
+      "id": "U12-03-TRAINING-RENDER-20261106",
+      "status": "FRAMES_ONLY_VIEW_OCCLUDED",
+      "description": "2.4隔离组件及固定A真实180秒/八块软件帧/重放通过；系统提示遮挡，不作无遮挡显示或真人教学验收。",
+      "source": "agent/tasks/U-01/evidence/v24-consumer-20261106.json"
     }
   ],
   "next_task": "按业务注册表及实际依赖推进",
@@ -136,7 +149,7 @@
       "path": "agent/tasks/U12-03/outputs/contract.json"
     },
     {
-      "label": "本轮验证",
+      "label": "原范围软件验证记录",
       "path": "agent/tasks/U12-03/evidence/verification.json"
     },
     {
@@ -202,6 +215,26 @@
     {
       "path": "agent/design/design-foundation-20261008/operational-design.json",
       "label": "操作设计 operational-design.json"
+    },
+    {
+      "label": "分配2.1前测门合同",
+      "path": "agent/modules/randomization/contracts/pre-measurement-v2.1.md"
+    },
+    {
+      "label": "当前教学候选v0.2",
+      "path": "agent/tasks/U12-03/outputs/teaching-v2-candidate.md"
+    },
+    {
+      "label": "教学机器可读稿",
+      "path": "agent/tasks/U12-03/outputs/teaching-v2-candidate.json"
+    },
+    {
+      "label": "教学2.4开发合同与边界",
+      "path": "agent/modules/communication/contracts/condition-training-v24-development.md"
+    },
+    {
+      "label": "2.4消费者与验证边界",
+      "path": "agent/tasks/U-01/evidence/v24-consumer-20261106.json"
     }
   ],
   "previous_conclusion_202609": "U12-03保持IN_REVIEW。教学四文件及工具已归入Agent固定目录，原完整候选与冻结输入保留，五个实际消费者修复；180秒及教学时序仍是候选，真实片段、理解与正式冻结尚未完成。",

@@ -38,8 +38,8 @@
 - [agent/design/design-foundation-20261008/00-reasoning.md](design_updates/02_00-reasoning.md)；D7E979215E1329527AE704F46E3F7A9D2C26BB8AF1DDA8886C0554428412C8C6
 - [agent/design/design-foundation-20261008/01-design.tex](design_updates/03_01-design.tex)；C142AB0F43D172D4054DB0FFB95A446196AD2DAFAC1A45AFA9687C1DC9176FBA
 - [agent/design/design-foundation-20261008/01-design.pdf](design_updates/04_01-design.pdf)；5A62ABE98872F283BA2EC47EAD324BD87B65012EC9BBE39B12772144E87F6A33
-- [agent/design/design-foundation-20261008/02-science.tex](design_updates/05_02-science.tex)；03AD1A02FE781406C6D15CCAC639D5A7F2497F320314507F0955DE5656B64F46
-- [agent/design/design-foundation-20261008/02-science.pdf](design_updates/06_02-science.pdf)；E422C0F56D5898FC1C7D16CE9D13A49B5A60672C6C7FA89DD82B9E8F09B3FD0D
+- [agent/design/design-foundation-20261008/02-science.tex](design_updates/05_02-science.tex)；2958AABB0A155DB2ED8B12799E7EA7C943D2D9BB261CCBAE585A2BDDF0398919
+- [agent/design/design-foundation-20261008/02-science.pdf](design_updates/06_02-science.pdf)；4CA4720F28DCC18612C6F1358B6FFB734D2B728B61E2591DCFD41D02F71C8895
 - [agent/design/design-foundation-20261008/03-decisions.tex](design_updates/07_03-decisions.tex)；9083235196072DABED8334EA21BCC22D206081DF786D58F796A1BCABBDE84CA8
 - [agent/design/design-foundation-20261008/03-decisions.pdf](design_updates/08_03-decisions.pdf)；4E86834D042C590A38C6F794F65C2D6A68ADFDAF849FEF2E6402D983256CD3C3
 - [agent/design/design-foundation-20261008/04-review-audit.tex](design_updates/09_04-review-audit.tex)；1D47E11D4C6DAB4D77B420F144DCAF272BC7F8017DB2AD51625B7754DCA8A519
@@ -50,6 +50,10 @@
 - [agent/design/design-foundation-20261008/05-control-spec.pdf](design_updates/14_05-control-spec.pdf)；14C9DAAD0D2C17B7CEA0EEF282533719BC43D3AF95F0A102B440F20F3C417D05
 - [agent/design/design-foundation-20261008/06-paired-storyboards.tex](design_updates/15_06-paired-storyboards.tex)；8C6B1D0787D01813CC6FD1D2A636265C9D2F057D5D7F6B81BA37B29D9E2ECB70
 - [agent/design/design-foundation-20261008/06-paired-storyboards.pdf](design_updates/16_06-paired-storyboards.pdf)；88E4C007642EFBEBDDD80FEEF3109A6DDC40CE874D62577510E80B1A8E046EB4
-- [agent/design/design-foundation-20261008/07-protocol-candidate.tex](design_updates/17_07-protocol-candidate.tex)；94A840BC078B862F409C65CB4C674C5133E69E4699F436BF568E47F79D28A441
-- [agent/design/design-foundation-20261008/07-protocol-candidate.pdf](design_updates/18_07-protocol-candidate.pdf)；69219843B56BF4B9950B07ACE502F31D96B3D51D6F0F55E57952C16F4CCBDE1F
-- [agent/design/design-foundation-20261008/operational-design.json](design_updates/19_operational-design.json)；81738308099D660D614C25914C27458F4FC0E82CA1F158DAE7DA635FBD28EB9D
+- [agent/design/design-foundation-20261008/07-protocol-candidate.tex](design_updates/17_07-protocol-candidate.tex)；D1FA2E62B5EEFD8B62C9B95F6A33BF30F196995FF331FDDF77BA0DA3233BF62E
+- [agent/design/design-foundation-20261008/07-protocol-candidate.pdf](design_updates/18_07-protocol-candidate.pdf)；E5A4A9649B93E2642A822F1C621CAC2D8E9B5BDF734F29961054A15A6F934783
+- [agent/design/design-foundation-20261008/operational-design.json](design_updates/19_operational-design.json)；06F2C3A873828EF5C961E13233359FBF1739A622930A1F149F603F32C58CF271
+
+## 2026-11-09 发布同步
+
+设计补充已同步当前项目权威文件；仅READY未领取包刷新输入，三项已领取任务的原输入和候选身份保留。见[变更影响记录](../../audit_upgrade/input_impacts/github-publication-20261109.json)。新范围验收仍待实际执行。

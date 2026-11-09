@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 import runpy
+import pytest
 
 TASK = Path(__file__).resolve().parents[1]
 ROOT = TASK.parents[2]
@@ -58,3 +59,42 @@ def test_runtime_measurement_and_sources_exist():
         assert (ROOT / path).is_file()
     plan = (TASK / 'outputs/annotation-plan.md').read_text(encoding='utf-8')
     assert 'SPECIFICATION_ONLY' in plan and 'PANAS后测之后' in plan
+
+
+def test_replay_keeps_historical_source_ledger_and_original_bytes():
+    checker = runpy.run_path(str(TASK / 'execution/build_evidence.py'))
+    directory = TASK / 'outputs/materials'
+    before = {p.name: p.read_bytes() for p in directory.iterdir() if p.is_file()}
+    checker['check_artifacts'](directory, checker['artifacts']())
+    assert before == {p.name: p.read_bytes() for p in directory.iterdir() if p.is_file()}
+
+
+@pytest.mark.parametrize('name', ['participant_items.json', 'verification.json'])
+def test_replay_rejects_changed_content_even_when_hash_index_matches(tmp_path, name):
+    checker = runpy.run_path(str(TASK / 'execution/build_evidence.py'))
+    generated = checker['artifacts']()
+    for path in (TASK / 'outputs/materials').iterdir():
+        if path.is_file():
+            (tmp_path / path.name).write_bytes(path.read_bytes())
+    value = read(tmp_path / name)
+    if name == 'participant_items.json':
+        value[0]['clip_id'] = 'changed'
+    else:
+        value['formal_ready'] = True
+    content = checker['encoded'](value)
+    (tmp_path / name).write_bytes(content)
+    index = read(tmp_path / 'sha256.json')
+    index[name] = hashlib.sha256(content).hexdigest()
+    (tmp_path / 'sha256.json').write_bytes(checker['encoded'](index))
+    with pytest.raises(ValueError, match='EVIDENCE_DRIFT:' + name):
+        checker['check_artifacts'](tmp_path, generated)
+
+
+def test_replay_rejects_original_bytes_without_matching_recorded_hash(tmp_path):
+    checker = runpy.run_path(str(TASK / 'execution/build_evidence.py'))
+    for path in (TASK / 'outputs/materials').iterdir():
+        if path.is_file():
+            (tmp_path / path.name).write_bytes(path.read_bytes())
+    (tmp_path / 'verification.json').write_bytes(b'{}')
+    with pytest.raises(ValueError, match='RECORDED_HASH_MISMATCH:verification.json'):
+        checker['check_artifacts'](tmp_path, checker['artifacts']())

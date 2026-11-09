@@ -84,6 +84,31 @@ class CallableExposureGate:
 
 
 @dataclass
+class G02ExposureGate:
+    registry: Any
+    actor_id: str
+    formal_capable: bool = False
+    requires_condition_training_exposure: bool = True
+
+    def mark_exposed(self, manifest, assignment) -> GateReceipt:
+        event_id = self.registry.mark_exposed_with_receipt(
+            assignment.reservation_id, self.actor_id, expected_stage=manifest['study_stage']
+        )
+        return GateReceipt('exposure', event_id, self.formal_capable)
+
+    def record_training_exposure(self, manifest, assignment) -> GateReceipt:
+        return self.mark_exposed(manifest, assignment)
+
+    def validate_training_exposure(self, manifest, assignment, receipt) -> None:
+        if receipt.gate != 'exposure' or receipt.formal_capable != self.formal_capable:
+            raise SessionCoreError('TRAINING_EXPOSURE_RECEIPT_INVALID')
+        self.registry.validate_exposure_receipt(
+            assignment.reservation_id, receipt.evidence_id, self.actor_id,
+            expected_stage=manifest['study_stage'],
+        )
+
+
+@dataclass
 class G02PrivacyGate:
     checker: Callable[[dict[str, Any]], None]
     formal_capable: bool = True
@@ -140,6 +165,10 @@ class RuntimeDependencies:
     formal_readiness_gate: PreparationGate
     manifest_store: ManifestStore
     exposure_gate: ExposureGate
+
+    @property
+    def condition_training_required(self) -> bool:
+        return bool(getattr(self.exposure_gate, 'requires_condition_training_exposure', False))
 
     @classmethod
     def development(cls) -> "RuntimeDependencies":
@@ -200,3 +229,27 @@ class RuntimeDependencies:
             raise
         except Exception as error:
             raise SessionCoreError("EXPOSURE_GATE_FAILED", type(error).__name__) from error
+
+    def record_training_exposure(self, manifest, assignment) -> GateReceipt:
+        self._require_capability(self.exposure_gate, manifest, 'exposure_gate')
+        method = getattr(self.exposure_gate, 'record_training_exposure', None)
+        if method is None:
+            raise SessionCoreError('TRAINING_EXPOSURE_GATE_UNAVAILABLE')
+        try:
+            return method(manifest, assignment)
+        except SessionCoreError:
+            raise
+        except Exception as error:
+            raise SessionCoreError('TRAINING_EXPOSURE_' + str(getattr(error, 'code', 'GATE_FAILED'))) from error
+
+    def validate_training_exposure(self, manifest, assignment, receipt) -> None:
+        self._require_capability(self.exposure_gate, manifest, 'exposure_gate')
+        method = getattr(self.exposure_gate, 'validate_training_exposure', None)
+        if method is None:
+            raise SessionCoreError('TRAINING_EXPOSURE_GATE_UNAVAILABLE')
+        try:
+            method(manifest, assignment, receipt)
+        except SessionCoreError:
+            raise
+        except Exception as error:
+            raise SessionCoreError('TRAINING_EXPOSURE_' + str(getattr(error, 'code', 'GATE_FAILED'))) from error

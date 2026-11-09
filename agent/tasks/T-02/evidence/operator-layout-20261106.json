@@ -1,0 +1,199 @@
+{
+  "task_id": "T-02",
+  "date": "2026-11-06",
+  "scope": "NATIVE_LAYOUT_AND_PRIMED_FIRST_SOFTWARE_CAPTURE_NOT_DESKTOP_OR_RESEARCH_ACCEPTANCE",
+  "artifact_root": "agent/local/artifacts/advisor-operator-layout-20261106",
+  "observed_baseline": {
+    "first_forced_capture_blank": true,
+    "context_overflow_fields": [
+      "cue",
+      "mode",
+      "session",
+      "weather",
+      "position"
+    ],
+    "session_text_width": 280.8369140625,
+    "session_allocated_width": 212,
+    "session_padding": 24,
+    "narrow_overview_rows_collapsed": true
+  },
+  "fixes": [
+    "Narrow full-width session and two-line metadata retain all seven context fields",
+    "Narrow state wrap, two-line footer and confirmation area with explicit confirm/cancel",
+    "Narrow overview stacked panels, scrollable viewport, two-row reception counters and timing row font metrics",
+    "Startup render prime across native frames; explicit UI refresh before component-ready report",
+    "Probe captures across frames with UI refresh and requested parameter dimensions, not previous viewport dimensions"
+  ],
+  "native_metrics": [
+    {
+      "case": "640 overview populated",
+      "measured_texts": 68,
+      "culled_nodes": 0,
+      "clipped": 0
+    },
+    {
+      "case": "640 timing populated",
+      "measured_texts": 139,
+      "culled_nodes": 0,
+      "clipped": 0
+    },
+    {
+      "case": "640 abort confirmation",
+      "measured_texts": 22,
+      "culled_nodes": 1,
+      "clipped": 0
+    }
+  ],
+  "native_callbacks": {
+    "scope": "NATIVE_PANEL_EXECUTE_CALLBACKS_SYNTHETIC_INPUT_NO_MOUSE_OR_HUMAN_ACCEPTANCE",
+    "checks": [
+      "paired buttons enabled",
+      "native mark callback durable once",
+      "abort confirmation before request",
+      "cancel no core mutation",
+      "native invalid and fallback history",
+      "native alarm acknowledgement local only",
+      "alarm filter callback",
+      "request filter callback",
+      "disconnect historical alarm",
+      "revocation disables requests",
+      "explicit native reconnect",
+      "confirmed native abort durable"
+    ],
+    "passed": true,
+    "desktop_unobstructed": false,
+    "text_render_pass": null,
+    "text_render_scope": "BEHAVIORAL_CALLBACKS_ONLY_USE_ACTUAL_FINAL_CAPTURES_FOR_PIXELS"
+  },
+  "actual_final_captures": [
+    {
+      "path": "geometry/confirm-first.png",
+      "size": [
+        640,
+        480
+      ],
+      "content": "Empty telemetry context with paired request capability and visible confirmation",
+      "text_readable": true
+    },
+    {
+      "path": "geometry/populated-confirm.png",
+      "size": [
+        640,
+        480
+      ],
+      "content": "Populated context, confirmed-request question/buttons and local fallback alarm",
+      "text_readable": true
+    },
+    {
+      "path": "geometry/wide-confirm.png",
+      "size": [
+        1280,
+        720
+      ],
+      "content": "Restored wide layout and confirmation/buttons, populated local alarm and durable mark",
+      "text_readable": true
+    },
+    {
+      "path": "geometry/wide-audit.png",
+      "size": [
+        1280,
+        720
+      ],
+      "content": "Cancelled confirmation and preserved alarm/mark history",
+      "text_readable": true
+    }
+  ],
+  "cold_first_captures": [
+    {
+      "case": "cold-wide",
+      "requested_size": [
+        1280,
+        720
+      ],
+      "ready_prime_frame": 0,
+      "ready_frame": 1,
+      "first_saved_capture_text_readable": true,
+      "paired": false,
+      "buttons_disabled": true,
+      "archive": {
+        "scope": "NATIVE_TD_UI_SYNTHETIC_HOST_AND_UNITY_ACK_NO_DEVICE_OR_HUMAN_ACCEPTANCE",
+        "archive_valid": true,
+        "replay_valid": true,
+        "original_toe_preserved": true,
+        "capability_token_recorded": false,
+        "core_status": "ABORTED"
+      }
+    },
+    {
+      "case": "cold-small",
+      "requested_size": [
+        640,
+        480
+      ],
+      "ready_prime_frame": 0,
+      "ready_frame": 1,
+      "first_saved_capture_text_readable": true,
+      "paired": false,
+      "buttons_disabled": true,
+      "archive": {
+        "scope": "NATIVE_TD_UI_SYNTHETIC_HOST_AND_UNITY_ACK_NO_DEVICE_OR_HUMAN_ACCEPTANCE",
+        "archive_valid": true,
+        "replay_valid": true,
+        "original_toe_preserved": true,
+        "capability_token_recorded": false,
+        "core_status": "ABORTED"
+      }
+    }
+  ],
+  "final_host": {
+    "scope": "NATIVE_TD_UI_SYNTHETIC_HOST_AND_UNITY_ACK_NO_DEVICE_OR_HUMAN_ACCEPTANCE",
+    "archive_valid": true,
+    "replay_valid": true,
+    "original_toe_preserved": true,
+    "capability_token_recorded": false,
+    "core_status": "ABORTED"
+  },
+  "current_python_regression": {
+    "passed": 105,
+    "seconds": 5.92,
+    "scope": "request/pairing, independent contract, operator view, original workbench view and telemetry"
+  },
+  "retained_previous_joint_regression": {
+    "passed": 756,
+    "seconds": 38.2,
+    "rerun": false,
+    "reason": "No Python request/core/store/analysis behavior changed in this batch"
+  },
+  "observed_failures_preserved": [
+    "Forcing a single TOP cook still produced blank text in the baseline first capture.",
+    "Software state and font metrics did not imply fresh pixels: rapid transition captures were stale even after a frame boundary and refresh; these captures were not marked as visual passes.",
+    "Using current panel width to select output resolution retained the old 640 viewport on a request for 1280. Final probe uses requested width/height parameters.",
+    "Culled scroll-area text returned zero geometry. QA records culled counts and tests scroll positions instead of declaring invisible text readable.",
+    "QA continuation initially missed its initial variable; resumed the same live native run without duplicating the completed mark or inventing results."
+  ],
+  "desktop_unobstructed_tested": false,
+  "real_mouse_tested": false,
+  "real_operator_video": null,
+  "software_small_layout_checked": true,
+  "software_first_capture_after_prime_checked": true,
+  "physical_frame_zero_verified": false,
+  "rapid_transition_no_flash_guarantee": false,
+  "business_status": "READY",
+  "claimant": null,
+  "new_human_signoff": null,
+  "formal_collection_allowed": false,
+  "required_followup": [
+    "Actual unoccluded desktop, mouse requests/confirmation/cancel/scroll and video",
+    "Physical first visible frame and rapid view/size changes need actual desktop observation",
+    "Real operator role and applicable activity approval"
+  ],
+  "official_api_sources": [
+    "https://docs.derivative.ca/TextCOMP_Class",
+    "https://docs.derivative.ca/UI_Class",
+    "https://docs.derivative.ca/LayoutTOP_Class"
+  ],
+  "source_paths": [
+    "agent/tasks/T-02/execution/build_operator_workbench.py",
+    "agent/tasks/T-02/execution/operator_workbench_runtime.py"
+  ]
+}

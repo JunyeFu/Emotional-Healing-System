@@ -1,6 +1,13 @@
 # SRP 当前运行入口
 
+BigRun Windows x64 桌面工作台：[双击 EXE](../../human/deliverables/bigrun-connector/BigRun-Connector.exe) · [界面与构建](../delivery/bigrun/README.md)。仅设备预览，不自动开始实验。
+
+[昨日 EFE3 原包联调](test-bigrun-forward.ps1)：关闭占用 UDP 5005 的旧接收器再运行。脚本另建回放 TOE，使用真实 EXE 的回放外设入口；无需胸带。真实采集入口不变。比较结果见输出目录 comparison.json；仅本地留存原包和 TD 样本回执。
+
+同负载最小对照：[bigrun-link-control.py](bigrun-link-control.py)。仅在准备真机实验时运行：从仓库根目录执行 `agent/local/venvs/bigrun/Scripts/python agent/runtime/bigrun-link-control.py --live --address C2:22:61:0B:C5:C7 --seconds 600`。保持电脑、胸带、摆位、模式和时长相同，EXE 与此程序分开运行。复用桌面版 WinRT 后端、订阅和启动序列，仅内存解码计数，不开 GUI/TD、不写逐包文件、不重连。比较首次断链、各通道包数和末包年龄；采集配置相同不代表设备实际输出率保证相等。
+
 ## 离线数据分析
+
 
 [srp-analysis.cmd](srp-analysis.cmd)提供`demo / prepare / analyze`，贯通六类输入、只读派生、参与者统计、PNG/PDF和报告。[格式与方法](../modules/srp_analysis/README.md)区分合成演练、真实数据初步分析与研究关闭。原A/B设定不变；不连接TD/Unity、不授予正式研究资格，原件与结果分开保存。
 
@@ -28,6 +35,8 @@ BigRun单设备候选使用[T01_BigRunWorkbench.toe](../modules/touchdesigner/t0
 ## Python
 
 BigRun Team 单设备预备入口：[bigrun.cmd](bigrun.cmd)（`--help` 查看命令），[设备到手实测与双通道校准](../modules/acquisition/bigrun/README.md)。已接 DeviceDriver/RawFrame 和 P-02，仍为 DEVELOPMENT_UNVERIFIED；不是正式 TD/Unity 遥测，不启动或确认实验，也不会切换为 mock。
+
+桌面版：[BigRun-Connector.cmd](BigRun-Connector.cmd)。首次扫描合并BLE广播与Windows设备记录；掉线后最多5轮等待目标胸带重新广播，见到广播才建段重连。以收到新数据包确认收数，不自动开始或续接实验。升级后先关闭旧窗口再打开。
 
 [P-01会话核心](../tasks/P-01/TASK.md)负责manifest、流程、时钟、可靠控制和遥测；[P-02记录存储](../tasks/P-02/outputs/current-store-contract.md)负责耐久追加、封存与只读重放。源码目前分别在`agent/modules/srp_session_core/`与`agent/modules/srp_session_store/`。
 

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srp.local/contracts/allocation-receipt-v2.schema.json",
+  "title": "SRP X-01 Williams v2 allocation receipt development contract",
+  "type": "object",
+  "required": [
+    "allocation_index",
+    "stage",
+    "stratum",
+    "block",
+    "arm",
+    "weather_sequence",
+    "arm_behavior_probability",
+    "randomization_list_hash",
+    "randomization_version",
+    "permit_id",
+    "reservation_id",
+    "evidence_id",
+    "block_size",
+    "order_id",
+    "remaining_cells_before",
+    "joint_cell_probability",
+    "order_probability_given_arm"
+  ],
+  "properties": {
+    "allocation_index": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "stage": {
+      "const": "stage_1"
+    },
+    "stratum": {
+      "type": "string",
+      "minLength": 1
+    },
+    "block": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "arm": {
+      "enum": [
+        "fixed_open_loop",
+        "native_bounded_adaptive"
+      ]
+    },
+    "weather_sequence": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "storm",
+          "heat",
+          "snow",
+          "fade"
+        ]
+      }
+    },
+    "arm_behavior_probability": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "randomization_list_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "randomization_version": {
+      "const": "2.0"
+    },
+    "permit_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reservation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "block_size": {
+      "enum": [
+        8,
+        16
+      ]
+    },
+    "order_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "remaining_cells_before": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "joint_cell_probability": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "order_probability_given_arm": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    }
+  },
+  "additionalProperties": false
+}

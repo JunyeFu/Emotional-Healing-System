@@ -1,8 +1,8 @@
 {
   "task_id": "G-02",
   "title": "G-02 新反馈用途的数据与许可治理 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "G-02注册状态DONE仅保留原范围。当前任务更新为新反馈用途的数据与许可治理；处理类型RETAIN_WITH_SCOPE_CLARIFICATION。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "G-02原DONE与真实历史签收保留原范围。首次条件教学前登记、同一耐久回执复用及两组首显示前后退出阻断已有开发证据；旧“仅在核心start登记”结论已订正。真实批准、人员理解、最终呈现和正式专机资格仍未由合成回执关闭。",
   "historical_acceptance": {
     "reviewer": "傅钧烨",
     "date": "2026-08-21 +08:00；外部责任迁移2026-09-04 +08:00",
@@ -48,7 +48,8 @@
       "heading": "验证与结果",
       "paragraphs": [
         "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。",
+        "按A-01已保存四例退出原件和P-01当前385项核心/存储回归中的教学登记用例订正消费者；本批未重造真实或合成教学回执。"
       ]
     },
     {
@@ -68,7 +69,8 @@
       "heading": "上下游交接",
       "paragraphs": [
         "原依赖：F-01；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：用途权限差异表；许可台账；真实批准缺口"
+        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：用途权限差异表；许可台账；真实批准缺口",
+        "消费A-01既有教学事件证据，保留实际原分配及同一暴露回执；当前文字预览不代替真实教学/理解、活动许可或最终呈现。"
       ]
     },
     {
@@ -113,9 +115,9 @@
     },
     {
       "id": "G02-N04",
-      "status": "OPEN_DOWNSTREAM_TEACHING_EXPOSURE",
-      "description": "P-01仅在核心start登记暴露，新版条件教学接入与退出阻断由P-01/U12-11完成，当前尚未正式闭环",
-      "source": "agent/modules/data-governance/docs/downstream_contracts.md"
+      "status": "DEVELOPMENT_TEACHING_EXPOSURE_IMPLEMENTED_REAL_ACCEPTANCE_PENDING",
+      "description": "首显示前耐久登记/核心复用、两组退出及A-01导出已有开发证据；登记/显示/完成/理解分开，真实教学、批准和完整链仍待证据。",
+      "source": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
     },
     {
       "id": "G-02-DESIGN-BASELINE",
@@ -168,6 +170,10 @@
     {
       "path": "agent/design/design-foundation-20261008/04-review-audit.pdf",
       "label": "当前设计基线 04-review-audit.pdf"
+    },
+    {
+      "label": "两组教学退出开发证据",
+      "path": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
     }
   ],
   "previous_conclusion_202609": "G-02已签收DONE，覆盖治理实现与合成技术路径。本轮将隐私工具迁入Agent执行层，新增新目录负测试并完成139项专项及233项Python消费者回归；正式环境六项缺失、资产259条阻断仍开放。",

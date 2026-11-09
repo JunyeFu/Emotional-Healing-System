@@ -14,6 +14,40 @@ namespace SRP.U01.Tests
     public sealed class U01EditModeTests
     {
         [Serializable] private sealed class GoldenTrace { public ControlEventDto[] control_events; }
+        [Serializable] private sealed class V23Case
+        { public string name; public string kind; public string schema; public string raw; public bool accepted; }
+        [Serializable] private sealed class LegacyTrace
+        { public string schema; public string expected_last_module; public string[] controls; }
+        [Serializable] private sealed class V23Cases
+        { public V23Case[] cases; public string[] control_trace; public LegacyTrace[] legacy_control_traces; }
+
+        [Test]
+        public void WilliamsDevelopmentConsumerCasesKeepFormalAndStepBoundaries()
+        {
+            var path = Path.GetFullPath(Path.Combine(Application.dataPath,
+                "../../../communication/contracts/consumer-fixtures/v2.3/unity/cases.json"));
+            var fixture = JsonUtility.FromJson<V23Cases>(File.ReadAllText(path));
+            foreach (var item in fixture.cases)
+            {
+                string error;
+                var accepted = item.kind == "control"
+                    ? ProtocolCodec.TryParseControl(item.raw, item.schema, out _, out error)
+                    : ProtocolCodec.TryParseTelemetry(item.raw, item.schema, out _, out error);
+                Assert.That(accepted, Is.EqualTo(item.accepted), item.name + ":" + error);
+            }
+            var mirror = new SessionMirror("2.3");
+            foreach (var raw in fixture.control_trace) Apply(mirror, raw);
+            Assert.That(mirror.Status, Is.EqualTo(MirrorStatus.Completed));
+            Assert.That(mirror.ModuleId, Is.EqualTo("snow"));
+            Assert.That(mirror.ModulePosition, Is.EqualTo(3));
+            foreach (var legacy in fixture.legacy_control_traces)
+            {
+                var previous = new SessionMirror(legacy.schema);
+                foreach (var raw in legacy.controls) Apply(previous, raw);
+                Assert.That(previous.Status, Is.EqualTo(MirrorStatus.Completed));
+                Assert.That(previous.ModuleId, Is.EqualTo(legacy.expected_last_module));
+            }
+        }
 
         [Test]
         public void GoldenControlTraceIsMirroredWithoutLocalSequencing()

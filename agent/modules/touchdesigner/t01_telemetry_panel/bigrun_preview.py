@@ -16,7 +16,8 @@ def finite(value):
 
 
 class BigRunPreview:
-    def __init__(self):
+    def __init__(self, allow_replay=False):
+        self.mode = "replay" if allow_replay else "real"
         self.stream_id = None
         self.sequence = 0
         self.data = {}
@@ -32,7 +33,7 @@ class BigRunPreview:
         try:
             p = json.loads(raw)
             if (p.get("message_type") != "bigrun_preview" or p.get("version") != "1.0"
-                    or p.get("source_mode") != "real" or p.get("device") != "BigRun Team"
+                    or p.get("source_mode") != self.mode or p.get("device") != "BigRun Team"
                     or p.get("evidence_scope") != "DEVELOPMENT_UNVERIFIED"
                     or p.get("formal_capable") is not False):
                 raise ValueError("BIGRUN_SOURCE")

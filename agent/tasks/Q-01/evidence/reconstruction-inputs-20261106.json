@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-06",
+  "scope": "ASSIGNED_RULE_INPUTS_AND_COORDINATOR_CRITERIA_CANDIDATES_NOT_HUMAN_OR_RENDERED_ACCEPTANCE",
+  "public_input": "agent/tasks/Q-01/outputs/reconstruction-inputs.json",
+  "public_pdf": "human/tasks/Q-01/reconstruction-inputs.pdf",
+  "coordinator_candidate": "agent/tasks/Q-01/outputs/reconstruction-coordinator-candidate.json",
+  "material_version": "RULE-REBUILD-12-20261106",
+  "cases": 12,
+  "stages_each": 3,
+  "common_rules": 10,
+  "source_design": "agent/design/design-foundation-20261008/06-paired-storyboards.tex",
+  "source_rules": "agent/design/design-foundation-20261008/05-control-spec.tex",
+  "distribution_verified": "Public whitelist excludes source-case map, coordinator criteria and injected private sentinel; PDF excludes private fields and source-case identities.",
+  "semantic_boundaries": [
+    "A input isolation",
+    "G and X separated",
+    "known missing step versus unknown step versus missing signal",
+    "manual interruption not signal loss",
+    "cross-cycle acquisition identity not receive time",
+    "conditional branches when inputs do not determine a unique action",
+    "budget and failed return preserved"
+  ],
+  "checks": [
+    {
+      "kind": "initial_q01_e01_i01",
+      "passed": 60,
+      "failed": 0,
+      "subtests_passed": 3,
+      "seconds": 1.09
+    },
+    {
+      "kind": "new_cases_and_i01_red",
+      "passed": 15,
+      "failed": 5,
+      "seconds": 0.19
+    },
+    {
+      "kind": "targeted_green",
+      "passed": 20,
+      "failed": 0,
+      "seconds": 0.14
+    },
+    {
+      "kind": "final_q01_e01_i01",
+      "passed": 65,
+      "failed": 0,
+      "subtests_passed": 3,
+      "seconds": 1.13
+    },
+    {
+      "kind": "actual_core_exposure_mechanism",
+      "passed": 6,
+      "failed": 0,
+      "seconds": 0.24
+    },
+    {
+      "kind": "reconstruction_generator",
+      "exit_code": 0
+    }
+  ],
+  "i01_development_claim": {
+    "previous": "PENDING_P01_U12_11_INTEGRATION",
+    "current": "IMPLEMENTED_DEVELOPMENT_CANDIDATE_REAL_ACCEPTANCE_PENDING",
+    "source_receipt": "agent/tasks/A-01/evidence/teaching-events-20261106.json",
+    "evidence": "Four synthetic-input cases invoke actual G-02/X-01/P-01/P-02/A-01; pre/post-first-display exits retain original allocation and exposure registration.",
+    "formal_acceptance": "NOT_EVALUATED",
+    "observed_real_evidence": []
+  },
+  "original_scope_git_diff_exit": 0,
+  "real_activity": "NOT_RUN",
+  "new_human_acceptance": "NOT_SIGNED",
+  "scoring_contract_frozen": false,
+  "formal_collection_allowed": false,
+  "remaining": [
+    "Independent review and adoption of these input descriptions and coordinator criteria; record disagreements before freezing the actual activity materials.",
+    "The originally planned three-frame visual interpretation and final-product readability still require appropriate actual visual material and real review; this text packet does not replace them.",
+    "Actual approved Level A scope, named competent independent people, original individual responses, revisions and true acceptance remain pending.",
+    "I-01 actual pre-measurement/admission/teaching, dual devices and reliable X, final presentations, external timing, stress and clean-machine independent acceptance remain pending."
+  ],
+  "post_checks": {
+    "task_design_baseline": "PASS_71_PACKAGES_626_LINKS_3_FROZEN_CLAIMS",
+    "operational_design": "PASS_10_RULES_12_CASES_33_CONSUMERS_234_LINKS",
+    "chinese_input_generator": "PASS_UNCHANGED",
+    "f02_generator": "PASS",
+    "formal_fields": "18_NULL_SELECTED_FORM_NULL_ITEM_TEXTS_NULL",
+    "pdf": {
+      "input_pages": 14,
+      "q01_pages": 4,
+      "e01_pages": 3,
+      "i01_pages": 3,
+      "chain_pages": 43,
+      "input_text_check": "PASS_36_STAGES_10_RULES_NO_PRIVATE_FIELDS_OR_SOURCE_CASE_IDENTITIES",
+      "content_fonts_sources": "PASS",
+      "visual_review": "PASS_ALL24_INPUT_AND_SUMMARY_PAGES_CHAIN20_21_25_42_43",
+      "overfull_or_missing_character": false,
+      "stale_i01_open_teaching_status_in_chain": false
+    }
+  },
+  "next_local": "W-01 current source note still lacks BreathCoach methods full text and L3 complete renewed paragraph review; obtain primary full text and locate evidence before changing claims."
+}

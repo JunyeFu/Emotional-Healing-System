@@ -5,6 +5,7 @@
 ## 入口与环境
 
 - 命令入口：[bigrun.cmd](../../../runtime/bigrun.cmd)；Python 入口：[bigrun.py](../../../runtime/bigrun.py)。
+- 桌面连接器：[BigRun-Connector.cmd](../../../runtime/BigRun-Connector.cmd)，双击打开；使用同一Python环境和驱动，不需要另装手机App。
 - Python 3.14 专用环境：`agent/local/venvs/bigrun/`；数据默认放在 Git 忽略的 `agent/local/artifacts/bigrun-preflight/`。
 - 环境不存在时，在仓库根执行：
 
@@ -14,7 +15,22 @@ agent/local/venvs/bigrun/Scripts/python.exe -m pip install -r agent/modules/acqu
 agent/runtime/bigrun.cmd --help
 ```
 
-本机已创建环境并安装依赖。2026-10-20 已有短时真实通知记录，但持续连接和真实双通道显示尚未通过；见[验证日志](../../../work/codex-verification-log.md)。裸双击 CMD 只显示命令帮助，不会自动连接。
+本机已创建环境并安装依赖。2026-11-02 已复现真实短时通知与断连，持续连接和真实双通道显示仍未通过；见[验证日志](../../../work/codex-verification-log.md)。裸双击旧 `bigrun.cmd` 只显示命令帮助；新桌面入口不自动连接或开始实验。
+
+## 桌面连接器
+
+2026-11-03：桌面入口现使用 ECTRI 实时采集顺序（3 项通知、16 条私有命令）。Windows 走无缓存的全部主服务枚举，只打开需要的特征；不会强配对、强设 PHY 或启动历史同步。不要用旧 CLI 路径来验收此版本。见[逐帧对照和平台差异](connection-gap-plan.md#2026-11-03-windows-直连复核)。
+
+1. 只开一份连接器，保持手机App和其他采集脚本断开；双击 `BigRun-Connector.cmd`。
+2. 点“扫描设备”，选择BRT设备，再点“连接”。发现列表合并实时BLE广播和Windows已有设备记录，不再要求已配对/已连接设备必须重新广播。
+3. 列表分别显示发现来源、发现时的系统状态和RSSI。Windows记录不代表设备在线；没有广播时RSSI为 `--`，系统已连接也不代表已收到数据。当前接收以通道新数据、计数和数据年龄为准。
+4. 默认不改变ECG/SR/XO模式；按已核对的ECTRI顺序订阅和初始化。8秒没有HR/ECG/RR/ACC数据则结束该段；自动恢复最多5轮，分别等待3、6、12、12、12秒，再用8秒窗口监听目标地址的新广播。未见广播不发起GATT连接；见到广播才新建采集段、无缓存查询EFE0并订阅。日志中的 `first_stream_packet` 是实际到包标志，不等于所有通道均已恢复。不跨断流拼接，不自动续接实验。
+5. “转发到TD”只向本机UDP5005发送已有BigRun预览协议。TD只开一份 `T01_BigRunWorkbench.toe`，不要同时启动旧mock。呼吸未校准，ECG/ACC展示原值；确认准备、实验开始、Unity控制不属于此连接器。
+6. “断开”或关闭窗口会取消采集并关闭记录。新版使用Windows命名互斥防止同一连接器重复启动；升级前已运行的旧窗口需要先关闭。命令行采集器仍须人工避免同时运行。
+
+首次手动选择仍接受Windows记录；自动恢复只使用新广播。依据：[微软 GATT 客户端说明](https://learn.microsoft.com/en-us/windows/apps/develop/devices-sensors/gatt-client)、[Bleak 扫描接口](https://bleak.readthedocs.io/en/latest/api/scanner.html)及[WinRT 缓存参数](https://bleak.readthedocs.io/en/latest/api/args.html)。等待广播是针对本机五次已知设备重试均缺少EFE0的恢复策略，并非厂商规定。原命令行“断线中止、不自动续接”行为不变。
+
+2026-11-02本机发现已返回BRT08898，包含真实广播和Windows配对记录。45项采集/连接/TD传输测试通过；后续20秒直接连接检查未进入数据接收，不能据扫描修复认定持续稳定性通过。桌面完整点击验收仍待完成。
 
 ## 已接入的项目接口
 
@@ -142,9 +158,19 @@ agent/runtime/bigrun.cmd capture --address $address --mode ecg --ecg-hz $ecgHz -
 
 ## 来源
 
+本机断连取证：使用管理员 **PowerShell 7** 运行 `& 'D:\Agent\srp\agent\runtime\bigrun-trace.ps1' -Seconds 180`。
+等 WPR 提示已开始，再在现有连接器中扫描、连接一次并等待自动恢复；脚本本身不连接胸带。保持采集窗口完整，不用关闭整机蓝牙。
+跟踪到期后仅停止本轮命名实例，输出到本机 `agent/local/artifacts/bigrun-preflight/diagnostics/SRPBigRun-*`。
+原始 ETL/PCAPNG 涉及整台适配器，不公开。BTETLParse 导出 HCI，TShark 按本轮目标地址和连接句柄筛选；没有匹配事件不能判定断开原因。
+既有应用及系统记录可用非管理员 `bigrun-trace.ps1 -Mode Analyze` 复算。工具来源：
+[微软 WPR 配置](https://github.com/microsoft/busiotools/tree/master/bluetooth/tracing)、
+[微软 BTP](https://learn.microsoft.com/en-us/windows-hardware/drivers/bluetooth/testing-btp-setup-package)、
+[Wireshark](https://www.wireshark.org/download.html)。本机使用 BTP 1.14.0、TShark 4.6.9，仅本地离线解析，不安装抓包驱动。
+
 本候选按公开协议行为独立重写，不将社区实现称为官方 SDK：
 
 - [原逆向工程与协议](https://github.com/zHElEARN/brt-reverse)，核对时间 2026-10-18；仅适用其已观察到的协议，其他固件待实机确认。
 - [Bleak 官方通知及连接接口](https://bleak.readthedocs.io/en/latest/api/client.html)：回调不自带逐样本设备时间。
 - [SciPy sosfilt 官方帮助](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfilt.html)：状态连续的分块因果滤波。
 - [NeuroKit2 ECG 官方帮助](https://neuropsychology.github.io/NeuroKit/functions/ecg.html)：心搏检测和显式采样率；本实现不直接将 ecg_rsp 的默认范围当作已验证呼吸模型。
+连接开发与真机验收：[官方连接对齐及 Windows 断线恢复清单](connection-gap-plan.md)。

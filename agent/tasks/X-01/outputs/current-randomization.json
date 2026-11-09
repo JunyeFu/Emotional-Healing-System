@@ -58,5 +58,44 @@
   "evidence_generator_overwrites_signed_artifacts": false,
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
   "current_design_revision": "agent/tasks/X-01/outputs/design-revision.json",
-  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE"
+  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE",
+  "local_pre_measurement_candidate_20261106": {
+    "contract": "agent/modules/randomization/contracts/pre-measurement-v2.1.md",
+    "randomization_version": "2.1",
+    "required_reveal_gates": [
+      "eligibility",
+      "device_readiness",
+      "dedup_reservation",
+      "pre_measurement"
+    ],
+    "pre_measurement_binding": "EXISTING_REVEAL_EVENT_TO_RECEIPT_AND_BUNDLE",
+    "local_temporary_store_tested": true,
+    "real_database_migrated": false,
+    "runtime_schema_reserved": "2.4",
+    "runtime_24_implemented": true,
+    "participant_entry_connected": false,
+    "real_pre_measurement_source": null,
+    "targeted_tests_passed": 10,
+    "joint_regression_passed": 532,
+    "new_independent_review": null,
+    "new_human_acceptance": null,
+    "runtime_24_scope": "PYTHON_TEXT_PREVIEW_ONLY_UNITY_NOT_CONNECTED",
+    "runtime_contract": "agent/modules/communication/contracts/condition-training-v24-development.md"
+  },
+  "local_training_flow_20261106": {
+    "runtime_schema": "2.4",
+    "allocation_version": "2.1",
+    "contract": "agent/modules/communication/contracts/condition-training-v24-development.md",
+    "presentation_scope": "text_plan_preview",
+    "python_core_store_host_tested": true,
+    "local_tcp_client": "SYNTHETIC_PYTHON",
+    "external_gate_calls_during_replay": false,
+    "flow_tests_passed": 42,
+    "contract_tests_passed": 24,
+    "joint_regression_passed": 532,
+    "unity_renderer_connected": false,
+    "real_training_acceptance": null,
+    "real_approval": null,
+    "new_human_acceptance": null
+  }
 }

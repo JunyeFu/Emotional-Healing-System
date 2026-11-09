@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\setCJKmainfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+\newfontfamily\titlelatin{SimHei}[AutoFakeBold=2]
+\newCJKfontfamily\titlecjk{SimHei}[AutoFakeBold=2]
+\usepackage[margin=22mm]{geometry}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[unicode,hidelinks,breaklinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[C]{中文工作稿 · 独立回译\quad\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.28}
+\emergencystretch=3em
+\raggedbottom
+\newcommand{\reviewtitle}[1]{\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{21}{28}\selectfont #1}\end{center}\vspace{8pt}}
+\newcommand{\reviewsection}[1]{\par\Needspace{9\baselineskip}\vspace{10pt}\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{14}{20}\selectfont #1}\end{center}}
+\newcommand{\reviewsubsection}[1]{\par\Needspace{4\baselineskip}\vspace{4pt}\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{12}{18}\selectfont #1}\end{center}}
+\begin{document}
+
+\reviewtitle{中文用词独立回译材料}
+材料号：ZH-\allowbreak{}REVIEW-\allowbreak{}01。内部审阅工作稿，不作正式施测。请独立回译中文题项、指导语和五级选项，可另记歧义；完成前不接收英文原项、评分归属或预期译法。
+
+
+\reviewsubsection{指导语}
+下面列出一些描述感受的词。请根据你此刻的实际感受，选择每种感受的强烈程度。没有正确或错误答案；请不要按平时的状态或你认为练习应该带来的变化作答。若不愿回答，可以留空。
+
+
+\reviewsubsection{五级选项}
+1：几乎没有或完全没有；2：有一点；3：中等程度；4：相当强烈；5：非常强烈。
+
+
+\reviewsubsection{中文题项}
+\begin{tabular}{p{16mm}p{135mm}}
+Q01 & 感兴趣的 \\
+Q02 & 苦恼的 \\
+Q03 & 兴奋的 \\
+Q04 & 心烦的 \\
+Q05 & 强有力的 \\
+Q06 & 内疚的 \\
+Q07 & 惊恐的 \\
+Q08 & 有敌意的 \\
+Q09 & 热情的 \\
+Q10 & 自豪的 \\
+Q11 & 易怒的 \\
+Q12 & 警觉的 \\
+Q13 & 羞愧的 \\
+Q14 & 受到鼓舞的 \\
+Q15 & 紧张的 \\
+Q16 & 坚定的 \\
+Q17 & 专注的 \\
+Q18 & 忐忑不安的 \\
+Q19 & 活跃的 \\
+Q20 & 害怕的 \\
+\end{tabular}
+\end{document}

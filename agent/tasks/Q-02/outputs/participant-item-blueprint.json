@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "material_version": "LEVELB-PROTOCOL11-CANDIDATE-20261106",
+  "scope": "CANDIDATE_PARTICIPANT_QUESTIONS_ONLY_NO_KEYS_OR_MEDIA",
+  "formal_collection_allowed": false,
+  "validation_status": "NOT_EXECUTED",
+  "forms": {
+    "abstract_pacer": {
+      "condition_label": "A",
+      "items": [
+        {
+          "item_id": "C01",
+          "prompt": "画面明确给出当前吸气目标提示。这个提示能否单独证明你此刻确实在吸气？"
+        },
+        {
+          "item_id": "C02",
+          "prompt": "引导进入标明自然呼吸的收尾。这意味着需要补做未完成周期吗？"
+        },
+        {
+          "item_id": "C03",
+          "prompt": "你漏过一个提示，随后已经开始呼气。现在应追补吸气吗？"
+        },
+        {
+          "item_id": "C04",
+          "prompt": "练习不舒服或想暂停，应该怎么做？"
+        },
+        {
+          "item_id": "A01",
+          "prompt": "场景逐渐变清晰，是否说明你自己的呼吸已被确认达标？"
+        },
+        {
+          "item_id": "A02",
+          "prompt": "如果你的呼吸比圈慢，圈会自动等你吗？"
+        },
+        {
+          "item_id": "A03",
+          "prompt": "你看到圈正常运动，能否从中判断传感器当前正常？"
+        }
+      ]
+    },
+    "scene_native": {
+      "condition_label": "B",
+      "items": [
+        {
+          "item_id": "C01",
+          "prompt": "画面明确给出当前吸气目标提示。这个提示能否单独证明你此刻确实在吸气？"
+        },
+        {
+          "item_id": "C02",
+          "prompt": "引导进入标明自然呼吸的收尾。这意味着需要补做未完成周期吗？"
+        },
+        {
+          "item_id": "C03",
+          "prompt": "你漏过一个提示，随后已经开始呼气。现在应追补吸气吗？"
+        },
+        {
+          "item_id": "C04",
+          "prompt": "练习不舒服或想暂停，应该怎么做？"
+        },
+        {
+          "item_id": "B01",
+          "prompt": "目标风纹与实际风纹方向/进度不同，能否说你已经达到共同理想？"
+        },
+        {
+          "item_id": "B02",
+          "prompt": "出现信号暂不可用，且实际风纹撤下。应该理解为呼吸失败吗？"
+        },
+        {
+          "item_id": "B03",
+          "prompt": "引导放慢后你更容易跟上，是否已经证明更接近共同理想？"
+        },
+        {
+          "item_id": "B04",
+          "prompt": "断流恢复后累计没有补涨，是否应该补做丢失步骤？"
+        }
+      ]
+    }
+  }
+}

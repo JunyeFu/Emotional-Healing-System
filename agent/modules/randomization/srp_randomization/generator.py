@@ -138,6 +138,10 @@ def generate_list(
 
 
 def verify_plan(plan: RandomizationPlan) -> None:
+    if plan.schema_version in ('2.0', '2.1'):
+        from .williams_v2 import verify_williams_plan
+        verify_williams_plan(plan)
+        return
     if plan.schema_version != SCHEMA_VERSION:
         raise RandomizationError("SCHEMA_VERSION_UNSUPPORTED")
     if plan.randomization_version != RANDOMIZATION_VERSION:

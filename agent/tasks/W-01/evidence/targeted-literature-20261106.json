@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-06",
+  "scope": "TARGETED_PRIMARY_SOURCE_REVIEW_NOT_SYSTEMATIC_SEARCH_OR_INDEPENDENT_DUAL_REVIEW",
+  "l3": {
+    "doi": "10.3389/fdgth.2021.760268",
+    "title": "Evaluating the Role of Breathing Guidance on Game-Based Interventions for Relaxation Training",
+    "primary_url": "https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2021.760268/full",
+    "download_url": "https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2021.760268/pdf",
+    "local_pdf": "agent/local/artifacts/design-foundation-20261008/sources/gummidela2021.pdf",
+    "local_text": "agent/local/artifacts/design-foundation-20261008/sources/gummidela2021.txt",
+    "bytes": 948724,
+    "pdf_pages": 15,
+    "reviewed_physical_pages": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "review_scope": [
+      "four intervention designs and adaptation",
+      "two experiment protocols and results",
+      "discussion and limitations"
+    ],
+    "visually_inspected_physical_pages": [
+      4,
+      6,
+      10,
+      11,
+      12
+    ],
+    "source_observations": {
+      "laboratory_participants": 30,
+      "ambulatory_participants": 36,
+      "factorial_factors": [
+        "game presence",
+        "biofeedback versus pacing"
+      ],
+      "usage_game_main_effect_p": 0.058,
+      "reported_pooled_group_t_p": 0.027,
+      "training_subset_analysis_present": true,
+      "zero_usage_exclusions_in_transfer_analysis": true,
+      "independent_chest_breathing_rate_measurement": true,
+      "authors_report_lack_of_independent_objective_relaxation_measure": true
+    },
+    "project_interpretation": [
+      "Do not select only the favorable usage test.",
+      "Do not substitute training-achiever subgroup for all originally assigned participants.",
+      "Within-group significance does not establish a between-group difference.",
+      "Average breathing rate does not validate SRP hold or second-inhale step truth.",
+      "Do not infer affect benefit or adopt numeric thresholds/sample size from this study."
+    ]
+  },
+  "breathcoach": {
+    "journal_doi": "10.1016/j.smhl.2019.100090",
+    "journal_year": 2020,
+    "journal_article": "Smart Health 16:100090",
+    "demo_doi": "10.1145/3267305.3267582",
+    "demo_year": 2018,
+    "primary_publication_url": "https://www.sciencedirect.com/science/article/pii/S2352648319300546",
+    "author_institution_url": "https://research.ibm.com/publications/breathcoach-a-smart-in-home-breathing-training-system-with-bio-feedback-via-vr-game",
+    "actually_read": "Publisher-indexed abstract/introduction/section snippets and author-institution abstract only; not complete journal methods or results.",
+    "full_journal_text_obtained": false,
+    "local_full_journal_file": null,
+    "access_results": [
+      "Publisher page 403",
+      "Open manuscript PDF route unavailable through web tool",
+      "Public Elsevier API returned metadata only, no body",
+      "Author public page had no retrievable journal manuscript link",
+      "Normal background IAB page visibly required a human CAPTCHA; no CAPTCHA action taken"
+    ],
+    "external_todo": "An actual authorized reader should complete the publisher human check and retrieve the journal Open Manuscript or another legitimate complete journal copy; then review methods/results and direct adaptive-guidance references.",
+    "unknown_features": [
+      "hold or second-inhale target design",
+      "independent step-level ground truth",
+      "fixed common reference versus moving guidance evaluation"
+    ],
+    "claim_boundary": "Current/historical measurements driving breathing recommendations and VR guidance are known precedent; absent full methods does not prove these unknown features absent."
+  },
+  "targeted_corpus_status": {
+    "full_text_records": 9,
+    "locally_saved_pdfs": 8,
+    "additional_partial_breathcoach": 1,
+    "systematic_search_complete": false,
+    "native_database_export": "NOT_DELIVERED",
+    "human_dual_review": "NOT_DELIVERED",
+    "novelty_proven": false
+  },
+  "implementation_effect": "No control parameters, sample size, formal form, task statuses, claimed snapshots or original signatures changed.",
+  "checks": [
+    {
+      "kind": "w01_current_baseline",
+      "passed": 17,
+      "failed": 0,
+      "seconds": 1.03
+    },
+    {
+      "kind": "w01_current_final",
+      "passed": 17,
+      "failed": 0,
+      "seconds": 1.0
+    }
+  ],
+  "research_status": "PLANNED_NOT_OBSERVED",
+  "new_human_acceptance": "NOT_SIGNED",
+  "post_checks": {
+    "task_design_baseline": "PASS_71_PACKAGES_626_LINKS_3_FROZEN_CLAIMS",
+    "operational_design": "PASS_33_CONSUMERS_234_HANDOFF_LINKS",
+    "signed_and_claimed_inputs_git_diff_exit": 0,
+    "input_impact_record": "agent/tasks/W-01/evidence/consumer-impact.md#2026-11-06",
+    "affected_claims": [
+      "A-03",
+      "U12-03",
+      "U12-06"
+    ],
+    "claimed_snapshots_replaced": false,
+    "formal_parameter_values": "18_NULL",
+    "pdf": {
+      "science_pages": 10,
+      "w01_pages": 4,
+      "chain_pages": 43,
+      "current_count_consistency": "PASS_9_FULL_RECORDS_8_PDFS_BREATHCOACH_PARTIAL",
+      "content_fonts_sources": "PASS",
+      "visual_review": "PASS_ALL10_SCIENCE_ALL4_W01_CHAIN19",
+      "overfull_or_missing_character": false
+    }
+  },
+  "next_local": "Inspect actual P-01/F-05 first-stage bounded adaptive B wiring against approved current rules; implement only missing development-candidate behavior, keep formal values and real admission gates unchanged."
+}

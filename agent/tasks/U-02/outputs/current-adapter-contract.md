@@ -46,3 +46,8 @@ inputs/sources.json列出当前设计来源；领取中原input_snapshot_id及�
 操作级设计已交付；本包具体责任见[专项交接](operational-design-handoff.md)，真实运行与复核仍待执行。
 
 NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：presentation_latency、cumulative_rule；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。
+
+
+## 第21批增量
+
+固定A目标粒子层已有实际离屏候选，原生B仍待；见[源码/时钟/像素与真实依赖](bounded-target-candidate.md)。原签收不扩张。

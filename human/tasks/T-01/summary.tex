@@ -19,17 +19,17 @@
 \emergencystretch=3em
 \raggedbottom
 \newcommand{\reviewtitle}[1]{\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{21}{28}\selectfont #1}\end{center}\vspace{8pt}}
-\newcommand{\reviewsection}[1]{\par\Needspace{5\baselineskip}\vspace{10pt}\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{14}{20}\selectfont #1}\end{center}}
+\newcommand{\reviewsection}[1]{\par\Needspace{9\baselineskip}\vspace{10pt}\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{14}{20}\selectfont #1}\end{center}}
 \newcommand{\reviewsubsection}[1]{\par\Needspace{4\baselineskip}\vspace{4pt}\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{12}{18}\selectfont #1}\end{center}}
 \begin{document}
 
 \reviewtitle{T-\allowbreak{}01 双设备只读显示服务于新测量 · 新基线审阅}
-审阅日期 2026-\allowbreak{}10-\allowbreak{}08    任务 T-\allowbreak{}01
+审阅日期 2026-\allowbreak{}11-\allowbreak{}06    任务 T-\allowbreak{}01
 
 
 \reviewsection{一、任务定义与交付}
 \reviewsubsection{1.1 当前结论}
-T-\allowbreak{}01注册状态DONE仅保留原范围。当前任务更新为双设备只读显示服务于新测量；处理类型RETAIN\_\allowbreak{}WITH\_\allowbreak{}SCOPE\_\allowbreak{}CLARIFICATION。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。
+T-\allowbreak{}01原DONE和签收保留原范围。TD自带Python3.11.10核对2.4及旧版遥测13例通过，适配器源码不需修改。没有TOE界面或设备运行证据；教学界面由Unity承担，研究准入仍待。
 
 
 本包采用固定A与受限适应B整包基线；共享I、独立G/\allowbreak{}X及同预算。新设计、真实运行与正式许可分别成立。
@@ -46,7 +46,7 @@ AC3 显示能区分模拟、真实、失效与未知，既有验证保留原范�
 
 
 \reviewsubsection{1.3 实际交付}
-本轮交付当前TASK、专项交接、design-\allowbreak{}revision.json及来源更新；不声称运行或研究已完成。
+设计基线材料包括当前TASK、专项交接、design-\allowbreak{}revision.json与来源索引；2026-\allowbreak{}11-\allowbreak{}06新增软件修复及验证分层见本节，真实研究仍未完成。
 
 
 双设备只读显示服务于新测量修订交接
@@ -56,6 +56,12 @@ AC3 显示能区分模拟、真实、失效与未知，既有验证保留原范�
 
 
 状态显示核对
+
+
+2026-\allowbreak{}11-\allowbreak{}06消费者增量：统一验证器驱动2.3适配器接收与拒绝；真实TD自带Python核对9例，包括候选正式模式、错步骤、缺字段和旧逐模块决策引用。旧手动模拟与BigRun入口不改。
+
+
+2.4遥测新增13例本机解释器核验，沿同一版本化验证器接收/\allowbreak{}拒绝；旧2.3九例保留，未改手动模拟或BigRun入口。
 
 
 \reviewsection{二、执行与验证}
@@ -83,6 +89,12 @@ PANAS-\allowbreak{}NA前测校正主要候选；I达成/\allowbreak{}G跟随/\al
 
 
 原软件测试与签收见archive/\allowbreak{}pre-\allowbreak{}design-\allowbreak{}baseline-\allowbreak{}20261008/\allowbreak{}summary.json，保持原范围，不能支持本包新增要求。
+
+
+本轮联合422项Python回归通过；各证据按源码/\allowbreak{}解释器/\allowbreak{}隔离Editor/\allowbreak{}TCP互通分层，不转成主工程呈现、真实设备或真人验收。
+
+
+TD自带Python3.11.10执行2.4及旧版13例，全部通过；项目解释器的两版本参数化测试2项通过，无TOE界面和设备。
 
 
 \reviewsubsection{2.3 偏离与修复闭环}
@@ -134,7 +146,7 @@ PANAS-\allowbreak{}NA前测校正主要候选；I达成/\allowbreak{}G跟随/\al
 \href{file:///D:/Agent/srp/agent/tasks/T-01/outputs/current-td-contract.md}{当前TD使用与交接}
 
 
-\href{file:///D:/Agent/srp/agent/tasks/T-01/evidence/verification.json}{本轮验证}
+\href{file:///D:/Agent/srp/agent/tasks/T-01/evidence/verification.json}{原范围软件验证记录}
 
 
 \href{file:///D:/Agent/srp/agent/tasks/T-01/evidence/runtime/probe_report.json}{实际TD探针}
@@ -162,6 +174,15 @@ PANAS-\allowbreak{}NA前测校正主要候选；I达成/\allowbreak{}G跟随/\al
 
 
 \href{file:///D:/Agent/srp/agent/design/design-foundation-20261008/04-review-audit.pdf}{当前设计基线 04-\allowbreak{}review-\allowbreak{}audit.pdf}
+
+
+\href{file:///D:/Agent/srp/agent/tasks/T-01/evidence/v23-adapter-20261106.json}{2.3消费者分层验证}
+
+
+\href{file:///D:/Agent/srp/agent/modules/communication/contracts/williams-v2-development.md}{新分配与2.3消费者合同}
+
+
+\href{file:///D:/Agent/srp/agent/tasks/T-01/evidence/v24-adapter-20261106.json}{2.4消费者与验证边界}
 
 
 \end{document}

@@ -1,0 +1,36 @@
+{
+  "task_id": "U-01",
+  "date": "2026-11-06",
+  "scope": "SOURCE_CONSUMER_IN_ISOLATED_TARGET_EDITOR_NOT_MAIN_PROJECT_ACCEPTANCE",
+  "editor_probe": {
+    "scope": "ISOLATED_UNITY_2022_EDITOR_CONSUMER_ONLY",
+    "editor_version": "2022.3.62f3",
+    "checked_cases": 20,
+    "mirrored_controls": 19,
+    "legacy_mirrored_controls": 38,
+    "errors": []
+  },
+  "native_tcp_editor": {
+    "scope": "ISOLATED_UNITY_2022_REAL_TCP_SYNTHETIC_CONTROL_NO_RENDERING",
+    "editor_version": "2022.3.62f3",
+    "checked_cases": 0,
+    "mirrored_controls": 19,
+    "legacy_mirrored_controls": 0,
+    "errors": []
+  },
+  "native_tcp_host": {
+    "scope": "REAL_UNITY_CSHARP_TCP_P01_P02_SYNTHETIC_NO_RENDERING_OR_DEVICE",
+    "arm": "fixed_open_loop",
+    "core_status": "COMPLETED",
+    "training_receipt_recorded": true,
+    "archive_valid": true,
+    "replay_valid": true,
+    "unity_exit": 0
+  },
+  "main_project_version": "6000.4.9f1",
+  "main_project_opened": false,
+  "main_project_playmode_or_build_tested": false,
+  "rendering_or_device_acceptance": null,
+  "new_human_signoff": null,
+  "rerun_script": "agent/tasks/U-01/execution/probe_v23_consumers.py"
+}

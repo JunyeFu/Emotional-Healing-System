@@ -25,6 +25,10 @@ _REQUIRED_GATES = ("eligibility", "device_readiness", "dedup_reservation")
 _OUTCOMES = {"COMPLETE", "INCOMPLETE", "ABORTED"}
 
 
+def _required_gates(randomization_version: str) -> tuple[str, ...]:
+    return (*_REQUIRED_GATES, 'pre_measurement') if randomization_version == '2.1' else _REQUIRED_GATES
+
+
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="microseconds").replace(
         "+00:00", "Z"
@@ -124,6 +128,19 @@ class RandomizationStore:
             VALUES (1, 0, 'GENESIS');
             """
         )
+        # Add nullable v2 witnesses without rewriting v1 lists or assignments.
+        connection.execute('BEGIN IMMEDIATE')
+        try:
+            for table, column in (('randomization_lists', 'list_metadata'),
+                                  ('allocation_records', 'allocation_metadata')):
+                columns = {row['name'] for row in connection.execute(f'PRAGMA table_info({table})')}
+                if column not in columns:
+                    connection.execute(f'ALTER TABLE {table} ADD COLUMN {column} TEXT')
+            connection.commit()
+        except sqlite3.Error:
+            connection.rollback()
+            connection.close()
+            raise
         return connection
 
     @staticmethod
@@ -206,7 +223,10 @@ class RandomizationStore:
 
     @staticmethod
     def _verify_assignment_audit(connection: sqlite3.Connection) -> None:
-        rows = connection.execute("SELECT * FROM allocation_records").fetchall()
+        rows = connection.execute(
+            'SELECT r.*, l.randomization_version FROM allocation_records r '
+            'JOIN randomization_lists l USING(list_hash)'
+        ).fetchall()
         events = connection.execute("SELECT * FROM audit_events ORDER BY sequence").fetchall()
         reveals: dict[str, list[sqlite3.Row]] = {}
         outcomes: dict[str, list[sqlite3.Row]] = {}
@@ -247,7 +267,7 @@ class RandomizationStore:
                 refs = json.loads(reveal["evidence_refs_json"])
             except (json.JSONDecodeError, TypeError) as error:
                 raise RandomizationError("ALLOCATION_AUDIT_MISMATCH") from error
-            expected_refs = {*_REQUIRED_GATES, "allocation_binding"}
+            expected_refs = {*_required_gates(row['randomization_version']), "allocation_binding"}
             expected_binding = _opaque(
                 "BIND",
                 row["list_hash"],
@@ -297,6 +317,24 @@ class RandomizationStore:
             """,
             (list_hash,),
         ).fetchall()
+        if metadata['schema_version'] in ('2.0', '2.1'):
+            from .williams_v2 import WilliamsPlan, WilliamsRecord
+            try:
+                header = json.loads(metadata['list_metadata'])
+                records = tuple(WilliamsRecord(
+                    allocation_index=row['allocation_index'], stage=row['stage'],
+                    stratum=row['stratum'], block=row['block_number'], arm=row['arm'],
+                    weather_sequence=tuple(json.loads(row['weather_sequence'])),
+                    arm_behavior_probability=row['arm_probability'],
+                    **json.loads(row['allocation_metadata']),
+                ) for row in rows)
+                plan = WilliamsPlan(metadata['schema_version'], metadata['randomization_version'],
+                                    metadata['stage'], tuple(header['block_sizes']),
+                                    metadata['seed_commitment'], records, metadata['list_hash'])
+            except (json.JSONDecodeError, KeyError, TypeError) as error:
+                raise RandomizationError('STORED_LIST_INVALID') from error
+            verify_plan(plan)
+            return
         try:
             records = tuple(
                 AllocationRecord(
@@ -375,6 +413,14 @@ class RandomizationStore:
                         for record in plan.records
                     ],
                 )
+                if plan.schema_version in ('2.0', '2.1'):
+                    connection.execute('UPDATE randomization_lists SET list_metadata=? WHERE list_hash=?',
+                                       (json.dumps({'block_sizes': plan.block_sizes}), plan.list_hash))
+                    connection.executemany(
+                        'UPDATE allocation_records SET allocation_metadata=? WHERE list_hash=? AND allocation_index=?',
+                        [(json.dumps(record.metadata()), plan.list_hash, record.allocation_index)
+                         for record in plan.records],
+                    )
                 event_hash = self._append_event(
                     connection, "LIST_IMPORTED", plan.list_hash, "PASS", "LIST_SEALED"
                 )
@@ -393,10 +439,11 @@ class RandomizationStore:
         by_gate = {item.gate: item for item in evidence_tuple}
         if len(by_gate) != len(evidence_tuple):
             raise RandomizationError("GATE_EVIDENCE_DUPLICATED")
-        missing = set(_REQUIRED_GATES) - set(by_gate)
+        required_gates = _required_gates(request.expected_randomization_version)
+        missing = set(required_gates) - set(by_gate)
         if missing:
             raise RandomizationError("REQUIRED_GATE_MISSING")
-        for gate in _REQUIRED_GATES:
+        for gate in required_gates:
             item = by_gate[gate]
             if item.passed is not True:
                 raise RandomizationError("GATE_REJECTED", gate)
@@ -404,12 +451,26 @@ class RandomizationStore:
                 raise RandomizationError("GATE_RESERVATION_MISMATCH", gate)
             if not item.evidence_id:
                 raise RandomizationError("GATE_EVIDENCE_MISSING", gate)
-        return tuple(by_gate[gate] for gate in _REQUIRED_GATES)
+        return tuple(by_gate[gate] for gate in required_gates)
 
     @staticmethod
-    def _receipt(row: sqlite3.Row) -> AllocationReceipt:
+    def _receipt(connection: sqlite3.Connection, row: sqlite3.Row) -> AllocationReceipt:
         sequence = json.loads(row["weather_sequence"]) if row["weather_sequence"] else None
-        return AllocationReceipt(
+        receipt_type = AllocationReceipt
+        metadata = {}
+        if row['randomization_version'] in ('2.0', '2.1'):
+            from .williams_v2 import WilliamsReceipt
+            receipt_type = WilliamsReceipt
+            metadata = json.loads(row['allocation_metadata'])
+            if row['randomization_version'] == '2.1':
+                from .williams_v2 import PreparedWilliamsReceipt
+                receipt_type = PreparedWilliamsReceipt
+                reveal = connection.execute(
+                    "SELECT evidence_refs_json FROM audit_events WHERE event_type='ASSIGNMENT_REVEALED' AND object_id=?",
+                    (row['permit_id'],),
+                ).fetchone()
+                metadata['pre_measurement_receipt_id'] = json.loads(reveal['evidence_refs_json'])['pre_measurement']
+        return receipt_type(
             allocation_index=row["allocation_index"],
             stage=row["stage"],
             stratum=row["stratum"],
@@ -424,6 +485,7 @@ class RandomizationStore:
             evidence_id=_opaque(
                 "X01E", row["list_hash"], row["allocation_index"], row["request_id"]
             ),
+            **metadata,
         )
 
     def allocate_and_reveal(
@@ -458,6 +520,7 @@ class RandomizationStore:
                 ).fetchone()
                 if existing is not None:
                     self._verify_stored_list(connection, existing["list_hash"])
+                    existing_receipt = self._receipt(connection, existing)
                     if (
                         existing["reservation_id"] != request.reservation_id
                         or existing["stage"] != request.stage
@@ -466,6 +529,9 @@ class RandomizationStore:
                         != request.expected_randomization_version
                     ):
                         raise RandomizationError("REQUEST_ID_CONFLICT")
+                    if (existing['randomization_version'] == '2.1'
+                        and existing_receipt.pre_measurement_receipt_id != evidence_tuple[-1].evidence_id):
+                        raise RandomizationError('REQUEST_ID_CONFLICT')
                     self._append_event(
                         connection,
                         "ASSIGNMENT_REQUEST_REPEATED",
@@ -474,7 +540,7 @@ class RandomizationStore:
                         "IDEMPOTENT_REPLAY",
                     )
                     connection.commit()
-                    return self._receipt(existing)
+                    return existing_receipt
                 reused = connection.execute(
                     "SELECT request_id FROM allocation_records WHERE reservation_id = ?",
                     (request.reservation_id,),
@@ -560,8 +626,9 @@ class RandomizationStore:
                     """,
                     (row["list_hash"], row["allocation_index"]),
                 ).fetchone()
+                receipt = self._receipt(connection, assigned)
                 connection.commit()
-                return self._receipt(assigned)
+                return receipt
         except RandomizationError:
             raise
         except (OSError, sqlite3.Error) as error:
@@ -619,27 +686,34 @@ class RandomizationStore:
             raise RandomizationError("STORE_UNAVAILABLE") from error
 
     def audit_balance(
-        self, stage: str, stratum: str, *, actor_role: str
+        self, stage: str, stratum: str, *, actor_role: str,
+        randomization_version: str | None = None,
     ) -> BalanceAudit:
         self._authorize(actor_role, "auditor")
         with closing(self._connect()) as connection:
             connection.execute("BEGIN")
             self._verify_runtime_integrity(connection)
-            list_row = connection.execute(
+            list_rows = connection.execute(
                 "SELECT list_hash FROM randomization_lists WHERE stage = ?",
                 (stage,),
-            ).fetchone()
-            if list_row is None:
+            ).fetchall() if randomization_version is None else connection.execute(
+                'SELECT list_hash FROM randomization_lists WHERE stage=? AND randomization_version=?',
+                (stage, randomization_version),
+            ).fetchall()
+            if not list_rows:
                 raise RandomizationError("LIST_NOT_FOUND")
+            if len(list_rows) != 1:
+                raise RandomizationError('RANDOMIZATION_VERSION_REQUIRED')
+            list_row = list_rows[0]
             self._verify_stored_list(connection, list_row["list_hash"])
             rows = connection.execute(
                 """
-                SELECT r.* FROM allocation_records r
+                SELECT r.*, l.randomization_version FROM allocation_records r
                 JOIN randomization_lists l USING(list_hash)
-                WHERE l.stage = ? AND r.stratum = ? AND r.request_id IS NOT NULL
+                WHERE r.list_hash = ? AND r.stratum = ? AND r.request_id IS NOT NULL
                 ORDER BY r.allocation_index
                 """,
-                (stage, stratum),
+                (list_row['list_hash'], stratum),
             ).fetchall()
         arm_counts: dict[str, int] = {}
         for row in rows:
@@ -647,7 +721,15 @@ class RandomizationStore:
         assigned = len(rows)
         complete = sum(row["outcome"] == "COMPLETE" for row in rows)
         incomplete = sum(row["outcome"] in {"INCOMPLETE", "ABORTED"} for row in rows)
-        balanced = assigned > 0 and assigned % 48 == 0 and len(set(arm_counts.values())) == 1
+        if rows and rows[0]['randomization_version'] in ('2.0', '2.1'):
+            blocks = {}
+            for row in rows:
+                blocks.setdefault(row['block_number'], []).append(row)
+            complete_blocks = all(len(group) == json.loads(group[0]['allocation_metadata'])['block_size']
+                                  for group in blocks.values())
+        else:
+            complete_blocks = assigned > 0 and assigned % 48 == 0
+        balanced = assigned > 0 and complete_blocks and len(set(arm_counts.values())) == 1
         return BalanceAudit(
             stage=stage,
             stratum=stratum,
@@ -690,6 +772,7 @@ class RandomizationStore:
                     """,
                     (list_hash, allocation_index),
                 ).fetchone()
+                expected = self._receipt(connection, row) if row is not None else None
         except RandomizationError as error:
             if error.code == "LIST_NOT_FOUND":
                 raise RandomizationError("ASSIGNMENT_LIST_HASH_MISMATCH") from error
@@ -698,14 +781,19 @@ class RandomizationStore:
             raise RandomizationError("STORE_UNAVAILABLE") from error
         if row is None:
             raise RandomizationError("ASSIGNMENT_LIST_HASH_MISMATCH")
-        expected = self._receipt(row)
+        runtime_versions = {'2.0': '2.3', '2.1': '2.4'}
+        if (expected.randomization_version in runtime_versions
+            and manifest.get('schema_version') != runtime_versions[expected.randomization_version]):
+            raise RandomizationError('RUNTIME_CONTRACT_UPGRADE_REQUIRED')
         checks = {
             "ASSIGNMENT_STAGE_MISMATCH": manifest["study_stage"] == expected.stage,
             "ASSIGNMENT_STRATUM_MISMATCH": manifest["randomization_stratum"] == expected.stratum,
             "ASSIGNMENT_BLOCK_MISMATCH": int(manifest["randomization_block"]) == expected.block,
             "ASSIGNMENT_ARM_MISMATCH": manifest["assignment_arm"] == expected.arm,
             "ASSIGNMENT_CUE_MODE_MISMATCH": (
-                expected.stage != "stage_1" or manifest["cue_mode"] == expected.arm
+                expected.stage != "stage_1" or manifest["cue_mode"] == (
+                    {'fixed_open_loop': 'abstract_pacer', 'native_bounded_adaptive': 'scene_native'}[expected.arm]
+                    if expected.randomization_version in ('2.0', '2.1') else expected.arm)
             ),
             "ASSIGNMENT_VERSION_MISMATCH": (
                 manifest["randomization_version"] == expected.randomization_version
@@ -722,6 +810,15 @@ class RandomizationStore:
                 getattr(assignment, "reservation_id") == expected.reservation_id
             ),
         }
+        if expected.randomization_version in ('2.0', '2.1'):
+            checks['ASSIGNMENT_WITNESS_MISMATCH'] = (
+                getattr(assignment, 'allocation_metadata', None) == expected.probability_witness()
+            )
+        if expected.randomization_version == '2.1':
+            checks['PRE_MEASUREMENT_RECEIPT_MISMATCH'] = (
+                manifest.get('pre_measurement_receipt_id') == expected.pre_measurement_receipt_id
+                and getattr(assignment, 'pre_measurement_receipt_id', None) == expected.pre_measurement_receipt_id
+            )
         if expected.weather_sequence is not None:
             checks["ASSIGNMENT_SEQUENCE_MISMATCH"] = (
                 tuple(manifest["weather_sequence"]) == expected.weather_sequence

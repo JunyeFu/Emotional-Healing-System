@@ -2857,3 +2857,266 @@ P-02归档 `agent/local/artifacts/bigrun-preflight/sessions/d42a93924246bd4f7ac0
 同步范围含此前本地BigRun、手动TD、分析闭环与治理图修正；过程调试目录、重复TOE和全量捕获留在本地，新增精确忽略规则，不删除文件。公开手动验收保留截图、状态和结果摘要。SSH默认ProxyCommand中的exec在PowerShell下失败，单次core.sshCommand=ssh -o ProxyCommand=none成功获取远端；快进保留da74e54a标题修订，无全局设置变更。py -3.14启动器未登记运行时，改用既有虚拟环境完成全部验证，不安装依赖。
 
 2026-11-01发布收尾：工程与展示提交1529b310已推送main；ls-remote确认同一提交。领取包--require-index发布校验PASS（5包88快照），README、品牌SVG及TD展示图远端HTTP200。Edge无窗口直接访问GitHub实际页面，确认线上封面、中文、导航与画廊入口显示正常（本地github-live.png）；当时git status --short为空。此后仅补本条发布回执，任务结束，无新增研究验收。
+
+## 2026-11-02 BigRun连接器与发现修复验证
+
+首版8项连接器测试由6失败开始修复，连同既有采集/CLI/连接/TD传输共38通过；GUI进程已启动，但用户Esc停止桌面操作，未记为完整GUI验收。真实CLI曾收到HR/ECG/RR/ACC后断连，后续又出现scan/BIGRUN_NOT_ADVERTISING；本机证据在 `agent/local/artifacts/bigrun-preflight/live-20261102/`。不据GATT问题断言设备拒绝，也没有猜测新增保活命令。
+
+用户报告“系统已连接、软件找不到”后：进程查询存在两份旧连接器，用户确认都已关闭。WinRT实际枚举找到BRT08898/C2:22:61:0B:C5:C7，paired=true、connection_status=0；现改为Windows记录与实时广播合并，名称分别匹配，纳入已知地址和私有服务候选，重连可消费系统设备而非强制广播。新增发现、去重、状态显示及真实Windows命名互斥测试后，五个BigRun测试文件共45 passed / 5.10s。未安装依赖或操作桌面。
+
+修复后的实际discover返回BRT08898，advertising=true、windows_connected=false、paired=true、RSSI=-86。另以Windows枚举设备直接运行真实PreviewConnector，td=true、reconnect=false、20秒人工预算；仅到connect_gatt，取消后stopped，receive_updates=0、无HR。归档为 `agent/local/artifacts/bigrun-preflight/sessions/37a734a2f04d49c254a6eac66ced6c9436c7f71fb4a4fa6bb6fb8ca4dbb6251d`，这不是软件默认连接超时或设备拒绝的证据。发现修复已验证，持续接收、GUI全按钮和TD实际收数仍待实测；新旧采集段不合并，正式实验未开始。
+
+2026-11-02 BigRun 广播门控恢复：5 个定向测试文件共 46 passed / 4.85s，含已配对未广播不重连、重新广播后两个独立段均收到首包。实机扫描一次看到 BRT08898，随后四个 8 秒窗口未见目标广播，预检未建立 GATT 连接，真机持续性和断后恢复未通过验收。未操作桌面或更改配对。
+
+蓝牙取证：a67962c29bc8423386128e231c7250be 的 4 份已建 P-02 均校验通过，首段 227 个生理/运动包，后三段无包；两轮未广播不建段。导出 timeline.csv、attempts.csv。系统事件 281312、281313 仅能做时间关联。WPR 可枚举 BluetoothStack 配置；BTETLParse 签名 Valid；TShark 按官方 SHA256 核对包后离线运行，820 帧模拟器阴性样本无目标归属，合成句柄复用断开测试通过。非管理员入口明确拒绝抓取；本轮没有真实 HCI 原件。
+
+2026-11-03 BigRun PC：采集目录 pytest 82 passed；对两份 iQOO CFA 分别固定日期，桌面驱动生成的 16×20 字节写载荷逐项相等。cda1ba7d 帧 3424/3426/3429 和 P-02 空列表定位服务视图不一致，18414237 另两段仅见电量。详见 acquisition/bigrun/connection-gap-plan.md。仅离线测试及本机无线电能力查询，本日未连接胸带、未验收 TD。
+
+2026-11-03 后续 EXE/TD 原包回放：cda1ba7d 首链 EFE3 共 2976 包，128.471270 秒。真实 EXE 接入替身外设，真实 TD 2025.32820 用回放标记副本接收 UDP 5005。首轮发现 status 的空标量误用数组字段；修正后 2976 个原包逐字节相同，TD 所收解码批次逐项一致，另收 249 个状态包，序号连续。回放调度绝对偏差 P95 296.489 ms、最大 1370.155 ms，不作实时延迟验收。机器回执 agent/local/artifacts/bigrun-forward-check/comparison.json；未连接胸带。
+
+2026-11-03 重试修订：采集和 TD 状态测试共 88 passed；打包 EXE 自检通过。新 EXE 完整回放到 TD，2976/2976 通知、240 个状态包，序号连续、原始字节和解码批次匹配。回放时序偏差 P95 3908.940 ms、最大 7620.959 ms，不能用于延迟验收。回执：agent/local/artifacts/bigrun-replay-8288b8186deb485797332d919af3970d/comparison.json。最小程序复用同一桌面驱动，仅离线校验计数，未扫描或连接胸带。
+
+## 2026-11-05 新适配器电脑端与扫描验证
+
+Get-PnpDevice/Get-PnpDeviceProperty、Win32_PnPSignedDriver、MSPower_DeviceEnable及WinRT BluetoothAdapter确认新USB Realtek 5.1为默认且唯一可用无线电：VID_2B89/PID_6275、问题码0、驱动1.9.1051.3005、签名库存为Microsoft Windows Hardware Compatibility Publisher、BLE/Central/Peripheral=true、ON。板载问题码31；16:35:28 BTHUSB事件6明确单活动无线电限制，未按故障码擅自重装驱动。核查时最近10分钟BTHUSB错误级事件0；新USB自动省电true，未变更。
+
+既有bigrun虚拟环境运行BleakScanner 15.154秒，495条回调、33个广播地址、BRT/BigRun及旧目标地址匹配0；没有GATT调用或收数。只枚举Windows设备信息，BRT08898记录paired=false且引用旧本地地址；未打开远端设备句柄。扩展属性查询首次因投影方法名不存在报AttributeError，改用项目已有find_all_async_aqs_filter完成必要枚举，未修改代码或依赖。没有运行中的BigRun采集器/TD。本轮不改省电、驱动、配对、无线电、EXE或任务状态；无桌面窗口、真机连接或Git发布。汇总回执：agent/local/artifacts/bluetooth-adapter-20261105/preflight.json。
+
+## 2026-11-05 导师检查十问审查验证
+
+联网核对国内高校科研检查、UCL/Oxford阶段评审、SIGCHI、ViBreathe/CHI2026近邻和ITC/PhenX资料；据当前工作区而非仅HEAD逐项审查。新增报告 `agent/work/2026-11-05_导师检查十问_项目漏洞与材料审查.md`，10个问题均有结论、源文件、缺口、关闭条件及可用回答；36个本地证据链接与行号范围检查通过，UTF-8可读且无行末空白。
+
+现有analysis环境运行 `verify_task_design_baseline.py` PASS（71计划、5分发范围、3原领取身份、574链接）；`verify_operational_design.py` PASS（10规则、12场景/36阶段、36设计PDF页、33消费者/233链接）。`verify_design_normalization.py` FAIL于第102行：F-02的summary.json缺NORM前缀段落；定点检查其余消费者符合该项，F-02的normalization_candidate和design_closed=false仍保留。不重跑未修改检查，不以此失败冒充批准边界失效。
+
+`python -B -m pytest -p no:cacheprovider agent/modules/srp_analysis/tests/test_analysis.py agent/modules/srp_analysis/tests/test_signals.py agent/modules/tests/session_core/test_manifest.py -q`：24 passed / 12.83s。验证计分、HC3/Rubin、整臂缺失/全地板不可估计、RR固定窗及默认正式门拒绝等软件边界。pypdf读取07协议磁盘PDF为11页，缺源稿的当前中文工作题本标识；既有PANAS-X手册28页可读并核对一般分量与此刻指令。未作PDF版式验收、额外模拟或真实研究验证；没有新窗口、依赖安装、设备连接、任务状态变更或Git发布。工作区原有BigRun改动保留。
+
+## 2026-11-05 逐问题修复方案与实施位置
+
+修复启动时定向运行U12-11/test_freeze_handoff.py，4 failed / 11 passed：检查器生成漏3项设计身份、旧power_spec.frozen字段、当前页缺核心时长/工时说明、G-03缺导航。6文件已有针对性草改，修改后尚未回归。用户随后要求逐问题制定方案，已交付 `agent/work/2026-11-05_导师十问_逐问题修复方案.md`；校验10个问题编号完整、报告链接存在、UTF-8及行末空白正常。方案记录本地动作/外部依赖/责任/关闭条件，明确PDF未重建、F-02摘要未刷新、正式字段/准入未关闭；不以规划校验代替修复验收。
+
+## 2026-11-05 问题10与5/6材料闭环完成
+
+按用户指令恢复实施。既有XeLaTeX由当前源稿生成07协议18页，包含SRP-PANASX-GENERAL-ZH-DRAFT-01及第10/11节，科学源稿内容未改。F-02生成器恢复NORM段落，修复刷新截断10月19日分析补充的问题；实际重复刷新字节不变，两份原分析补充与HEAD相同。同步F-02 TASK/摘要/交接和来源索引；由摘要生成F-02三页、U12-11四页及串联审阅39页。协议全部18页、两摘要全部7页、串联受影响2页离线渲染目视可读；四份编译日志无Overfull/Missing character，无新应用窗口。
+
+SAP/机器规格/冻结JSON及十五项交付映射统一当前PMM k=5、50次、20轮和HC3/Rubin，candidate_only继续保留旧0.075/100次原范围，新增明确范围及活动规格来源。修复生成器缺设计身份、测试读旧功效字段、核心时长/工时说明和G-03导航；首次复测暴露统计措辞触及项目禁词，改为“核查”后，test_freeze_handoff、test_analysis、test_signals共22 passed / 1.53s，未放宽原边界断言。
+
+最终F-02当前生成一致性PASS；verify_design_normalization PASS（7PDF/74页、18规格、11题、9来源、33交接，M01/M02仍开放）；verify_operational_design PASS（10规则、12配对场景/36阶段、43PDF页、33消费者/234链接）；verify_task_design_baseline PASS（71计划、5分发范围、3原领取身份、582链接）。F-02和U12-11的build_task_reviews --check分别PASS；56个当前材料链接存在。定点比较本批before.json：注册表文本、active_governance、G-03冻结索引和两包historical_acceptance完全不变；正式参数全空、15项PENDING且证据空、中文selected_form/item_texts为空，正式采集仍false。
+
+方案与原审查报告已追加材料修复回执，保留初次失败事实及真人/设备/批准待办。W-01当前入口补明L9全文已取得，未新增实质查新完成或独立签收。scratch仅本批约11.91MiB；不安装、连接设备、启动Unity/TD、改变任务业务状态或Git发布。没有以材料闭环替代语言/认知、真实X、CAL、N或活动批准。
+
+## 2026-11-05 第二批：增量、参数与分配开发准备
+
+L1本地ViBreathe22页PDF复核物理8/9页，L2本地CHI2026的18页PDF复核7/9页；联网检索核对L3出版方法/结果摘要与可读片段。L3正文定位重开超时、PMC镜像要求访问检查，BreathCoach仅有出版摘要/引言索引且直开403，未把它们计作新阅读全文。W-01的当前三项候选逐项列所需证据、反例和收缩，旧六主张/完整检索/双人复核保留原范围。Q-03核验表直接派生18项既有规格，方法、接受规则、失败处置与任务路由齐全；18项final_value与NOT_EXECUTED保持。
+
+按TDD先观察候选模块缺失，再通过8格完整块；随后概率用例以缺字段失败，实现抽取前剩余池的联合/条件/顺序概率后9项候选用例全通过。覆盖8/16完整块、位置与12种有向相邻对、末尾前缀、旧块拒绝以及正式load_plan拒绝合成报告。9个N/块大小比较为合成开发材料，不是正式清单或N依据。真实G-02存储+既有合成身份的接线测试先因测试密钥长度错误失败，修正为32字节测试值后，验证提前暴露阻断再次预约、拒绝按未暴露释放，以及现有core start重复mark_exposed导致EXPOSURE_GATE_FAILED；此项是已复现缺口，正式教学未实现。
+
+原随机化、manifest、新接线及W-01定向回归共77 passed / 4.43s。发现W-01旧测试错误地将2026-09历史快照固定到所有READY包；改为严格保护IN_PROGRESS/IN_REVIEW原字段/输入字节，READY按既有允许重发规则验证当前输入，并显式核对已授权设计/分析补充、原签收不继承。未修改任何分发包或注册状态。既有verify_design_normalization、verify_task_design_baseline、verify_operational_design均PASS；W-01/X-01/Q-03三份build_task_reviews --check均PASS。原48块生成器/配置/Schema/存储、SessionCore与G-02状态机git diff为空；注册表、三包历史签收和18项规格与本批开始一致。
+
+人类PDF更新W-01四页、X-01三页、Q-03四页、串联审阅40页；摘要11页和串联18/20/21相关页已离线渲染目视，编译无Overfull/Missing character，W-01读取范围措辞改正后重建并复看对应页。PDF插件缓存由26.1103切换26.1104，旧标记脚本路径失效后定位当前路径并完成标记；未安装依赖。没有新应用窗口、设备、真人活动、状态或批准变化。后续实际工程仍需一次性暴露回执合同/消费与正式分配迁移，当前不宣称问题2/3/4整体关闭。
+
+## 2026-11-05 第三批：一次性教学暴露回执与消费者
+
+先复现旧装配教学前mark_exposed与核心start重复转换；新增原事务事件回执、P-01复用、P-02耐久代理/重放。新增记录失败用例后修复PREPARED状态可能继续启动的路径：begin/commit失败均abort并报TRAINING_EXPOSURE_NOT_COMMITTED，既有暴露不回滚。撤回重放新用例以REPLAY_GATE_RECEIPT_MISSING失败（9 passed /1 failed），修复为消费该次记录的外部门拒绝结果后10 passed /2.56s；不调用真实G-02重新决定准入。
+
+pytest agent/modules/tests/session_core agent/modules/tests/session_store agent/modules/data-governance/tests/test_registry.py：233 passed /19.09s。verify_task_design_baseline：71计划、5分发范围、3冻结领取身份、586文档链接PASS；X-01/U12-06 build_task_reviews --check均PASS，目标路径git diff --check无空白错误。候选合同不改已签收线格式；G-02不增表、不迁移，原mark_exposed接口/转换保留。
+
+X-01三页、U12-06四页PDF和40页串联审阅已构建，摘要全部7页及串联21/35页离线目视通过；两摘要编译无Overfull/Missing character，未开应用窗口。第三批scratch仅该单元签收对比及9张必要预览，未安装、连接设备、开展真人活动或改变业务状态；未触碰BigRun并行改动。正式准入、教学UI、新分配迁移与实际研究结果仍未完成。
+
+收尾核对：8项仓库隐私测试通过；两包historical_acceptance与单元开始完全一致，operational-design全部parameter_specs与HEAD相同，注册表/active_governance/领取快照无改动；候选合同全部本地链接存在，40页串联编译无Overfull/Missing character。scratch 2.49MiB。整体目标active，下一单元仍使用隔离开发分配和临时库，不导入真实清单。
+
+## 2026-11-06 第四批：Williams分配v2、存储及核心2.3
+
+TDD先以缺模块失败，列表/Schema完成后存储用例以缺迁移列和旧模型重建失败；实现事务增量列及按版本还原后通过。新增新组核心用例先验证旧策略入口RUNTIME_CONTRACT_UPGRADE_REQUIRED；迁移为一次整序列分配后保留结束ACK边界，合成ACK后完成/封存/重放通过。旧库迁移、部分/完整8/16块、见证重签仍拒绝错误概率、JSON数学整数规范化、退出不补组、幂等和双版本统计均覆盖。Manifest与遥测都只许开发模式；新Schema与标准库参考实现有正负例一致性检查。
+
+完整命令：analysis虚拟环境Python -B -X utf8 -m pytest agent/modules/tests/randomization agent/modules/tests/session_core agent/modules/tests/session_store agent/modules/communication/tests/contract agent/modules/data-governance/tests/test_registry.py agent/modules/data-governance/tests/test_repository_privacy.py -q -p no:cacheprovider --tb=short。最终401 passed /11.00s。收紧正式遥测时，旧formal遥测fixture被错误作为新开发正例（400 passed /1 failed）；修正新fixture为dev_replay，独立保留正式模式拒绝用例，没有放宽合同。
+
+verify_task_design_baseline PASS：71计划、5分发范围、3冻结领取身份、589链接。两包build_task_reviews --check PASS；X-01首次PDF检查失败为页脚数字与下一页2026开头连成12026、正则误删日期。review_latex改为逐页去页脚后拼接，仍完整核对每个段落；两包和先前F-02/U12-11/W-01/Q-03均通过。当前摘要4+4页、串联40页；摘要全8页、串联21/35页离线渲染目视通过，三份编译日志无Overfull/Missing character。无窗口，不触发显示器移动。
+
+收尾对比：两包historical_acceptance与HEAD/批次before一致；原generate_list/policy_decisions等五函数、v1配置/Schema和v2.1/v2.2源/Schema无改动；18项parameter_specs与HEAD相同，注册表/active_governance/领取快照无改动。候选合同本地链接存在，目标路径git diff --check通过。临时预览/对比合计2.64MiB，无安装、真实库迁移、设备连接、真人活动、业务状态或批准变化；BigRun并行工作原样保留。下一阶段仍需实际消费者/教学UI/控制与真实准入，目标未完成。
+
+## 2026-11-06 第五批：Unity/TD源码消费者与主机互通
+
+真实2022 Editor基线探针复现2.3跳过步骤检查/误收正式模式、未知版本、嵌套身份不符，以及SessionMirror拒绝2.3；原17例矩阵还将无manifest的通用F-01 prepare误标为消费者正例，改用真实P-01原轨迹正例并保留缺manifest拒绝例。修复实际C#源码后20个正负例通过；新19/旧38控制轨迹通过。原始失败与成功报告留在agent/local/artifacts/advisor-consumers-20261106，主工程/版本/包/旧签收不覆盖。
+
+新增逐模块决策ID负例先失败；2.3遥测改为policy_decision_id=null，Schema、Python、C#一致拒绝旧引用。首次修改误置于manifest分支导致KeyError，定向测试捕获后移回遥测分支；生成失败时有一次探针读到旧17例，保留该失败，probe脚本增加实际fixture与当前生成内容一致性检查，阻止继续使用旧输入。未放宽任何原边界。
+
+SessionRuntimeHost缺同名教学方法的真实TCP用例先以AttributeError失败；加入同一操作锁/耐久代理委派后通过。封存测试曾因测试调用两次finish触发SESSION_SUMMARY_MISMATCH，改为一次finish，原封存检查保留。两组身份均覆盖未登记拒绝启动、登记后复用、TCP ACK与只读重放。
+
+实际命令probe_v23_consumers.py --output-root agent/local/artifacts/advisor-consumers-20261106 --run-name compatibility：2022.3.62f3，20例、新19与旧38控制，errors=[]。同脚本--run-name live-control --live-control：真实Unity C#客户端/Python主机/P-02同轮19条控制和TCP ACK、教学登记、封存/重放均通过；COMPLETED只属合成时钟开发链，不含渲染或设备。TD安装自带python.exe运行probe_v23_adapter.py：3.11.10、9例通过、无TOE界面。完整Python回归含随机化、核心、存储、合同、G-02、T01遥测与新适配器：422 passed /28.89s。
+
+verify_task_design_baseline：71计划、5分发范围、3领取身份、594链接PASS。三包来源/字体/内容检查及旧F-02/U12-11/W-01/Q-03/X-01检查均PASS。三份任务PDF各4页、串联40页；任务12页及串联6/7/35页离线目视通过。串联长finding状态曾有7.26pt溢出，缩短内部状态标识；T-01章标题曾孤悬页底，复用现有Needspace将主标题保留量由5增至9行，未新增依赖。最终四份编译无Overfull/Missing character。
+
+收尾：三包historical_acceptance与HEAD/批次before一致；原2.1/2.2合同、主工程版本/Packages和.cs.meta无改动，18项parameter_specs与HEAD相同；注册表/active_governance/领取快照未变，正式采集false、真实批准为空。目标路径git diff --check通过，所有当前合同链接存在。批次本地10.42MiB，未安装、迁移真实库、连接设备、开展真人活动或新增签收。原BigRun改动保留，目标继续active，下一工作为教学显示/完成接口与实际呈现，不能从本轮ACK推定。
+
+
+## 2026-11-06 第六批：前测门及当前教学文字候选
+
+前测接线10项先红：generate_williams_list不支持randomization_version；新增2.1版本、独立Schema/种子域、四门核验和耐久引用后全部通过。新旧Williams19 passed /1.38s；随机化/核心/存储/合同/G-02/TD联合432 passed /23.45s。缺回执、拒绝、错预约、空引用、当前核验缺失/失效不消耗分配；重开、幂等、换引用冲突、旧行/事件/receipt结构均覆盖，只使用合成身份与临时SQLite。
+
+活动协议与U12-03教学v0.2逐项核对，候选预算合计180秒、正式预算null/采集false；前测在揭示前、理解检查在情绪后测后，程序完成不等于掌握。旧teaching.md/contract.json字节及三包historical_acceptance与HEAD相同，18项parameter_specs与HEAD相同。旧合同保护检查首次将Windows CRLF与Git LF误判；git diff无改动，按仓库规范化行尾核对原2.1/2.2实现和v1 Schema内容相同，未改写这些文件。
+
+verify_task_design_baseline PASS：71计划、5分发范围、3冻结领取、597链接。三包结构/来源/LaTeX/PDF文字与嵌入字体检查通过；U12-03/X-01/U12-06各4页，串联40页。任务12页、最后更正文段与串联21/33/34/35页离线目视通过；编译无Overfull/Missing character。只更新内部当前finding描述的事实范围，不改业务状态或原签收，因此不触发状态视图重生成。无窗口/设备/真人活动，不安装、不清理、不迁移真实库；BigRun既有改动保留。
+
+整体目标保持active。下一工作为2.4独立开发合同与教学显示/流程完成生命周期、P-02耐久重放和Unity实际接线；2.4目前仅预留，不可作为已交付运行接口。真实前测服务、配对素材/语音对时、活动批准与认知原件仍待实际责任人提供。
+
+
+## 2026-11-06 第七批：教学2.4 Python生命周期
+
+新流程首轮导入缺少randomization/data-governance路径，按相邻测试入口修正后出现真正红灯CONTRACT_UNSUPPORTED_VERSION:2.4。新增独立合同、前测bundle消费、单条件文字计划和P-01/P-02主机生命周期后32项通过；加撤回、原始回执写入失败、旧帧/块及实际TCP两组路径后40项通过。新Schema/参考实现首次缺pre_measurement_receipt_id时抛KeyError，补必需键检查后24项通过。迟到显示用例先2项失败：块尾才显示也曾计入；改用既有调度容差约束计划块起点后的到达，流程共42项通过。
+
+联合498项 /34.76s曾通过。用当前材料元数据复核时，随机生成的合法PERMIT引用被既有手机号扫描误拒绝；没有换种子掩盖失败。固定相同数字段的6种完整既有引用格式先全部失败，修复后加入自由文本/短值/未知前缀/禁用字段反例，隐私文件34项和原拒绝规则均通过。最终命令：analysis Python -B -X utf8 -m pytest agent/modules/tests/randomization agent/modules/tests/session_core agent/modules/tests/session_store agent/modules/communication/tests/contract agent/modules/data-governance/tests/test_registry.py agent/modules/data-governance/tests/test_repository_privacy.py agent/modules/data-governance/tests/test_privacy.py agent/modules/touchdesigner/t01_telemetry_panel/tests/test_t01_telemetry.py agent/modules/touchdesigner/t01_telemetry_panel/tests/test_v23_consumer.py -q -p no:cacheprovider --tb=short；532 passed /28.21s。随后TCP测试显式增加ACK后下一帧才发显示回执，两组2 passed /2.98s；确认服务器沿已交付ID处理，不能只认已耗尽的pending ACK集合。
+
+实际TCP为Python合成客户端，时钟/显示回执/输入均合成；两组贯通文字预览、核心、结束ACK、封存和确定性重放。所有2.4控制/完成标text_plan_preview；无Unity2.4画面、设备或真人理解验收。预览期间断流终止，G-02撤回阻断下一块；P-02开始/提交与原始回执追加失败终止并抛TRAINING_FLOW_NOT_COMMITTED，未返回新展示许可。旧版本行为与已封存语义保留。
+
+原三包historical_acceptance、原教学稿/合同、旧2.1/2.2及v1清单合同、18项parameter_specs核对保持；设计基线71包、5分发范围、3冻结领取、600链接PASS。三包结构/来源/LaTeX/PDF文字与嵌入字体核查PASS；摘要4/4/5页、串联40页，任务13页及串联21/33/34/35页全部目视通过，编译无Overfull/Missing character。无应用窗口、设备连接、安装、清理或真实库迁移，原BigRun改动保留；业务状态/领取输入/正式值/真实批准不变。整体目标保持active，下一步Unity2.4实际显示与帧回执。
+
+
+## 2026-11-06 导师修复第八批：Unity2.4消费者与文字帧
+
+- 隔离2022.3.62f3：probe_v23_consumers.py --schema-version 2.4 --run-name v24-final，58例、27新/57旧控制、6反例、4帧门，errors=[]。初始不支持版本与编译ref参数失败保留，不覆盖旧证据。
+- probe_v24_training_preview.py：Release构建Succeeded，70130411 bytes；v24-fixed-textonly固定A真实Python教学180.0556914s、1280×720、八块软件帧、TCP/P-02封存/重放通过；核心时钟合成800s跳时。Windows安全中心遮挡两轮窗口，observed-failure独立保留，桌面验收false；首轮中断原始记录不补封存。未代点权限提示。
+- 573 passed /24.85s：randomization、session_core、session_store、communication contract、G-02 registry/privacy、T01遥测及消费者（既有全量结果）。后加TD两版本定向2 passed /0.06s；TD自带Python3.11.10 probe_v23_adapter.py --schema-version 2.4，13 checks PASS，无TOE界面。修复嵌套manifest宽放和ConnectionReset后未再变更运行行为。
+- verify_design_normalization.py PASS_DESIGN_ONLY，18 specifications/11 items/9 sources/7 PDFs/74 pages/33 handoffs，M01/M02保持open。verify_task_design_baseline.py：71 plans/5 dispatch scopes/3 frozen claims/605 links PASS。历史签收及冻结输入专项1 passed /0.53s。
+- U-01/T-01/U12-03/X-01/U12-06摘要内容、字体嵌入、来源检查通过，各4/4/4/4/5页；串联41页。21页摘要与串联6/7/22/33/34/35/36离线目视通过。串联首次两处Overfull状态长串已缩短，最终无Overfull/Missing character；事实与真实验收界限不放宽。
+- 当前主屏单屏2560×1440，实际任务Player均已退出，54831/65048监听为0，未改系统权限/主工程版本/既有包锁和meta。原签收、领取输入、正式参数和状态不变。产物在agent/local/artifacts/advisor-consumers-20261106复用，不删除、不安装、无提交推送；系统遮挡和另组/小窗显示继续待办。
+最终收尾：git diff --check通过（仅既有换行提示）；工作树168项保留，不暂存/提交/推送。串联五份当前结论及新增发现文本核对通过，41页、无溢出缺字；最终22/36页追加历史批次标识后复核。任务输出含PDF预览96.68MiB/963文件，最大29.66MiB，全部保留。下一A-01真实入口已定位为agent/modules/srp_analysis，未开始修改。
+
+
+## 2026-11-06 导师修复第九批：A-01新归档消费
+
+- 分析模块prepare/runtime_archives/schema与原入口：新增同六类家族runtime_index，核对已有P-02 archive_hash/严格封存/确定重放，原分配与教学范围分层导出；旧无索引输入不变。
+- pytest agent/modules/tests/session_store/test_analysis_runtime_archive.py agent/modules/srp_analysis/tests agent/tasks/A-01/execution/test_a01_contract.py -q -p no:cacheprovider --tb=short：56 passed /165.83s，其中新用例18项（两组）。原分配错组/错序/改标志、坏/缺封存、索引错身份拒绝，退出/后测保留，dev不转真实正式队列；原收益/无差异/更差/地板/缺失、传感缺失不删PANAS等既有回归通过。
+- 首轮夹具AttributeError已修正为公开P-02上下文；需求输出缺失失败后实现，随后4项预览范围/封存身份断言失败后补齐，没有放宽断言。用例仅修改独占临时测试原件，不改已有封存。
+- 复用agent/local/artifacts/advisor-consumers-20261106/live-control和v24-fixed-textonly的既有合成封存，分别输出19/27控制、0/8教学、0/0核心呈现和0/0 X；源字节不变，网络拒绝，重放有效。各自保留同一原research_id，不将两次开发会话并为两个人。副本与派生在advisor-analysis-20261106，wave/问卷/标注为空，4模块仍MODULE_NOT_OBSERVED，非真实研究结果。
+- 实际agent/runtime/srp-analysis.cmd prepare --bundle agent/local/artifacts/advisor-analysis-20261106/v24-fixed-textonly/originals/bundle.json --out agent/local/artifacts/advisor-analysis-20261106/v24-cli-prepared：PASS，与直接API的runtime_archive_review一致。
+- build_task_reviews.py A-01及--check：摘要4页、串联42页，内容/嵌入字体/来源通过；摘要4页与串联16/17/18离线目视通过，当前结论存在于串联，无Overfull/Missing character。verify_task_design_baseline.py：71包/607链接/3冻结领取，PASS；verify_design_normalization.py：18空参数/33交接/7PDF，PASS_DESIGN_ONLY。
+- 未改业务状态/原签收/A-03冻结输入，未启动窗口/服务或触碰系统安全权限，无安装/设备/清理/提交/推送。当前分支main工作树既有并行修改全部保留；任务输出仅少量复制的必要封存和派生材料。
+
+
+## 2026-11-06 导师修复第十批：T-02开发请求后台
+
+- pytest 请求新用例30、独立Schema/标准库20，原随机化/核心/存储/合同/治理/遥测及T-02合同联合669 passed /51.24s。实际覆盖manual_mark只记事件、abort执行与Unity交付分报、默认/动作/版本/字段/权限拒绝、重连幂等、错会话/客户端/能力、同一P-02代理和请求/核心提交/结果写入三处失败。源行为未再改变；当前机器合同文字更新后T-02原27项 /0.57s通过。
+- 初始manual_mark两项失败后实现；新入口暴露Recording代理无schema_version直读，启用时显式expect snapshot版本；中止原成功无请求Audit，改按原abort控制判断而不修改历史核心语义。同一代理负例先失败后加约束；没有放宽旧权限负例。
+- probe_td_operator_runtime.py --out agent/local/artifacts/advisor-operator-20261106/native-td-fixed：TD自带Python3.11.10，两组各2请求/2结果、本机TCP、同P-02代理、严格封存/确定重放、重复稳定和非法动作拒绝通过，令牌仅stdin内存配对、不入原件/命令行。Unity ACK与输入合成，未运行TOE/设备/真人活动。
+- native-td-first第一组结果已完成但模拟Unity等待退出；确切任务子进程1524已停止，失败与原件保留。模拟peer终止ACK后主动关闭，新目录完整两组退出；未因观察超时直接重启或覆盖失败。任务端口57637/64846/64853监听为0，相关Python进程已退出。
+- build_task_reviews.py T-02及--check：摘要4页/串联42页，内容/嵌入字体/来源与摘要4页、串联16离线目视通过，无Overfull/Missing character，当前结论在串联中。verify_task_design_baseline：71包/609链接/三冻结领取PASS；verify_design_normalization：18空参数、33交接等PASS_DESIGN_ONLY。
+- 原业务READY/未领取、历史签收及真实权限不改；UI13–16/操作视频和真实角色仍待，UI17–20不扩范围。产物1.30MiB/38文件、最大0.40MiB，全部保留；无安装/窗口/设备/清理/暂存/提交/推送，未碰BigRun并行修改。
+最终收尾：diff检查发现本批三个README末尾多余空行，已仅删重复空行并复查通过；未改运行行为。当前工作树195项保持，无暂存/提交/推送。
+
+
+## 2026-11-06 导师修复第十一批：T-02原生工作台
+
+- pytest 定向请求/配对38、独立合同28、视图4共70 passed /5.08s；最终communication/tests/contract、session_core、session_store（未变分析归档套件除外）、randomization、data-governance、遥测及T-02现状联合756 passed /38.20s。现状证据状态测试先1失败/26通过，再同步候选范围；未放宽原TD默认拒绝负例。
+- 私有TD2025.32820：native-final实际Panel Execute合成回调12项通过，涵盖标记、确认/取消、本机告警确认、筛选、撤权及显式重连；实际同P-02后台严格封存/确定重放有效，Unity ACK/遥测/准入合成。cold-unpaired重开保存候选，无配对禁用、回调不发请求、后台PREPARED/0标记；源TOE字节保留，公开图/原件无令牌，环境值移除。不是实际鼠标或真人视频。
+- 首轮转换器返回1但产物有效；按钮子节点名、静态Execute回调及menuNames None已按原生API观察修正。font-fixed中公开图探针求值隐藏模板导致错误，原件未封存不报成功；改为扫描表达式源码/常量后native-final完整通过。初始1.8秒断流QA低于既有2秒阈值，改2.2秒。所有失败保留，不因超时静默重启。
+- 1280延后TOP软件捕获文字/告警/结果可读；首帧缺字和640会话字段截断保留未通过。Windows安全提示遮挡桌面，无安全/隐私设置或提示操作。仅一主屏2560×1440；未移用户窗口或改变显示设置，未打开Perform窗口。实际桌面验收仍待用户处理提示。
+- build_task_reviews.py T-02及--check：摘要4页/串联42页，内容/字体/来源及摘要4页、串联16/17目视通过。初始PDF文本断言未处理中英文间排版空格，规范空白后当前内容核对通过；不修改PDF内容来迎合断言。任务设计71包/610链接/原状态签收/三领取快照PASS，设计18空参数/33交接等PASS_DESIGN_ONLY。
+- 自有TD/Python进程与UDP5005、TCP53070/55044/62636退出，MCP9981未开。原T-01 TOE/构建器git差异为0；无安装、设备、空间清理、暂存/提交/推送，业务READY/未领取和正式批准不变。下一640布局/首帧，真实鼠标/角色/批准另取。
+
+
+## 2026-11-06 导师修复第十二批：T-02布局/软件首捕获
+
+- 当前105 passed /5.92s：TD请求/配对、独立合同、操作视图、原workbench_view及遥测；T-02现状27 passed /0.42s。Python核心/分析未改，不重复上一756套。实际native baseline-metrics复现五字段溢出，修复后640总览68/时钟139/确认22个有尺寸节点均无溢出；裁切节点单记，字体度量不是像素通过。
+- layout-final/ui-refresh的12项合成Panel Execute回调通过并封存/重放；中间快速切换图有空白/旧图未计视觉成功。最终geometry修正按请求par.w/h取图，640/1280确认/审计图均实际目视可读；ui.refresh和跨帧预热/捕获使用官方API。QA续跑曾缺initial变量，继续原活进程/原标记，不重复标记或捏造结果。原件和失败均保留。
+- geometry最终同主机/P-02严格封存重放有效。保存文件cold-wide/cold-small无配对冷启动，第一次保存的软件捕获可读，控件禁用、公开图/环境无能力；准入、遥测和Unity ACK合成。没有Perform窗口/实际鼠标/滚轮或真人；原T-01 TOE/构建器字节/工作树差异检查保持。物理第零帧及全快切无闪帧待真实桌面核对。
+- PDF摘要4页、串联42页，build/check与内容/嵌入字体/来源通过；最终摘要1–4及串联16–17目视可读，无Overfull/Missing character。初版孤立来源页保留预览，合并重复历史说明并移除重复TASK来源导航后4页；原TASK不改。71包/611链接/原状态签收/三领取快照PASS，18空参数/33交接PASS_DESIGN_ONLY。
+- 单主屏2560×1440工作区2560×1392，未移用户窗口/改显示设置；不操作安全提示。所有本批TD/Python退出、UDP5005和动态端口最终核对，MCP9981未开；无安装、设备活动、清理、暂存/提交/推送。后续先核对完整分配→教学→封存→分析开发链。
+
+
+## 2026-11-06 导师修复第十三批：教学退出到A-01
+
+- 已有test_analysis_runtime_archive先复核18 passed /17.94s，确认使用实际G-02/X-01/P-01/P-02/A-01模块。新增两组首显示前/后退出四例因缺runtime_training_events.csv失败，补输出后22 passed /16.61s。最终归档、srp_analysis/tests、A-01合同、training_flow联合102 passed /184.92s；未改测试Oracle为显示数代替暴露。
+- advisor-teaching-analysis-20261106保留四份成功合成退出原件、G-02/X-01 SQLite及派生。各有1登记、0/1显示、0完成、核心ABORTED且无核心X，G-02为WITHDRAWN_AFTER_EXPOSURE，预约与X-01原分配匹配；拒再次预约在实际测试执行。禁socket/分配/当前门的API只读导出通过，原始及复制数据字节不变，既有封存/重放有效。case-0 SQL检查曾生成两reader sidecar，已保留单列；改显式关闭并在关闭合成副本按SQLite官方immutable文档读取。未改生产prepare数据库策略。
+- agent/runtime/srp-analysis.cmd prepare --bundle agent/local/artifacts/advisor-teaching-analysis-20261106/cases/case-2/originals/bundle.json --out agent/local/artifacts/advisor-teaching-analysis-20261106/cases/case-2/cli-prepared：PASS。新事件表、显示表、原分配、participants及复核JSON与API逐字节一致，新表被既有prepared身份包含。四案例同一测试research_id不合并为四人，门/前测/时钟/显示仍合成，真实G/X和准入未取得。
+- U12-06领取专项初1失败/11通过，旧断言对整个补充后包装引用补充前36f49b5提交。既有2026-10-08迁移及input_impacts明确保留输入、添加design_updates。现原12快照对原提交、19补充按原hash政策核对，源清单/原snapshot/candidate及新范围pending不变，12 passed /1.85s。领取包和sources元数据git差异为0，未覆盖任何输入或签收。
+- A-01摘要4页、U12-06摘要5页和串联42页，生成/check、当前内容/嵌入字体/来源通过，9页摘要及串联17/18/36/37目视通过，无Overfull/Missing character。verify_task_design_baseline：71包/613链接/三领取/原状态签收PASS；verify_design_normalization：18空参数/33交接PASS_DESIGN_ONLY。
+- 业务不改、正式false、原签收和冻结输入保持；无GUI/服务/设备活动、安装、空间清理、暂存/提交/推送，BigRun并行改动未触碰。下一当前07协议12/8子集与Q-02/E-02旧人数口径的材料对齐，实际执行/批准另取。
+
+
+## 2026-11-06 Q-02/E-02材料闭环
+
+- 候选人数/题蓝图/空表先红6后绿28；原E-02文本断言1失败已恢复实际规则。当前Q-02/E-02/U12-02/步骤测量联合81通过 /1.30s；反例覆盖当前内容篡改、验证结果改动和保留字节哈希不符。旧再现CLI通过，但显式报告来源元数据不同，不承诺当前/历史源码等价。
+- 旧签收归档及签名不改，三份材料内容与存量verification不改，仅当前迁移派生sha256索引一项改为实际668ef34068ecbc5d41055af58e1f0dc09a9606da8e8580260ebc81b2967bbbbc。原responses/revisions差异为0。
+- F-02生成检查、71包/618链接/三冻结领取核对通过；冻结专项15通过 /0.09s，18正式值仍空。未改变业务状态、领取和签收。
+- 当前协议18页/Q02 4页/E02 3页/串联42页已构建；摘要内容/字体/来源通过，协议12、摘要全部7页、串联21/25目视通过，无Overfull/Missing character。真实材料、活动/角色/审批、访谈、编码及构建回归未执行。
+- 无GUI/服务或设备启动；无安装、清理、暂存、提交、推送，保留BigRun改动。详见agent/tasks/Q-02/evidence/levelb-materials-20261106.json。
+
+
+## 2026-11-06 Q-01/E-01与中文回译输入
+
+- 基线37/1失败、红测21/8失败后，Q-01/E-01当前45项 /1.11s及3子用例通过。下游Q-02/E-02/冻结43项 /0.23s通过；一次跨E-01/E-02合并收集报同名模块冲突，无测试执行，分进程解决，无删缓存/改格式。
+- 旧Q01材料验证、中文白名单生成一致、F-02生成检查通过；71包/623链接/三领取、33消费者/234链接及18正式空值保持。原合同/计分器/盲态母版/评分键/签收字节核对通过，当前8/2/12不继承旧15人门。
+- 中文PDF1页，20词/指导语/五锚点与源一致，无英文项/评分归属且字体嵌入；Q01 4页、E01 3页内容/字体/来源通过，全部8新材料/摘要页及串联20/21/25目视通过，无Overfull/Missing character。
+- 真实回译/人员/批准、当前重建刺激与私有准则冻结未完成；不授真实活动、最终渲染或研究结论资格。无GUI/服务、安装、清理、暂存/提交/推送。证据：agent/tasks/Q-01/evidence/current-review-materials-20261106.json。
+
+
+## 2026-11-06 规则重建输入与I-01当前消费者
+
+- 新5项红测后定向20通过，Q-01/E-01/I-01联合65项 /1.13s及3子用例通过；实际核心教学登记6项 /0.24s通过。无源码运行行为改动，仅分发投影/候选材料及I-01事实消费订正。
+- 公共输入只含10共同规则和12例36时点题设，注入私有哨兵不进入公开投影；14页PDF全文无源ST/FD身份或私有字段。协调人准则含条件不足分支，非已冻结计分器。
+- 71包/626链接/三领取，33消费者/234链接、F-02和原中文生成检查通过；原合同/计分器/母版/评分键/签署及05/06源不改，18正式值/选定题本/正式题文均空。
+- 输入14、Q01 4、E01 3、I01 3、串联43页构建；字体/内容/来源及全部24输入/摘要页和串联20/21/25/42/43目视通过，无溢出缺字。串联旧OPEN_TEACHING_EXPOSURE_INTEGRATION已替换为开发候选实现，真实验收仍NOT_EVALUATED。
+- 原三帧/成品可见性、实际人员/活动/独立回答与采纳签收未执行。无GUI、设备/服务、安装、清理、暂存/提交/推送。证据：agent/tasks/Q-01/evidence/reconstruction-inputs-20261106.json。
+
+
+## 2026-11-06 W-01定向原文核读
+
+- L3出版方PDF15页/948724字节已保存，方法/两实验/讨论物理4–13核读，表/关键图所在4/6/10/11/12目视。使用检验、训练达标子集、零使用剔除及呼吸测量边界按原文分开记录。
+- BreathCoach期刊正文未取得：403、API仅元数据、普通IAB真人验证；未操作验证或登录。期刊2020与演示2018不同，不以片段缺字段推断不存在，完整方法待实际可访问者取得。
+- W01 17项 /1.00s、71包626链接/三领取、33消费者234链接通过，原签收和领取包无差异；三已领取消费者影响已显式登记但快照不改。18正式参数空值保持。
+- 科学10页/W01 4页/串联43页，字体/内容/来源与全部14附录/摘要页及串联19目视通过，三编译日志无Overfull/Missing character。附录九篇/八PDF/部分BreathCoach一致。
+- 无新真人/设备/研究结果或独立新颖性签收；无安装、清理、暂存/提交/推送。证据：agent/tasks/W-01/evidence/targeted-literature-20261106.json。
+
+
+## 2026-11-06 有界呼吸控制开发决策核
+
+- 基于05的R01–R10和手算预期完成45个定向例；红测观察到导入、A隔离/优先路径、总尺度界限、缓冲/回归和非有限时效缺口，逐组修复。session_core全组168项 /0.81s通过（包含45项）。
+- 仅dev_mock/dev_replay纯库；A不读取X/Q，B旧/未来/不完整窗不调整；停留不扩、Fade统一比例、整计划域拒、自然缓冲单次/总量/下一周期预留、共同暂停恢复和终止不重启均有反例。尚无主循环/实际G原件/wire/呈现接线。
+- 71包/626链接/三领取及P-01/F-05源码/内容/字体检查通过；原历史接收对象、归档、verification未变，18正式final_value仍null。
+- P01 4页/F05 3页/串联43页完成，全部7摘要页与串联3–5页目视通过，实际build三日志无Overfull/Missing character。核查曾因工具/log路径及参数字典假设失败，改用现有字体树、build目录和values读取完成，无安装或重复导出。
+- 新增预览10图2.17MiB，最大0.36MiB；保留必要输出，未清理/提交/推送。剩余真实设备/质量/校准/审批不由合成核查关闭。证据：agent/tasks/P-01/evidence/bounded-control-20261106.json。下一接同钟周期预算并修G02旧教学口径。
+
+
+## 2026-11-06 2.5有界周期开发接线
+
+- 新增2.5显式候选合同/核心调度/主机观察接口/P-02保存与重放。首例红测后分组修复旧质量恢复、旧X窗复用、跨模块重置与外部计划字段问题；门夹具和ReplayReport断言均改按真实现有API，无删门或降低匹配条件。
+- 新18例含写入失败阻断发布，385项核心/存储最终 /44.89s通过；保存10个候选控制、38操作原件，最终代码再重放匹配。Q/X/时点/分配/前测合成，实际代码G02/Core/Store，主机为sink测试，无TCP/Unity或设备/真人。
+- 71包/628链接/三领取、71份PDF/LaTeX来源与内容通过；四历史接收对象/归档/verification不变，18正式值null，注册状态不变。
+- P01 4/F05 3/P02 3/G02 4/串联43页完成；全部14摘要页及串联3–6目视，P01/F05过期未接线段已去除并复查，五PDF嵌入字体、构建无溢出缺字。Scoped git diff --check通过。
+- 2.5周期实际下发/呈现回执、Unity/TD、A01（当前明确拒收2.5）与真实源适配仍待本地实施；真实校准/批准/最终物理验收不由候选关闭。输出41文件4.16MiB/最大0.36MiB保留，无安装/清理/提交/推送。证据：agent/tasks/P-01/evidence/bounded-runtime-20261106.json。
+
+
+## 2026-11-06 2.5步骤/撤下报告与跨语言消费
+
+- Python先报不支持类型，运输门/模板身份及A01版本反例后修复；12定向、397核心存储 /43.55s及A01当前合同13项 /0.28s通过。夹具输出曾违反非重叠保护，改路径，保护保持。
+- Unity2022原生先拒收2.5；null/空串及未知步骤命中撤下缓存分别经跨语言/原生红测修复。最终A/B各8解析例、14/15镜像控制、各7回调检查，均synthetic、无绘制/TCP；旧2.4 58例/27控制/57旧控制/6镜像/4教学回执门通过。
+- 实际原生包保存为3投递/2接受报告、35操作重放一致，完整六输入A01只读消费、原件不变/X事件0。第一份取错代理属性的未封存负记录保留，未当正式原件；最终包与此前成功包字节相同。
+- 五摘要4页各、串联43页；全部20摘要及串联3–7/17–19目视，六字体/日志、71来源、71包630链接/三领取通过。修复摘要列表未写回、U01两链接尾页和A01跨页孤行；定点PDF核查按既有规则归一化空白/软连字符。
+- 五原接收对象/原归档/verification、Unity共享6000版本依赖与18正式空值保持；任务状态不变。无新画面/真人/设备/研究批准或成果结论，未提交/推送/清理。当前批112文件7.14MiB/最大0.34MiB保留。证据：agent/tasks/U-01/evidence/breath-receipts-20261106.json；下一接实际绘制/时钟、TD和X/G对应。
+
+
+## 2026-11-06 第二十一批：固定A目标粒子层、同机QPC与离屏验证
+
+A目标层新增绝对Python步骤投影、ParticleSystem实际绘制及显式2.5回环开发连接，暂停/撤下/到期清空，不读X，不向B显示抽象圈。原V03适配器仅保存状态，本轮未冒充四层或B原生天气完成。初始缺投影类、隔离工程缺内置粒子模块、Unity Stopwatch起点不一致、停止的粒子系统产生零像素均已保留负记录并修正。共享Unity6000版本/依赖不变，只给隔离2022及探针生成器加已安装的内置粒子模块；没有安装外部依赖。
+
+实际2022相机离屏渲染与61项原生检查通过，开始/吸气中点/停留/到期清空及B排除五PNG已目视；最终四A图与前次已目视图字节一致。直接Windows QPC落在Python调用区间，Unity Stopwatch约5.44秒而Python约84297–84311秒，不能直接共用起点；新显式2.5路径直接读QPC，旧2.4保留。此证据不测延迟/跨设备同步误差。原生2.5回归8解析/14镜像/7回调及两合成包Python验证、旧2.4的58例/27控制/57旧控制/6镜像/4教学门通过。Python核心未改，不重复前批397项回归。
+
+U-01/U-02/F-05当前交接及摘要统一；三摘要各4页、串联44页。全部12摘要页与串联3–9/44目视，更新旧结论并修复U-02收尾段及串联新finding跨页；两旧版负预览保留。四PDF字体/实际编译日志无溢出缺字、71来源/内容与71包632链接/三领取检查通过。三个历史接收对象、归档/verification及18正式空值保持；不改业务状态，不运行治理状态渲染。[限定证据](../tasks/U-02/evidence/target-render-20261106.json)与[具体交接](../tasks/U-02/outputs/bounded-target-candidate.md)。
+
+仅后台batchmode相机离屏；启动前检测到单主屏2560×1440，没有移动用户窗口或更改主屏。不运行2.5联合TCP、真实渲染回调、设备或参与者窗口；离屏像素不生成已接受回执、整周期/有效G、X或真人验收。后续本地项为同次TCP→相机→回执/P-02/A-01，其他天气/补吸与暂停恢复重连、B原生天气、独立X/G、TD只读。真人/设备/外部待办继续包括手动取消既有系统提示后核无遮挡窗口、最终场景资产/构建、双设备独立标注、CAL/保留核验、理解与可访问性及正式批准/参数/签收。首版不以可选X-03为前置。
+
+本批收尾时用户清除持续目标；不再自动启动下一批，不将整体待办标为完成。未暂存/提交/推送或清理，BigRun并行修改保留；本批输出规模见证据material_checks.space，必要正负记录原地保留。
+
+复跑入口：`probe_v25_target_projection.py --output-root <agent/local下新目录> --run-name <新名>`；原生回归`probe_v25_breath_receipts.py`与`probe_v23_consumers.py --schema-version 2.4`。当前报告/日志在`agent/local/artifacts/advisor-target-render-20261106/native-final.*`，探针复用隔离2022，不改主项目。新目录先保存合成输入，非研究运行。
+
+
+## 2026-11-09 完整GitHub提交：发布前核查
+
+- 用户授权完整提交现有项目到GitHub；基线main/34a03834。公开仓库JunyeFu/Emotional-Healing-System，HTTPS读取确认远端main与基线一致；SSH本机ProxyCommand失败，采用进程级HTTPS与既有gh凭据，不修改全局配置。
+- analysis环境：randomization、session_core、session_store、communication合同、data-governance及TD遥测测试907 passed /92.08s；bigrun环境采集测试86 passed /30.98s；十一组当前交接测试（importlib模式）156 passed /7.96s。合计1149项通过，无设备或GUI验收。
+- verify_task_design_baseline.py：71包、632链接、三冻结领取PASS；build_task_reviews.py ALL --check：71包结构/LaTeX/PDF/来源PASS；07_validate_task_packages.py：71项注册表PASS。
+- 14_validate_ready_task_packages.py --local初查发现设计补充及READY输入漂移；按既有合同增量同步42文件，保留三个已领取input_snapshot_id、candidate_identity及所有原输入字节；两个READY输入显式刷新，影响见audit_upgrade/input_impacts/github-publication-20261109.json。修复后5包88快照PASS_LOCAL；未改变状态、历史签收、正式数值和研究准入。
+- 负结果：verify_design_normalization.py在Q-01摘要固定NORM-20261008前缀断言失败；进一步核对Q-01/Q-02/W-01精简摘要均无该句，但normalization_candidate、未关闭标记与历史签收保留。未修改材料迎合旧检查、未放宽该脚本，不能声称此项通过。
+- 候选文本凭据扫描无命中；六张新增CSV仅空表头。git diff --check、103个Python及83个JSON语法检查通过。发布只包含当前受版本控制的项目内容和交付物；本地环境、设备记录及缓存继续遵守既有忽略规则。后续仅提交/推送并核对远端SHA，不启动新实验或设备验证。
+
+- 暂存后独立包--require-index：5包88快照PASS，全部包文件已入索引。仓库隐私脚本报告1项PHONE_VALUE，定位为U-02/archive/evidence-v1/editmode_run4.log中Unity Player connection的IP地址被分隔电话号码规则命中；该文件与HEAD字节一致，本次未修改，确认不是电话号码，保留历史原件及误报记录。当前候选凭据扫描无命中，不声称全仓隐私脚本通过。

@@ -101,5 +101,48 @@
   },
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
   "current_design_revision": "agent/tasks/W-01/outputs/design-revision.json",
-  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE"
+  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE",
+  "claims_scope": "ORIGINAL_V1_2_SIX_CLAIMS_NOT_CURRENT_FIXED_VS_ADAPTIVE_ACCEPTANCE",
+  "targeted_source_check_20261105": {
+    "scope": "THREE_NEAREST_PRIMARY_SOURCE_CHECK_PLUS_BREATHCOACH_ABSTRACT_LEAD",
+    "record": "agent/tasks/W-01/outputs/2026-11-05_增量与反证核对.md",
+    "systematic_search_complete": false,
+    "human_dual_review_complete": false,
+    "breathcoach_fulltext_obtained": false,
+    "l3_current_access": "PUBLISHER_METHODS_RESULTS_ABSTRACT_AND_INDEX_SNIPPETS_NOT_NEW_FULLTEXT_REVIEW"
+  },
+  "current_baseline_claims": [
+    {
+      "id": "C1",
+      "scope": "同I下可信受限支持构造，不主张首次原生或自适应",
+      "requires": "独立X、实际G、异常/呈现与近邻差异",
+      "counterexample": "已有方案覆盖或X不可信",
+      "fallback": "实现/应用案例",
+      "status": "PLANNED_NOT_OBSERVED"
+    },
+    {
+      "id": "C2",
+      "scope": "完整A/B情绪收益与目标代价",
+      "requires": "原分配PANAS、I/G/覆盖/成本及缺失；不沿用旧PF门",
+      "counterexample": "无差异、更差或只跟上G而偏离I",
+      "fallback": "报告真实区间和权衡",
+      "status": "PLANNED_NOT_OBSERVED"
+    },
+    {
+      "id": "C3",
+      "scope": "有边界的设计知识",
+      "requires": "正反例、理解、独立重建与未见实例",
+      "counterexample": "只有开发者解释或迁移失败",
+      "fallback": "候选规则及场景经验",
+      "status": "PLANNED_NOT_OBSERVED"
+    }
+  ],
+  "targeted_current_review": {
+    "date": "2026-11-06",
+    "scope": "L3_METHODS_RESULTS_DISCUSSION_REVIEWED_BREATHCOACH_FULL_METHODS_PENDING",
+    "evidence": "agent/tasks/W-01/evidence/targeted-literature-20261106.json",
+    "full_text_records": 9,
+    "partial_breathcoach_not_counted_as_full_text": true,
+    "new_independent_novelty_acceptance": "NOT_SIGNED"
+  }
 }

@@ -2,7 +2,7 @@
 
 > 状态：`DONE_WITH_BOUNDED_SCOPE`。P-01已由傅钧烨完成真实第二人复核；该状态只覆盖本模块合同、编排和本机传输，不代表Unity、TouchDesigner、真实设备或`LIVE_E2E`已经完成。
 
-F-05已签收，保持本页公共方法不变；`contract_adapter.validate_message()`按消息版本分派合同，Manifest会话版本驱动控制、握手和遥测版本。正式会话要求v2.2与已加载的呼吸配置hash一致；接口对齐见[运行合同F-05文档](../communication/contracts/F-05_v2.2接口对齐基线.md)。
+F-05已签收，原公共方法保持；本轮另增条件教学暴露开发候选方法，尚不属于原签收范围。`contract_adapter.validate_message()`按消息版本分派合同，Manifest会话版本驱动控制、握手和遥测版本。正式会话要求v2.2与已加载的呼吸配置hash一致；接口对齐见[运行合同F-05文档](../communication/contracts/F-05_v2.2接口对齐基线.md)。
 
 ## 职责
 
@@ -30,11 +30,15 @@ snapshot() -> SessionSnapshot
 
 ### 核心前教学交接
 
-研究v1.2候选时序把分条件教学置于PANAS前测之后、核心之前。当前`SessionCore`只编排核心体验：`prepare`不登记暴露，第一次`start`才调用暴露门，因此本模块本身不能保证教学后的退出阻断。不能在登记之前展示条件教学，也不能把本轮核心回归当成教学流程通过。
+研究v1.2候选时序把分条件教学置于PANAS前测之后、核心之前。2026-11-05新增本地候选`record_condition_training_exposure(material_version, now_ns)`：显式装配`G02ExposureGate`后，必须先在PREPARED登记教学暴露，核心首次start重新核对并复用原回执，不重复转换；旧开发装配仍保持start时登记。
 
-P-01与U12-11后续须按冻结时序接入“首次条件教学之前登记”，保留G-02预约与暴露状态；验证教学后退出、核心未启动、再次预约均阻断。U12-06的正式准入仍须消费真实冻结与资格，本轮不增加未冻结的教学操作或改变六个公共方法。当前缺口见[数据治理消费合同](../data-governance/docs/downstream_contracts.md)。
+展示教学须等待同一`RecordingSessionCore`代理耐久提交该方法。登记或写盘失败不得展示；登记成功后的退出不释放暴露。字段、失败和重放语义见[候选合同](../communication/contracts/condition-training-exposure-candidate.md)。本地与合成测试已经覆盖一次登记、退出重入、撤回和记录失败；参与者教学UI、正式六入口、真实冻结与资格仍待接入，原签收不变。
+
+异步主机新增`await host.record_condition_training_exposure(material_version, now_ns)`，与prepare/start共用操作锁并消费同一P-02代理；已通过真实TCP的两组身份测试，及隔离Unity Editor内真实C#客户端到主机的19条控制/ACK、封存和重放。此方法只登记暴露，没有教学显示控制或完成界面。
 
 ## 本机传输
+
+2026-11-06：运行2.3开发候选消费分配v2整序列与概率见证，使用新组身份、强制教学回执，保留结束ACK；不产生逐天气PolicyDecision。合同、证据与仍未实现的真实A/B呈现/控制见[Williams交接](../communication/contracts/williams-v2-development.md)。原2.1/2.2与签收保持原范围，2.3不允许正式模式。
 
 - TCP `127.0.0.1:5010`：UTF-8 JSON Lines、v1.0握手、控制ACK和渲染回执；
 - UDP `127.0.0.1:5005/5006`：遥测版本由活动会话决定，同一完整帧最多20Hz镜像给TD和Unity；正式会话要求v2.2；
@@ -58,3 +62,12 @@ py -3.14 'agent/tasks/P-01/execution/verify.py'
 生成器已迁入[Agent执行层](../../../agent/tasks/P-01/execution/generate_golden_trace.py)，只写本轮`agent/tasks/P-01/evidence/runtime`，不覆盖上述历史golden。相同manifest、分配和时钟产生相同控制、会话事件和`trace_hash`。P-02已签收，其不可覆盖落盘与确定性重放仍在`../srp_session_store/`；该签收不代表正式运行装配或真实设备全链已完成。
 
 本轮规范化入口见[任务工作单](../../../agent/tasks/P-01/TASK.md)，历史技术验收记录和真实第二人签署保留原字节及当时状态；当前证据从Agent执行层读取。
+
+2026-11-06新增[2.4教学开发流程](../communication/contracts/condition-training-v24-development.md)：分配2.1前测引用绑定，begin_condition_training/advance_condition_training沿同一主机和P-02代理驱动单条件文字预览。ACK、已显示、流程完成分别处理；Python时钟推进，缺回执/跳时/撤回不完成，完成仅限text_plan_preview。Unity2.4显示与真实教学未验证，旧2.3语义保留。
+# TD操作请求开发接线（2026-11-06）
+
+2.4开发会话可在同一RecordingSessionCore/ControlServer上显式启用[TD请求候选](../communication/contracts/td-operator-v1-development.md)。角色握手不授操作权，默认仍拒绝；内存能力只允许人工时间标记和沿原流程中止。请求结果、Unity ACK、实际呈现与研究许可分别成立，原版本入口不自动切换。
+
+## 2.5有界周期开发调度（2026-11-06）
+
+显式2.5manifest携带候选控制配置，advance在闭环段管理完整周期、模块预算、暂停中断和共同恢复过渡；update_breath_observation接收当前模块的归一化观察。主机/P-02沿同一操作锁提交后发布候选计划，合成原件可离线重放。旧包不用于恢复或重复调节，迟到轮询不补造周期。breath_receipt独立报告步骤首帧或撤下，迟到事实和重发分开保存，不补全周期或映射时钟。A-01已分表消费；实际绘制、TD只读消费和可靠X/G对应仍待，现有启动入口不自动切换。详见[F-05交接](../../tasks/F-05/outputs/bounded-control-candidate.md)与[回执验证](../../tasks/U-01/evidence/breath-receipts-20261106.json)。

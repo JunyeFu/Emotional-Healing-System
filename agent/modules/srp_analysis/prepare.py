@@ -229,6 +229,11 @@ def prepare(bundle_path, output):
     if questions.empty:
         questions = _empty(QUESTION_COLUMNS)
     participants = build_participants(allocations, questions, spec)
+    runtime_index = artifact('runtime_index', True)
+    archive_tables, archive_review = {}, None
+    if not runtime_index.empty:
+        from .runtime_archives import read_runtime_archives
+        archive_tables, archive_review = read_runtime_archives(runtime_index, base, allocations, spec['evidence_class'])
     runtime, annotations = artifact('runtime', True), artifact('annotations', True)
     if runtime.empty:
         runtime = _empty(RUNTIME_COLUMNS)
@@ -260,6 +265,10 @@ def prepare(bundle_path, output):
     save_frame(out / 'qc.csv', pd.DataFrame(qc))
     write_json(out / 'analysis_spec.json', spec)
     write_json(out / 'input_validation.json', validation)
+    if archive_review is not None:
+        for name, frame in archive_tables.items():
+            save_frame(out / f'{name}.csv', frame)
+        write_json(out / 'runtime_archive_review.json', archive_review)
     from .io import digest
     write_json(out / 'prepared.json', dict(schema_version='1.0', evidence_class=spec['evidence_class'],
                design_baseline_id=BASELINE, bundle_input_identity=validation['input_identity'],

@@ -24,5 +24,111 @@
   "root_migration_complete": false,
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
   "current_design_revision": "agent/tasks/U12-06/outputs/design-revision.json",
-  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE"
+  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE",
+  "local_training_exposure_candidate_20261105": {
+    "contract": "agent/modules/communication/contracts/condition-training-exposure-candidate.md",
+    "implementation": "G02_EVENT_RECEIPT_P01_REUSE_P02_DURABLE_REPLAY",
+    "regression_passed": 233,
+    "participant_teaching_ui_connected": false,
+    "formal_entry_acceptance": null,
+    "formal_capable_by_default": false
+  },
+  "local_williams_candidate_20261106": {
+    "randomization_version": "2.0",
+    "runtime_schema_version": "2.3",
+    "contract": "agent/modules/communication/contracts/williams-v2-development.md",
+    "local_list_store_core_replay": "TESTED",
+    "regression_passed": 401,
+    "formal_modes_allowed": false,
+    "real_database_migrated": false,
+    "unity_td_23_acceptance": null,
+    "participant_teaching_ui_connected": false,
+    "new_control_acceptance": null,
+    "real_approval": null
+  },
+  "local_consumer_evidence_20261106": {
+    "unity": "agent/tasks/U-01/evidence/v23-consumer-20261106.json",
+    "td": "agent/tasks/T-01/evidence/v23-adapter-20261106.json",
+    "runtime_host_training_api": "TESTED",
+    "python_regression_passed": 422,
+    "participant_teaching_display_connected": false,
+    "main_project_rendering_acceptance": null,
+    "real_approval": null
+  },
+  "local_pre_measurement_candidate_20261106": {
+    "contract": "agent/modules/randomization/contracts/pre-measurement-v2.1.md",
+    "randomization_version": "2.1",
+    "required_reveal_gates": [
+      "eligibility",
+      "device_readiness",
+      "dedup_reservation",
+      "pre_measurement"
+    ],
+    "pre_measurement_binding": "EXISTING_REVEAL_EVENT_TO_RECEIPT_AND_BUNDLE",
+    "local_temporary_store_tested": true,
+    "real_database_migrated": false,
+    "runtime_schema_reserved": "2.4",
+    "runtime_24_implemented": true,
+    "participant_entry_connected": false,
+    "real_pre_measurement_source": null,
+    "targeted_tests_passed": 10,
+    "joint_regression_passed": 532,
+    "new_independent_review": null,
+    "new_human_acceptance": null,
+    "runtime_24_scope": "PYTHON_TEXT_PREVIEW_ONLY_UNITY_NOT_CONNECTED",
+    "runtime_contract": "agent/modules/communication/contracts/condition-training-v24-development.md"
+  },
+  "local_training_flow_20261106": {
+    "runtime_schema": "2.4",
+    "allocation_version": "2.1",
+    "contract": "agent/modules/communication/contracts/condition-training-v24-development.md",
+    "presentation_scope": "text_plan_preview",
+    "python_core_store_host_tested": true,
+    "local_tcp_client": "SYNTHETIC_PYTHON",
+    "external_gate_calls_during_replay": false,
+    "flow_tests_passed": 42,
+    "contract_tests_passed": 24,
+    "joint_regression_passed": 532,
+    "unity_renderer_connected": false,
+    "real_training_acceptance": null,
+    "real_approval": null,
+    "new_human_acceptance": null
+  },
+  "local_unity_text_component_20261106": {
+    "runtime_schema": "2.4",
+    "presentation_scope": "text_plan_preview",
+    "isolated_editor_version": "2022.3.62f3",
+    "component_connected": true,
+    "fixed_open_loop_real_clock_seconds": 180.0556914,
+    "software_frame_blocks": 8,
+    "desktop_observation": "OCCLUDED_BY_WINDOWS_SECURITY_MODAL",
+    "unobstructed_desktop_acceptance": false,
+    "native_bounded_adaptive_player_tested": false,
+    "constrained_window_tested": false,
+    "main_project_connected_or_tested": false,
+    "joint_python_regression_passed": 573,
+    "unity_evidence": "agent/tasks/U-01/evidence/v24-consumer-20261106.json",
+    "td_evidence": "agent/tasks/T-01/evidence/v24-adapter-20261106.json",
+    "prior_local_objects_scope": "PREVIOUS_BATCH_OBSERVATIONS_RETAINED",
+    "real_training_acceptance": null,
+    "real_approval": null,
+    "new_human_acceptance": null
+  },
+  "local_development_chain_20261106": {
+    "actual_module_chain": [
+      "G-02",
+      "X-01",
+      "P-01",
+      "P-02",
+      "A-01"
+    ],
+    "gate_evidence_scope": "SYNTHETIC_SNAPSHOT_NOT_REAL_PRE_MEASUREMENT_OR_APPROVAL",
+    "exposure_display_completion_separated": true,
+    "teaching_exits_in_analysis": true,
+    "formal_collection_allowed": false,
+    "participant_entry_connected": false,
+    "real_pre_measurement_source": null,
+    "evidence": "agent/tasks/A-01/evidence/teaching-events-20261106.json",
+    "new_human_acceptance": null
+  }
 }

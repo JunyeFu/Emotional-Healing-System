@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-06",
+  "scope": "DEVELOPMENT_STEP_WITHDRAWAL_RECEIPTS_NATIVE_CSHARP_CALLBACKS_AND_READONLY_A01_NOT_DRAW_TCP_OR_RESEARCH_ACCEPTANCE",
+  "artifacts": "agent/local/artifacts/advisor-breath-receipts-20261106",
+  "contract": "agent/modules/communication/runtime_contract_v25.py",
+  "tests": "agent/modules/tests/session_core/test_breath_receipts.py",
+  "native_probe": "agent/tasks/U-01/execution/probe_v25_breath_receipts.py",
+  "checks": [
+    {
+      "stage": "python_type_red",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "stage": "python_first_receipt_green",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "stage": "transport_route_red",
+      "passed": 9,
+      "failed": 1
+    },
+    {
+      "stage": "transport_route_green",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "stage": "template_identity_red",
+      "passed": 10,
+      "failed": 2
+    },
+    {
+      "stage": "a01_version_red",
+      "passed": 11,
+      "failed": 1
+    },
+    {
+      "stage": "a01_test_output_overlap_guard",
+      "passed": 11,
+      "failed": 1,
+      "disposition": "Changed test output to sibling of inputs; preserved the non-overlap guard."
+    },
+    {
+      "stage": "python_focused_green",
+      "passed": 12,
+      "failed": 0,
+      "seconds": 1.68
+    },
+    {
+      "stage": "core_store_regression",
+      "passed": 397,
+      "failed": 0,
+      "seconds": 43.55
+    },
+    {
+      "stage": "A01_current_contract_after_metadata",
+      "passed": 13,
+      "failed": 0,
+      "seconds": 0.28
+    }
+  ],
+  "native_runs": {
+    "initial_red": {
+      "editor": "2022.3.62f3",
+      "errors": [
+        "valid 2.5 control rejected",
+        "unsupported 2.5 mirror"
+      ]
+    },
+    "initial_green_then_python_null_failure": {
+      "parsed_cases": 8,
+      "mirrored_controls": 14,
+      "callback_checks": 6,
+      "native_errors": [],
+      "cross_language_failure": "Unity JsonUtility converted null cycle identity to empty string for withdrawal; Python refused packet."
+    },
+    "fixed_A": {
+      "parsed_cases": 8,
+      "mirrored_controls": 14,
+      "callback_checks": 7,
+      "python_validated_packets": 2,
+      "report": "native-final.json"
+    },
+    "B": {
+      "parsed_cases": 8,
+      "mirrored_controls": 15,
+      "callback_checks": 7,
+      "python_validated_packets": 2,
+      "report": "b/native-b-final.json"
+    },
+    "legacy_2_4": {
+      "cases": 58,
+      "mirrored_controls": 27,
+      "legacy_controls": 57,
+      "mirror_cases": 6,
+      "training_receipt_checks": 4,
+      "report": "agent/local/artifacts/advisor-consumers-20261106/v24-breath-receipt-regression-result.json"
+    },
+    "withdrawal_cache_red": {
+      "callback_checks_before_failure": 5,
+      "error": "UNKNOWN_STEP_ALIASED_WITHDRAWAL_CACHE",
+      "report": "native-cache-red.json",
+      "fix": "Validate withdrawal step shape before returning cached reports; final A/B packets unchanged."
+    }
+  },
+  "saved_roundtrip": {
+    "raw_deliveries": 3,
+    "accepted_reports": 2,
+    "replayed_operations": 35,
+    "source_bytes_preserved": true,
+    "generated_X_events": 0,
+    "clock_mapping_inferred": false,
+    "whole_cycle_presented_inferred": false,
+    "report": "cross-language-result.json"
+  },
+  "saved_negative": "cross-language-inputs retained unsealed after proof script queried the recording wrapper control_log instead of the underlying read-only log; not consumed",
+  "boundaries": [
+    "Every native probe callback packet explicitly synthetic; no rendering was performed",
+    "New 2.5 flow has no joint TCP demonstration; existing regression includes loopback transport tests",
+    "Unity main project remains 6000.4.9f1; isolated probe 2022.3.62f3, no version/dependency migration",
+    "Raw Unity clock and Python receipt time remain separate; current_control is arrival-context only",
+    "Receipt acceptance is not whole-cycle presentation, effective G, X, independent validation or research permission"
+  ],
+  "remaining_local": [
+    "actual 2.5 drawing through authoritative plan and clock mapping",
+    "TD read-only 2.5 consumption",
+    "reliable X/G correspondence and source adapters"
+  ],
+  "remaining_real": [
+    "calibration and independent step/phase identifiability",
+    "final build/physical display/device integration",
+    "activity permissions and genuine independent signoff"
+  ],
+  "original_acceptance_and_claims_preserved": true,
+  "business_states_changed": false,
+  "material_writeback_correction": "A temporary dictionary list replacement did not update summary sections; corrected by mutating the actual section list. Obsolete A-01 rejection statement asserted absent in all current summaries.",
+  "material_checks": {
+    "task_design": "71 plans / 630 links / 3 frozen claims passed",
+    "review_sources": "71 task LaTeX/PDF/source checks passed",
+    "final_pages": {
+      "P-01": 4,
+      "F-05": 4,
+      "P-02": 4,
+      "U-01": 4,
+      "A-01": 4,
+      "chain": 43
+    },
+    "visual": "All 20 task summary pages and chain pages 3-7,17-19 inspected; U-01 two-link tail removed by source-only two-column layout; A-01 finding kept together on page 19",
+    "fonts_logs": "Six PDFs embedded fonts; six build logs have no Overfull or Missing character",
+    "source_writeback": "Obsolete A-01 rejection text removed from current source and normalized PDF text; extraction whitespace/soft hyphen normalization used",
+    "originals": "Five historical_acceptance objects, original archive/verification files, three claimed snapshots and shared Unity version/dependency files unchanged",
+    "formal": "18 final_value nulls retained; no business state changed",
+    "late_cache_fix": "Final A/B native checks 7 each; serialized packets byte-equal to saved earlier successful packets",
+    "space": "112 files / 7.14 MiB / maximum 0.34 MiB before final log receipt; necessary negative/positive records retained",
+    "publication": "No stage, commit or push; parallel BigRun untouched"
+  }
+}

@@ -403,7 +403,8 @@ class DedupRegistry:
         to_status: ReservationStatus,
         event_type: str,
         reason_code: str,
-    ) -> None:
+        expected_stage: str | None = None,
+    ) -> str:
         self._authorize(actor_id)
         self._key()
         if not isinstance(reservation_id, str) or not reservation_id.startswith("RSV-"):
@@ -411,12 +412,15 @@ class DedupRegistry:
         with closing(self._connect()) as connection:
             connection.execute("BEGIN IMMEDIATE")
             row = connection.execute(
-                "SELECT status FROM reservations WHERE reservation_id = ?",
+                "SELECT status, stage FROM reservations WHERE reservation_id = ?",
                 (reservation_id,),
             ).fetchone()
             if row is None:
                 connection.rollback()
                 raise GovernanceError("RESERVATION_NOT_FOUND")
+            if expected_stage is not None and row['stage'] != expected_stage:
+                connection.rollback()
+                raise GovernanceError('RESERVATION_STAGE_MISMATCH')
             if row["status"] not in {item.value for item in from_statuses}:
                 connection.rollback()
                 raise GovernanceError("INVALID_STATE_TRANSITION")
@@ -424,7 +428,7 @@ class DedupRegistry:
                 "UPDATE reservations SET status = ?, updated_at_utc = ? WHERE reservation_id = ?",
                 (to_status.value, _utc_now(), reservation_id),
             )
-            self._append_audit(
+            event_id = self._append_audit(
                 connection,
                 event_type=event_type,
                 actor_id=actor_id,
@@ -434,6 +438,7 @@ class DedupRegistry:
                 reason_code=reason_code,
             )
             connection.commit()
+            return event_id
 
     def mark_exposed(self, reservation_id: str, actor_id: str) -> None:
         self._transition(
@@ -444,6 +449,32 @@ class DedupRegistry:
             event_type="MARK_EXPOSED",
             reason_code="EXPOSURE_RECORDED",
         )
+
+    def mark_exposed_with_receipt(
+        self, reservation_id: str, actor_id: str, *, expected_stage: str
+    ) -> str:
+        """Return the event reference from the same atomic exposure transition."""
+        return self._transition(
+            reservation_id, actor_id, from_statuses=(ReservationStatus.RESERVED,),
+            to_status=ReservationStatus.EXPOSED, event_type='MARK_EXPOSED',
+            reason_code='EXPOSURE_RECORDED', expected_stage=expected_stage,
+        )
+
+    def validate_exposure_receipt(
+        self, reservation_id: str, event_id: str, actor_id: str, *, expected_stage: str
+    ) -> None:
+        self._authorize(actor_id)
+        self._key()
+        with closing(self._connect()) as connection:
+            row = connection.execute(
+                """SELECT r.status, r.stage FROM reservations r JOIN audit_events a
+                   ON a.object_id=r.reservation_id
+                   WHERE r.reservation_id=? AND a.event_id=?
+                     AND a.event_type='MARK_EXPOSED' AND a.object_type='RESERVATION'
+                     AND a.result='APPLIED'""", (reservation_id, event_id),
+            ).fetchone()
+            if row is None or row['status'] != ReservationStatus.EXPOSED or row['stage'] != expected_stage:
+                raise GovernanceError('EXPOSURE_RECEIPT_INVALID')
 
     def release_before_exposure(self, reservation_id: str, reason: str, actor_id: str) -> None:
         if not isinstance(reason, str) or not _RELEASE_REASON.fullmatch(reason):

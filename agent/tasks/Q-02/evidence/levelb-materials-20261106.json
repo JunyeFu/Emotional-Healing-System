@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-06",
+  "scope": "LOCAL_CANDIDATE_MATERIALS_AND_LEGACY_CONTENT_REPLAY_ONLY",
+  "candidate_people": {
+    "unique_students": 12,
+    "needs_subset": 8,
+    "conditions_each": 6,
+    "rounds_each": 6,
+    "new_people_in_revision_round": true
+  },
+  "current_blueprint": {
+    "unique_items": 11,
+    "abstract_pacer_items": 7,
+    "scene_native_items": 8,
+    "keys_or_truth_in_participant_file": false,
+    "real_validation": "NOT_RUN"
+  },
+  "checks": [
+    {
+      "kind": "initial_existing_handoff",
+      "passed": 24,
+      "failed": 1,
+      "seconds": 0.25
+    },
+    {
+      "kind": "new_candidate_material_tests_red",
+      "passed": 22,
+      "failed": 6,
+      "seconds": 0.33
+    },
+    {
+      "kind": "material_checks_green",
+      "passed": 28,
+      "failed": 0,
+      "seconds": 0.18
+    },
+    {
+      "kind": "related_measurement_before_legacy_repair",
+      "passed": 73,
+      "failed": 0,
+      "seconds": 0.34
+    },
+    {
+      "kind": "legacy_replay_new_tests_red",
+      "passed": 4,
+      "failed": 4,
+      "seconds": 0.27
+    },
+    {
+      "kind": "legacy_replay_detected_stale_migrated_index",
+      "passed": 80,
+      "failed": 1,
+      "seconds": 0.7
+    },
+    {
+      "kind": "final_q02_e02_u1202_measurement",
+      "passed": 81,
+      "failed": 0,
+      "seconds": 1.3
+    },
+    {
+      "kind": "legacy_build_evidence_check",
+      "exit_code": 0,
+      "scope": "RECORDED_BYTES_AND_SYNTHETIC_CONTENT_NOT_CURRENT_SOURCE_IDENTITY"
+    }
+  ],
+  "legacy_repair": {
+    "failure": "SOURCE_METADATA_MIGRATION_AND_STALE_DERIVED_INDEX",
+    "changed_file": "agent/tasks/U12-02/outputs/materials/sha256.json",
+    "changed_entry": "verification.json",
+    "old_value": "b2ef11025ad3d896071c2cddc32c32084d5a2f2648f9e1b7651869890ccad52e",
+    "actual_migrated_file_value": "668ef34068ecbc5d41055af58e1f0dc09a9606da8e8580260ebc81b2967bbbbc",
+    "generator_check": "Stored hashes verified; three content files and verification results reproduced. Source metadata differences explicitly reported, not overwritten or asserted equivalent.",
+    "signed_archive": "agent/tasks/U12-02/archive/signed-candidate",
+    "signed_archive_changed": false,
+    "stored_verification_or_content_changed": false,
+    "original_signoff_changed": false
+  },
+  "blank_templates": [
+    "responses.csv",
+    "revisions.csv",
+    "needs-interviews.csv",
+    "costs.csv"
+  ],
+  "business_status": {
+    "Q-02": "WAIT_DEP",
+    "E-02": "BLOCKED_EXTERNAL"
+  },
+  "real_activity": "NOT_RUN",
+  "new_human_signoff": "NOT_SIGNED",
+  "formal_collection_allowed": false,
+  "real_todos": [
+    "E-01真实关闭并取得适用的INSTITUTION_LEVEL_B活动凭证；E-02明确执行人、两名编码者和冻结负责人。",
+    "核验两条件四结构实际素材、当前11题文与私有评分键；独立复核适用性、可访问路径及新材料版本后冻结候选人数/轮次。",
+    "实际展示首张条件示意前取得暴露登记回执；无批准或回执失败不展示。",
+    "按批准方案执行12名学生、8名需求子集及前6/后6新人；在获批外部位置记录原话、缺失、拒绝、完整历时和工作人员人时。",
+    "保留双人编码原分歧，完成实际修订/新人复测和最终构建回归，再取得真实签收。"
+  ],
+  "post_checks": {
+    "f02_generator": "PASS",
+    "task_design_baseline": "PASS_71_PACKAGES_618_LINKS_3_FROZEN_CLAIMS",
+    "freeze_handoff": {
+      "passed": 15,
+      "seconds": 0.09
+    },
+    "pdf": {
+      "protocol_pages": 18,
+      "q02_pages": 4,
+      "e02_pages": 3,
+      "chain_pages": 42,
+      "visual_review": "PASS_PROTOCOL_12_Q02_ALL4_E02_ALL3_CHAIN21_25",
+      "overfull_or_missing_character": false,
+      "task_pdf_content_fonts_sources": "PASS"
+    }
+  }
+}

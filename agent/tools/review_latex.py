@@ -37,7 +37,7 @@ PREAMBLE = r'''\documentclass[11pt,a4paper]{article}
 \emergencystretch=3em
 \raggedbottom
 \newcommand{\reviewtitle}[1]{\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{21}{28}\selectfont #1}\end{center}\vspace{8pt}}
-\newcommand{\reviewsection}[1]{\par\Needspace{5\baselineskip}\vspace{10pt}\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{14}{20}\selectfont #1}\end{center}}
+\newcommand{\reviewsection}[1]{\par\Needspace{9\baselineskip}\vspace{10pt}\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{14}{20}\selectfont #1}\end{center}}
 \newcommand{\reviewsubsection}[1]{\par\Needspace{4\baselineskip}\vspace{4pt}\begin{center}{\titlelatin\titlecjk\bfseries\fontsize{12}{18}\selectfont #1}\end{center}}
 \begin{document}
 '''
@@ -93,8 +93,10 @@ def verify_review(path, summary):
     pdf = PdfReader(path.with_suffix('.pdf'))
     assert len(pdf.pages) > 0
     normalize = lambda text: re.sub(r'\s+', '', text).replace('\u00ad', '').replace('-', '')
-    pdf_text = normalize(''.join(page.extract_text() for page in pdf.pages))
-    pdf_text = re.sub(r'SRP任务包审阅\d+', '', pdf_text)
+    pdf_text = ''.join(
+        re.sub(r'SRP任务包审阅\d+', '', normalize(page.extract_text()))
+        for page in pdf.pages
+    )
     assert all(normalize(text) in pdf_text for text in expected), summary['task_id']
     images = sum(1 for page in pdf.pages for ref in page['/Resources'].get('/XObject', {}).values()
                  if ref.get_object().get('/Subtype') == '/Image')

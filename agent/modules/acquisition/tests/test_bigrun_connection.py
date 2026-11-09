@@ -15,6 +15,9 @@ from bigrun.protocol import WRITE_UUID, command, date_command, decode_packet
 
 
 class Recorder:
+    def gatt_snapshot(self, services, mtu):
+        self.snapshot = services, mtu
+
     def record(self, raw, received_ns):
         return decode_packet(raw)
 
@@ -63,9 +66,16 @@ def test_production_connect_uses_scanned_device_and_uncached_winrt(monkeypatch):
     def make_client(target, **kwargs):
         assert target is device
         assert kwargs["winrt"] == {"use_cached_services": False}
+        assert kwargs["services"] == [module.SERVICE_UUID]
         assert not kwargs.get("pair", False)
         calls.append(("client", target))
-        return Client(target, **kwargs)
+        from types import SimpleNamespace
+        client = Client(target, **kwargs)
+        char = SimpleNamespace(properties=["notify", "write"])
+        service = SimpleNamespace(get_characteristic=lambda uuid: char)
+        client.services = SimpleNamespace(get_service=lambda uuid: service)
+        client.mtu_size = 64
+        return client
 
     monkeypatch.setattr(module.sys, "platform", "win32")
     monkeypatch.setattr(bleak.BleakScanner, "find_device_by_address", find)

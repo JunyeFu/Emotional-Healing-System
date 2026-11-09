@@ -1,0 +1,128 @@
+{
+  "task_id": "T-02",
+  "date": "2026-11-06",
+  "scope": "NATIVE_TD_PRIVATE_CANDIDATE_SYNTHETIC_PANEL_CALLBACKS_NOT_MOUSE_OR_REAL_ACCEPTANCE",
+  "native_build": "2025.32820",
+  "artifact_root": "agent/local/artifacts/advisor-operator-ui-20261106",
+  "callbacks": {
+    "scope": "NATIVE_PANEL_EXECUTE_CALLBACKS_SYNTHETIC_INPUT_NO_MOUSE_OR_HUMAN_ACCEPTANCE",
+    "checks": [
+      "paired buttons enabled",
+      "native mark callback durable once",
+      "abort confirmation before request",
+      "cancel no core mutation",
+      "native invalid and fallback history",
+      "native alarm acknowledgement local only",
+      "alarm filter callback",
+      "request filter callback",
+      "disconnect historical alarm",
+      "revocation disables requests",
+      "explicit native reconnect",
+      "confirmed native abort durable"
+    ],
+    "passed": true,
+    "desktop_unobstructed": false,
+    "text_render_pass": true,
+    "text_render_scope": "DELAYED_SOFTWARE_TOP_CAPTURE_1280_ONLY_FIRST_CAPTURE_BLANK"
+  },
+  "host": {
+    "scope": "NATIVE_TD_UI_SYNTHETIC_HOST_AND_UNITY_ACK_NO_DEVICE_OR_HUMAN_ACCEPTANCE",
+    "archive_valid": true,
+    "replay_valid": true,
+    "original_toe_preserved": true,
+    "capability_token_recorded": false,
+    "core_status": "ABORTED"
+  },
+  "cold_reopen": {
+    "scope": "SAVED_NATIVE_CANDIDATE_REOPENED_WITHOUT_PAIRING",
+    "buttons_disabled": true,
+    "request_callback_ignored": true,
+    "backend_unchanged": true,
+    "accepted_as_real_operator": false
+  },
+  "cold_archive": {
+    "scope": "NATIVE_TD_UI_SYNTHETIC_HOST_AND_UNITY_ACK_NO_DEVICE_OR_HUMAN_ACCEPTANCE",
+    "archive_valid": true,
+    "replay_valid": true,
+    "original_toe_preserved": true,
+    "capability_token_recorded": false,
+    "core_status": "ABORTED"
+  },
+  "authorization": {
+    "pairing_before_enable": true,
+    "pairing_has_control_side_effect": false,
+    "capability_in_public_graph": false,
+    "pairing_environment_retained": false,
+    "saved_default_enabled": false,
+    "token_in_p02": false,
+    "formal_collection_allowed": false
+  },
+  "software_render": {
+    "wide_text_readable": true,
+    "wide_size": [
+      1280,
+      720
+    ],
+    "first_capture_blank": true,
+    "small_size": [
+      640,
+      480
+    ],
+    "small_context_fields_clipped": true,
+    "small_layout_accepted": false,
+    "desktop_unobstructed": false,
+    "real_mouse_tested": false,
+    "real_operator_video": null
+  },
+  "observed_failures": [
+    "Native converters return 1 with valid artifacts; inspect the DAT header and changed private TOE instead of assuming a zero code.",
+    "Legacy A-theme button child name differs; use the unique native button child and store its actual path.",
+    "Execute DAT static callbacks were not registered through an exec-only loader; embed the runtime source.",
+    "Non-menu native parameters have menuNames None; handle the observed native API value.",
+    "Initial TOP captures lacked text. Direct installed font file and delayed recapture produced readable text; first-frame visual readiness remains unproven.",
+    "QA disconnect check waited 1.8 seconds, below the existing 2 second threshold; use 2.2 seconds without changing the adapter threshold.",
+    "Public-graph credential probe evaluated a hidden legacy template expression; scan expression source and constant values without evaluating expressions. Failed run retained.",
+    "Windows security dialog still obscured the desktop; no permission UI action was taken."
+  ],
+  "preserved": {
+    "original_T01_toe": true,
+    "original_T01_builder": true,
+    "original_signoffs": true,
+    "claimed_inputs": true,
+    "business_status": "READY",
+    "claimant": null,
+    "formal_parameters_frozen": false
+  },
+  "required_followup": [
+    "User manually cancels the Windows security prompt; agent cannot operate security/privacy permission dialogs.",
+    "Observe actual unoccluded native workbench and mouse clicks, confirm waiting/results and capture an actual operator video.",
+    "Resolve 640 window context-field clipping if this size is required; confirm first visual frame after a cold start.",
+    "Obtain real operator roles and activity-specific approval before research use."
+  ],
+  "source_paths": [
+    "agent/tasks/T-02/execution/build_operator_workbench.py",
+    "agent/tasks/T-02/execution/operator_workbench_runtime.py",
+    "agent/tasks/T-02/execution/probe_operator_workbench.py",
+    "agent/modules/touchdesigner/t01_telemetry_panel/t02_operator_view.py",
+    "agent/modules/touchdesigner/t01_telemetry_panel/t02_operator_bridge.py"
+  ],
+  "joint_regression": {
+    "passed": 756,
+    "seconds": 38.2,
+    "scope": "communication contracts, session core/store, randomization, governance, telemetry, operator view and T-02 current contract; unchanged analysis archive suite excluded"
+  },
+  "targeted": {
+    "passed": 70,
+    "seconds": 5.08,
+    "request_pairing": 38,
+    "contract": 28,
+    "view": 4
+  },
+  "task_output_space": {
+    "bytes": 2277539,
+    "files": 996,
+    "maximum_bytes": 118595,
+    "checked_before_pdf_previews": true,
+    "removed_or_quarantined": false
+  }
+}

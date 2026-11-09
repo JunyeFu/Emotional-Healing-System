@@ -1,8 +1,8 @@
 {
   "task_id": "I-01",
   "title": "I-01 两设备与新条件真实完整链 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "I-01注册状态WAIT_DEP_EXTERNAL仅保留原范围。当前任务更新为两设备与新条件真实完整链；处理类型REVISE_FOR_NEW_BASELINE。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "I-01保持WAIT_DEP_EXTERNAL、未领取未签收。首次条件教学前登记、同一回执复用及退出事件消费已在开发候选实现；合成输入调用实际模块的证据不能替代真实双设备、最终呈现、外部延迟、多小时压力和完整LIVE_E2E。",
   "historical_acceptance": {
     "reviewer": "未签署",
     "date": "尚未发生",
@@ -13,7 +13,7 @@
     {
       "heading": "当前结论",
       "paragraphs": [
-        "本包采用固定A与受限适应B整包基线；共享I、独立G/X及同预算。新设计、真实运行与正式许可分别成立。"
+        "同一P-01/P-02记录代理沿教学2.4开发合同消费分配2.1前测引用，将登记、显示、流程完成与理解分开；正式验收NOT_EVALUATED，真实观察证据仍空。"
       ]
     },
     {
@@ -27,35 +27,30 @@
     {
       "heading": "实际交付",
       "paragraphs": [
-        "本轮交付当前TASK、专项交接、design-revision.json及来源更新；不声称运行或研究已完成。",
-        "两设备与新条件真实完整链修订交接",
-        "完整会话原件",
-        "输入隔离与受限响应"
+        "本批订正旧PENDING教学登记说法，引用已保存四例两组首显示前/后退出的实际模块开发链；不新造重复演示或真实原件。",
+        "四例各保留1登记、0或1显示、0完成及原分配，G-02拒绝再次预约，A-01只读导出原教学事件；门、身份、时钟和显示均合成。"
       ]
     },
     {
       "heading": "执行过程与关键决定",
       "paragraphs": [
-        "A固定引导圈及预设场景，本人数据只进入评估，不改变参与者输出",
-        "B数据驱动场景原生受限适应，合法边界调整G后趋向共同I",
-        "I共同理想/G有效下发/X独立实际分离；同预算，未知不补成功",
-        "PANAS-NA前测校正主要候选；I达成/G跟随/成本独立，不沿用旧PF非劣界",
-        "理解题按实际功能适配；SCCI只操纵检查；真实设备与新运行未经本轮验收",
-        "本包专项：两设备与新条件真实完整链"
+        "教学暴露先于首次条件显示耐久记录，核心start核对当前资格后复用回执，不重复转换；登记、流程完成、理解不能混称。",
+        "软件渲染回执不等于外部屏幕时间；文字教学预览不等于配对示范或真实理解。",
+        "真实双设备与可靠X、最终八呈现、同轮原件、外部测量、压力和干净专机仍按原依赖另验收。"
       ]
     },
     {
       "heading": "验证与结果",
       "paragraphs": [
-        "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "当前Q-01/E-01/I-01材料联合65项及3子用例通过；实际核心教学登记机制6项 /0.24s复核通过。",
+        "四例开发原件/分析消费证据见A-01既有回执；本批没有设备、无遮挡物理呈现、真实活动或外部延迟运行。"
       ]
     },
     {
       "heading": "偏离与修复闭环",
       "paragraphs": [
-        "旧同反馈与固定Target口径已从当前任务范围撤回；旧PF界、原功效或同Actual题不能自动复用。",
-        "真实缺口：完整会话原件；输入隔离与受限响应；真实延迟与失败链"
+        "I01-N04由未实现改为开发候选已实现/真实验收待完成；不把代码交接状态升级为业务DONE。",
+        "真实前测及资格来源、实际教学与理解、完整装配、可靠X和对应真实验收仍未关闭。"
       ]
     },
     {
@@ -67,8 +62,8 @@
     {
       "heading": "上下游交接",
       "paragraphs": [
-        "原依赖：P-01、P-02、S-02、U-08、T-02、G-02、D-01、D-02；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：完整会话原件；输入隔离与受限响应；真实延迟与失败链"
+        "消费P-01/P-02/G-02/X-01教学与分配开发合同、A-01原教学事件消费者；D-01/D-02/S-02/U-08/T-02真实依赖保留。",
+        "实际负责人须交付同轮双设备、真实呈现/外部延迟、压力与重放/干净专机证据，再取得独立真实签收。"
       ]
     },
     {
@@ -81,8 +76,7 @@
     {
       "heading": "收尾与下一包",
       "paragraphs": [
-        "新修订状态：NEW_SCOPE_NOT_EXECUTED",
-        "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。"
+        "开发教学登记与退出消费缺口已修复；下一本地阶段核对其余未落实的活动范围及实际链条件，真实准入和LIVE验收仍开放。"
       ]
     },
     {
@@ -113,9 +107,9 @@
     },
     {
       "id": "I01-N04",
-      "status": "OPEN_TEACHING_EXPOSURE_INTEGRATION",
-      "description": "核心start登记不能覆盖教学后退出，需P-01/U12-11完成首次条件教学前登记",
-      "source": "agent/modules/srp_session_core/README.md"
+      "status": "DEVELOPMENT_INTEGRATION_IMPLEMENTED_REAL_ACCEPTANCE_PENDING",
+      "description": "首次教学前同一耐久登记/核心复用、两组退出及A-01导出已由开发证据支持；真实教学与完整链仍缺",
+      "source": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
     },
     {
       "id": "I-01-DESIGN-BASELINE",
@@ -172,6 +166,18 @@
     {
       "path": "agent/design/design-foundation-20261008/04-review-audit.pdf",
       "label": "当前设计基线 04-review-audit.pdf"
+    },
+    {
+      "label": "本批限定证据与真实待办",
+      "path": "agent/tasks/Q-01/evidence/reconstruction-inputs-20261106.json"
+    },
+    {
+      "label": "两组教学退出开发证据",
+      "path": "agent/tasks/A-01/evidence/teaching-events-20261106.json"
+    },
+    {
+      "label": "教学2.4开发合同",
+      "path": "agent/modules/communication/contracts/condition-training-v24-development.md"
     }
   ],
   "previous_conclusion_202609": "I-01仍WAIT_DEP_EXTERNAL、未领取。固定五目录和真实验收交接已建立，216项交接/主机回归通过；真实双设备、八种呈现、装配、外部延迟、多小时压力及干净机器证据未交付，不构成LIVE_E2E或业务签收。",
@@ -182,5 +188,6 @@
       "after_section": "实际交付"
     }
   ],
-  "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008"
+  "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
+  "operational_design_candidate": "ODES-20261008"
 }

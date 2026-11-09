@@ -7,8 +7,9 @@ from .recording import SCOPE
 
 
 class TDPublisher:
-    def __init__(self, recording, ecg_hz, acc_hz):
-        if recording.source_policy != "real":
+    def __init__(self, recording, ecg_hz, acc_hz, *, replay=False):
+        self.mode = "replay" if replay else "real"
+        if recording.source_policy != self.mode:
             raise ValueError("TD_BIGRUN_REQUIRES_REAL_SOURCE")
         self.recording = recording
         self.rates = {"ecg": ecg_hz, "acc": acc_hz}
@@ -17,7 +18,7 @@ class TDPublisher:
 
     def send(self, **payload):
         self.sequence += 1
-        message = dict(message_type="bigrun_preview", version="1.0", source_mode="real",
+        message = dict(message_type="bigrun_preview", version="1.0", source_mode=self.mode,
                        device="BigRun Team", evidence_scope=SCOPE, formal_capable=False,
                        stream_id=self.recording.session_id, packet_seq=self.sequence,
                        sent_monotonic_ns=time.monotonic_ns(), **payload)
@@ -31,6 +32,11 @@ class TDPublisher:
                   resp_warmed_up=bool(driver.resp_estimator and driver.resp_estimator.warmed_up))
 
     def status(self, driver, snapshot, error=None):
+        # Packet-level respiration_proxy is always an array; the status
+        # snapshot instead carries a single latest value (often unavailable).
+        snapshot = dict(snapshot)
+        if "respiration_proxy" in snapshot:
+            snapshot["respiration_proxy_latest"] = snapshot.pop("respiration_proxy")
         self.send(kind="status", received_monotonic_ns=time.monotonic_ns(), samples=[],
                   connected=driver.is_connected, archive=str(self.recording.path),
                   ecg_hz_nominal=self.rates["ecg"], acc_hz_nominal=self.rates["acc"],

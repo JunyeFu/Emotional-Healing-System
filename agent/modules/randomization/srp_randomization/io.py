@@ -25,6 +25,9 @@ def write_plan(plan: RandomizationPlan, path: Path) -> None:
 def load_plan(path: Path) -> RandomizationPlan:
     try:
         payload = json.loads(Path(path).read_text(encoding="utf-8"))
+        if isinstance(payload, dict) and payload.get('schema_version') in ('2.0', '2.1'):
+            from .williams_v2 import plan_from_dict
+            return plan_from_dict(payload)
         schema_path = (
             Path(__file__).resolve().parents[1]
             / "contracts/randomization-list-v1.schema.json"

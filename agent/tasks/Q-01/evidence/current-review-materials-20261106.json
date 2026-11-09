@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-06",
+  "scope": "LOCAL_CURRENT_REVIEW_HANDOFF_AND_CHINESE_ONLY_EXTRACTION",
+  "candidate_plan": "agent/tasks/Q-01/outputs/current-review-plan.json",
+  "candidate_counts": {
+    "reviewers": 8,
+    "independent_rebuilders_subset": 2,
+    "additional_rebuilders": 0,
+    "design_cases": 12,
+    "language_people_preferred_within_reviewers": 2
+  },
+  "checks": [
+    {
+      "kind": "existing_q01_e01_baseline",
+      "passed": 37,
+      "failed": 1,
+      "subtests_passed": 3,
+      "seconds": 1.13
+    },
+    {
+      "kind": "new_current_handoff_red",
+      "passed": 21,
+      "failed": 8,
+      "seconds": 1.06
+    },
+    {
+      "kind": "q01_e01_green",
+      "passed": 45,
+      "failed": 0,
+      "subtests_passed": 3,
+      "seconds": 1.11
+    },
+    {
+      "kind": "chinese_generator_check",
+      "exit_code": 0
+    },
+    {
+      "kind": "combined_collection_attempt",
+      "status": "COLLECTION_ERROR",
+      "reason": "E-01 and E-02 have the same test_execution_handoff basename under pytest default import mode; no test executed in this attempt.",
+      "seconds": 0.26
+    },
+    {
+      "kind": "downstream_q02_e02_and_freeze_separate_process",
+      "passed": 43,
+      "failed": 0,
+      "seconds": 0.23
+    }
+  ],
+  "backtranslation_input": {
+    "json": "agent/tasks/Q-01/outputs/backtranslation-input.json",
+    "pdf": "human/tasks/Q-01/backtranslation-input.pdf",
+    "material_version": "ZH-REVIEW-01",
+    "items": 20,
+    "instruction": true,
+    "anchors": 5,
+    "english_or_scoring_groups_in_payload": false,
+    "source_form": "SRP-PANASX-GENERAL-ZH-DRAFT-01",
+    "actual_review": "NOT_RUN"
+  },
+  "preserved": [
+    "original framework contract",
+    "original scoring tool and format",
+    "blind masters and answer key",
+    "original signed reports",
+    "archives",
+    "task registry and claimed inputs"
+  ],
+  "original_scope_git_diff_exit": 0,
+  "legacy_scope": "15 people / 80 expert rows / 16 scored rows / CVI and transfer thresholds remain original-only; current activity does not inherit them.",
+  "reconstruction_input_status": "CURRENT_06_DIAGRAMS_INCLUDE_EXPLANATION_AND_SCORING_NOT_READY_AS_BLIND_TEST_INPUT",
+  "business_status": {
+    "Q-01": "DONE_ORIGINAL_TOOLS_AND_MATERIALS_ONLY",
+    "E-01": "BLOCKED_EXTERNAL"
+  },
+  "real_activity": "NOT_RUN",
+  "new_human_acceptance": "NOT_SIGNED",
+  "formal_collection_allowed": false,
+  "local_next": [
+    "Prepare answer-free assigned inputs and separate coordinator comparison criteria for current 12-case reconstruction; verify against current design without inheriting legacy transfer gates.",
+    "I-01 summary still claims first teaching exposure registration unimplemented; reconcile it with current development evidence while keeping real LIVE_E2E open."
+  ],
+  "real_todos": [
+    "实际机构/项目负责人交付覆盖对应静态或回放材料的INSTITUTION_LEVEL_A凭证及U12-05范围；不能以设计批准或全局DONE替代。",
+    "E-01落实真实执行/协调/独立复核人，核验8评审能力与独立性、2名重建子集以及不同正向审阅/回译人；能力不足时另列资源。",
+    "核对回译者是否已见英文原项，只发单独中文输入；完成后再做英文对照、重大分歧处理和独立核查。",
+    "冻结实际刺激、可见信息、私有对照准则与当前判定规则；实际独立回答、分歧、修订和新版本复核在获批仓库外留原件。",
+    "F-02/U12-04/G-05取得语言、认知、使用范围及适用证据后才选择正式题本；本批不改selected_form、item_texts和18参数空值。"
+  ],
+  "post_checks": {
+    "legacy_material_validation": "Q01_MATERIALS_VALID",
+    "task_design_baseline": "PASS_71_PACKAGES_623_LINKS_3_FROZEN_CLAIMS",
+    "operational_design": "PASS_10_RULES_12_CASES_33_CONSUMERS_234_LINKS",
+    "f02_generator": "PASS",
+    "handoff_links": 21,
+    "pdf": {
+      "backtranslation_pages": 1,
+      "q01_pages": 4,
+      "e01_pages": 3,
+      "chain_pages": 42,
+      "chinese_pdf_text_and_fonts": "PASS_20_TERMS_INSTRUCTION_5_ANCHORS_NO_ENGLISH_ITEMS_OR_GROUPS",
+      "current_task_pdf_content_fonts_sources": "PASS",
+      "visual_review": "PASS_BACKTRANSLATION1_Q01_ALL4_E01_ALL3_CHAIN20_21_25",
+      "overfull_or_missing_character": false
+    }
+  }
+}

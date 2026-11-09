@@ -122,3 +122,23 @@ def test_research_id_is_the_only_allowed_research_identifier() -> None:
             "nested": {"sequence_id": "SEQ-001", "count": 11},
         }
     )
+
+
+@pytest.mark.parametrize('prefix,length', [('PERMIT', 24), ('BIND', 24), ('ALLOC', 24),
+                                         ('X01E', 24), ('RSV', 32), ('AUD', 32)])
+def test_complete_typed_public_references_are_not_phone_fragments(prefix, length):
+    # Existing generators can produce this digit run in a hex digest/UUID.
+    digest = 'a13800138000b' + 'a' * (length - 13)
+    privacy_lint_manifest({'public_reference': prefix + '-' + digest})
+
+
+@pytest.mark.parametrize('value', ['PERMIT-13800138000', 'OTHER-a13800138000baaaaaaaaaaa',
+                                   'Use PERMIT-a13800138000baaaaaaaaaaa before start'])
+def test_reference_prefix_does_not_hide_contacts_or_free_text(value):
+    with pytest.raises(GovernanceError, match='FORBIDDEN_MANIFEST_VALUE'):
+        privacy_lint_manifest({'note': value})
+
+
+def test_typed_reference_does_not_bypass_forbidden_identity_key():
+    with pytest.raises(GovernanceError, match='FORBIDDEN_MANIFEST_KEY'):
+        privacy_lint_manifest({'phone_hash': 'PERMIT-a13800138000baaaaaaaaaaa'})

@@ -46,7 +46,9 @@ def test_numbers_do_not_silently_freeze_old_plan():
         assert value[field] is source[field] is None
     assert value['registry_people_range'] == source['e02_registry_people_range'] == [12, 16]
     assert value['historical_f02_total_range'] == source['historical_f02_total_range'] == [24, 32]
-    assert value['sample_plan_status'] == source['status'] == 'CONFLICT_REQUIRES_RESEARCH_FREEZE'
+    assert value['sample_plan_status'] == source['status'] == 'CANDIDATE_ALIGNED_ACTIVITY_FREEZE_PENDING'
+    assert value['candidate_sample_plan'] == source['candidate']
+    assert value['actual_completed_count'] is value['actual_needs_interview_count'] is None
     assert not value['closure_rules_frozen'] and value['observed_coverage'] == []
 
 

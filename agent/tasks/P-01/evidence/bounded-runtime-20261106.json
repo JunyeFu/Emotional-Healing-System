@@ -1,0 +1,157 @@
+{
+  "date": "2026-11-06",
+  "scope": "DEVELOPMENT_V25_CORE_SCHEDULER_HOST_INTERFACE_DURABLE_PLAN_REPLAY_NOT_EFFECTIVE_G_OR_RENDER_ACCEPTANCE",
+  "runtime_contract": "agent/modules/communication/runtime_contract_v25.py",
+  "scheduler": "agent/modules/srp_session_core/breath_scheduler.py",
+  "tests": "agent/modules/tests/session_core/test_bounded_session.py",
+  "artifact_root": "agent/local/artifacts/advisor-bounded-runtime-20261106",
+  "trace": "agent/local/artifacts/advisor-bounded-runtime-20261106/trace.json",
+  "saved_candidate_controls": 10,
+  "saved_replay_operations": 38,
+  "saved_replay_valid": true,
+  "checks": [
+    {
+      "stage": "initial_v25_red",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "stage": "training_gate_fixture_incomplete",
+      "passed": 0,
+      "failed": 1,
+      "disposition": "Real G-02 registry gate added with synthetic identity; no gate removed."
+    },
+    {
+      "stage": "core_clock_green",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "stage": "formal_fixture_incomplete",
+      "passed": 5,
+      "failed": 1,
+      "disposition": "Formal source/device fixture made internally consistent before checking v25 prohibition."
+    },
+    {
+      "stage": "recording_observation_red",
+      "passed": 6,
+      "failed": 1
+    },
+    {
+      "stage": "replay_report_assertion_error",
+      "passed": 6,
+      "failed": 1,
+      "disposition": "Used actual existing replay_core/ReplayReport API, no replay criteria changed."
+    },
+    {
+      "stage": "recording_and_replay_green",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "stage": "old_quality_and_reused_window_red",
+      "passed": 7,
+      "failed": 2
+    },
+    {
+      "stage": "old_quality_and_reused_window_green",
+      "passed": 9,
+      "failed": 0
+    },
+    {
+      "stage": "module_crossing_red",
+      "passed": 11,
+      "failed": 1
+    },
+    {
+      "stage": "module_crossing_green",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "stage": "wire_boundary_red",
+      "passed": 12,
+      "failed": 6
+    },
+    {
+      "stage": "core_store_regression_integer_clock_failure",
+      "passed": 384,
+      "failed": 1,
+      "seconds": 45.19
+    },
+    {
+      "stage": "core_store_after_integer_clock_fix",
+      "passed": 385,
+      "failed": 0,
+      "seconds": 45.19,
+      "new_cases": 18
+    },
+    {
+      "stage": "bad_step_element_red",
+      "passed": 17,
+      "failed": 1,
+      "seconds": 2.61
+    },
+    {
+      "stage": "bad_step_element_focused_green",
+      "passed": 18,
+      "failed": 0,
+      "seconds": 3.54
+    },
+    {
+      "stage": "final_core_store_regression",
+      "passed": 385,
+      "failed": 0,
+      "seconds": 44.89
+    }
+  ],
+  "source_oracle": "05-control-spec R01-R10, section 4; hand-computed cycle/budget/pause intervals",
+  "implemented": [
+    "explicit development-only 2.5 and recorded per-module candidate parameters",
+    "core-owned planned cycle IDs/deadlines and effective remaining exposure",
+    "pause interruption, common fixed resume transition and old-quality rejection",
+    "no catchup cycles or repeated adaptation from unchanged completed X",
+    "bounded buffer and cross-module controller reset",
+    "RecordingSessionCore input/output persistence, offline replay and fail-closed commit before host publication"
+  ],
+  "remaining_local": [
+    "cycle applied/render receipt contract and Unity/TD 2.5 consumers",
+    "actual-source normalization and X/G correspondence binding",
+    "A-01 currently explicitly rejects 2.5; implement candidate-versus-effective exports without relabeling"
+  ],
+  "remaining_real": [
+    "independent X quality, second-inhale and phase identifiability",
+    "calibration/formal parameter freeze and actual permissions",
+    "final physical presentation/device integration and independent signoff"
+  ],
+  "boundaries": [
+    "All quality/X/time/display/pre-measurement/allocation input values synthetic",
+    "G-02 registry, core and P-02 are actual code; fixture has no real X-01 list allocation",
+    "Host interface test uses a control sink, no TCP/Unity/render/device/human",
+    "Candidate messages are not applied G or rendered response",
+    "Original acceptance, claimed snapshots and 18 formal null values unchanged"
+  ],
+  "states_changed": false,
+  "material_checks": {
+    "task_design": "71 plans / 628 document links / 3 frozen claims passed",
+    "reviews": "71 current task LaTeX/PDF/source checks passed",
+    "pages": {
+      "P-01": 4,
+      "F-05": 3,
+      "P-02": 3,
+      "G-02": 4,
+      "chain": 43
+    },
+    "visual": "All 14 task summary pages and changed chain pages 3-6 inspected; obsolete P01/F05 handoff paragraphs removed and changed pages re-inspected",
+    "fonts_and_logs": "Five current PDFs have embedded fonts; all five build logs have no Overfull or Missing character",
+    "original_acceptance": "All four historical_acceptance objects equal HEAD; four historical archives and original verification.json files unchanged",
+    "formal": "18 parameter_specs final_value fields remain null; no task business-state change",
+    "saved_original": "38 operations replay matched again after final contract fix",
+    "space": "41 batch files, 4.16 MiB, maximum 0.36 MiB; retained, no cleanup"
+  },
+  "git_finish": {
+    "branch": "main",
+    "stage_commit_push": false,
+    "parallel_bigrun": "untouched"
+  }
+}

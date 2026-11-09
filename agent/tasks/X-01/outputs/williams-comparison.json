@@ -1,0 +1,351 @@
+{
+  "scope": "DEVELOPMENT_SYNTHETIC_NOT_FORMAL_LIST",
+  "formal_collection_allowed": false,
+  "uses_outcomes_or_completion": false,
+  "source": "agent/design/design-foundation-20261008/07-protocol-candidate.tex section 5.3",
+  "probability_basis": "ACTUAL_REMAINING_CELLS_BEFORE_DRAW_NOT_PUBLIC_MARGINAL",
+  "cases": [
+    {
+      "block_sizes_candidate": [
+        8
+      ],
+      "n_synthetic": 30,
+      "assigned_conditions": {
+        "A": 15,
+        "B": 15
+      },
+      "cell_count_range": [
+        3,
+        4
+      ],
+      "last_block_assigned": 6,
+      "last_block_size": 8,
+      "last_block_complete": false
+    },
+    {
+      "block_sizes_candidate": [
+        8
+      ],
+      "n_synthetic": 60,
+      "assigned_conditions": {
+        "A": 29,
+        "B": 31
+      },
+      "cell_count_range": [
+        7,
+        8
+      ],
+      "last_block_assigned": 4,
+      "last_block_size": 8,
+      "last_block_complete": false
+    },
+    {
+      "block_sizes_candidate": [
+        8
+      ],
+      "n_synthetic": 68,
+      "assigned_conditions": {
+        "A": 35,
+        "B": 33
+      },
+      "cell_count_range": [
+        8,
+        9
+      ],
+      "last_block_assigned": 4,
+      "last_block_size": 8,
+      "last_block_complete": false
+    },
+    {
+      "block_sizes_candidate": [
+        16
+      ],
+      "n_synthetic": 30,
+      "assigned_conditions": {
+        "B": 14,
+        "A": 16
+      },
+      "cell_count_range": [
+        3,
+        4
+      ],
+      "last_block_assigned": 14,
+      "last_block_size": 16,
+      "last_block_complete": false
+    },
+    {
+      "block_sizes_candidate": [
+        16
+      ],
+      "n_synthetic": 60,
+      "assigned_conditions": {
+        "B": 31,
+        "A": 29
+      },
+      "cell_count_range": [
+        6,
+        8
+      ],
+      "last_block_assigned": 12,
+      "last_block_size": 16,
+      "last_block_complete": false
+    },
+    {
+      "block_sizes_candidate": [
+        16
+      ],
+      "n_synthetic": 68,
+      "assigned_conditions": {
+        "B": 33,
+        "A": 35
+      },
+      "cell_count_range": [
+        8,
+        10
+      ],
+      "last_block_assigned": 4,
+      "last_block_size": 16,
+      "last_block_complete": false
+    },
+    {
+      "block_sizes_candidate": [
+        8,
+        16
+      ],
+      "n_synthetic": 30,
+      "assigned_conditions": {
+        "A": 17,
+        "B": 13
+      },
+      "cell_count_range": [
+        3,
+        5
+      ],
+      "last_block_assigned": 6,
+      "last_block_size": 16,
+      "last_block_complete": false
+    },
+    {
+      "block_sizes_candidate": [
+        8,
+        16
+      ],
+      "n_synthetic": 60,
+      "assigned_conditions": {
+        "A": 30,
+        "B": 30
+      },
+      "cell_count_range": [
+        7,
+        8
+      ],
+      "last_block_assigned": 4,
+      "last_block_size": 16,
+      "last_block_complete": false
+    },
+    {
+      "block_sizes_candidate": [
+        8,
+        16
+      ],
+      "n_synthetic": 68,
+      "assigned_conditions": {
+        "A": 33,
+        "B": 35
+      },
+      "cell_count_range": [
+        7,
+        9
+      ],
+      "last_block_assigned": 12,
+      "last_block_size": 16,
+      "last_block_complete": false
+    }
+  ],
+  "eight_cell_example": [
+    {
+      "allocation_index": 1,
+      "block": 1,
+      "block_size": 8,
+      "condition": "A",
+      "order_id": 3,
+      "weather_sequence": [
+        "snow",
+        "fade",
+        "heat",
+        "storm"
+      ],
+      "remaining_cells_before": 8,
+      "joint_cell_probability": 0.125,
+      "condition_probability": 0.5,
+      "order_probability_given_condition": 0.25,
+      "sequence_step_probabilities": [
+        0.25,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "allocation_index": 2,
+      "block": 1,
+      "block_size": 8,
+      "condition": "B",
+      "order_id": 4,
+      "weather_sequence": [
+        "fade",
+        "storm",
+        "snow",
+        "heat"
+      ],
+      "remaining_cells_before": 7,
+      "joint_cell_probability": 0.14285714285714285,
+      "condition_probability": 0.5714285714285714,
+      "order_probability_given_condition": 0.25,
+      "sequence_step_probabilities": [
+        0.25,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "allocation_index": 3,
+      "block": 1,
+      "block_size": 8,
+      "condition": "B",
+      "order_id": 2,
+      "weather_sequence": [
+        "heat",
+        "snow",
+        "storm",
+        "fade"
+      ],
+      "remaining_cells_before": 6,
+      "joint_cell_probability": 0.16666666666666666,
+      "condition_probability": 0.5,
+      "order_probability_given_condition": 0.3333333333333333,
+      "sequence_step_probabilities": [
+        0.3333333333333333,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "allocation_index": 4,
+      "block": 1,
+      "block_size": 8,
+      "condition": "A",
+      "order_id": 1,
+      "weather_sequence": [
+        "storm",
+        "heat",
+        "fade",
+        "snow"
+      ],
+      "remaining_cells_before": 5,
+      "joint_cell_probability": 0.2,
+      "condition_probability": 0.6,
+      "order_probability_given_condition": 0.3333333333333333,
+      "sequence_step_probabilities": [
+        0.3333333333333333,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "allocation_index": 5,
+      "block": 1,
+      "block_size": 8,
+      "condition": "B",
+      "order_id": 3,
+      "weather_sequence": [
+        "snow",
+        "fade",
+        "heat",
+        "storm"
+      ],
+      "remaining_cells_before": 4,
+      "joint_cell_probability": 0.25,
+      "condition_probability": 0.5,
+      "order_probability_given_condition": 0.5,
+      "sequence_step_probabilities": [
+        0.5,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "allocation_index": 6,
+      "block": 1,
+      "block_size": 8,
+      "condition": "B",
+      "order_id": 1,
+      "weather_sequence": [
+        "storm",
+        "heat",
+        "fade",
+        "snow"
+      ],
+      "remaining_cells_before": 3,
+      "joint_cell_probability": 0.3333333333333333,
+      "condition_probability": 0.3333333333333333,
+      "order_probability_given_condition": 1.0,
+      "sequence_step_probabilities": [
+        1.0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "allocation_index": 7,
+      "block": 1,
+      "block_size": 8,
+      "condition": "A",
+      "order_id": 2,
+      "weather_sequence": [
+        "heat",
+        "snow",
+        "storm",
+        "fade"
+      ],
+      "remaining_cells_before": 2,
+      "joint_cell_probability": 0.5,
+      "condition_probability": 1.0,
+      "order_probability_given_condition": 0.5,
+      "sequence_step_probabilities": [
+        0.5,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "allocation_index": 8,
+      "block": 1,
+      "block_size": 8,
+      "condition": "A",
+      "order_id": 4,
+      "weather_sequence": [
+        "fade",
+        "storm",
+        "snow",
+        "heat"
+      ],
+      "remaining_cells_before": 1,
+      "joint_cell_probability": 1.0,
+      "condition_probability": 1.0,
+      "order_probability_given_condition": 1.0,
+      "sequence_step_probabilities": [
+        1.0,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

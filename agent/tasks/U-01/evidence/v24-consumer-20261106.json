@@ -1,0 +1,84 @@
+{
+  "task_id": "U-01",
+  "date": "2026-11-06",
+  "scope": "ISOLATED_TARGET_2022_COMPONENT_AND_SOFTWARE_FRAME_NOT_UNOBSTRUCTED_DESKTOP_ACCEPTANCE",
+  "native_editor_probe": {
+    "scope": "ISOLATED_UNITY_2022_EDITOR_CONSUMER_ONLY",
+    "editor_version": "2022.3.62f3",
+    "checked_cases": 58,
+    "mirrored_controls": 27,
+    "legacy_mirrored_controls": 57,
+    "mirror_cases": 6,
+    "training_receipt_checks": 4,
+    "errors": []
+  },
+  "player_build": {
+    "editor_version": "2022.3.62f3",
+    "result": "Succeeded",
+    "bytes": 70130411,
+    "release_build": true,
+    "telemetry_listener_enabled": false
+  },
+  "text_preview_player": {
+    "scope": "ISOLATED_REAL_TEXT_RENDER_ONLY_SYNTHETIC_INPUT_NO_WEATHER_OR_DEVICES",
+    "arm": "fixed_open_loop",
+    "wall_seconds": 205.1335322,
+    "teaching_clock": "REAL_MONOTONIC",
+    "core_clock": "SYNTHETIC_800_SECOND_JUMP",
+    "teaching_elapsed_seconds": 180.0556914,
+    "rendered_sizes": [
+      [
+        1280,
+        720
+      ]
+    ],
+    "core_status": "COMPLETED",
+    "evidence_mode": "rendered",
+    "replay_valid": true,
+    "captured_blocks": 8,
+    "player_errors": [],
+    "desktop_observation": "OBSERVED_OCCLUDED",
+    "desktop_acceptance": false,
+    "framebuffer_review": "8 blocks readable at 1280x720; preview scope watermark visible; not desktop evidence"
+  },
+  "observed_failure": {
+    "scope": "OCCLUDED_WINDOW_NOT_VISUAL_ACCEPTANCE",
+    "reason": "WINDOWS_FIREWALL_MODAL_OBSERVED_ON_TEXT_ONLY_BUILD",
+    "permission_changed": false,
+    "manual_cancel_required": true,
+    "software_frame_receipts_do_not_prove_unobstructed_view": true
+  },
+  "preserved_failures": [
+    "v24-baseline-result.json: unsupported 2.4 before implementation",
+    "v24-player-build.log: wrong ref keyword on MoveMainWindowTo; corrected to in argument",
+    "v24-fixed-window: security modal; task Player stopped, incomplete recording retained",
+    "v24-fixed-textonly: release/no UDP did not remove security modal"
+  ],
+  "remaining": {
+    "native_bounded_adaptive_player_run": false,
+    "constrained_640x360_player_run": false,
+    "unobstructed_desktop_observation": false,
+    "main_project_playmode_or_build": false,
+    "paired_demonstration_or_voice": false,
+    "real_device_or_human_acceptance": null
+  },
+  "main_project_version": "6000.4.9f1",
+  "main_project_opened": false,
+  "new_human_signoff": null,
+  "source_paths": [
+    "agent/modules/unity/SRP-Weather-Visual/Assets/U01/Runtime/ConditionTrainingPanel.cs",
+    "agent/modules/unity/SRP-Weather-Visual/Assets/U01/Runtime/TrainingReceiptGate.cs",
+    "agent/modules/unity/SRP-Weather-Visual/Assets/U01/Runtime/U01RuntimeBridge.cs",
+    "agent/modules/communication/contracts/consumer-fixtures/v2.4/unity/cases.json"
+  ],
+  "rerun_scripts": [
+    "agent/tasks/U-01/execution/probe_v23_consumers.py --schema-version 2.4",
+    "agent/tasks/U-01/execution/probe_v24_training_preview.py"
+  ],
+  "python_regression": {
+    "passed": 573,
+    "seconds": 24.85
+  },
+  "ports_and_task_player_stopped": true,
+  "raw_evidence_local_directory": "agent/local/artifacts/advisor-consumers-20261106/v24-fixed-textonly"
+}

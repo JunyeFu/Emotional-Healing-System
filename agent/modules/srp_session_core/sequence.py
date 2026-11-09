@@ -46,6 +46,21 @@ class FixedSequenceProvider:
 
         stage = str(manifest["study_stage"])
         raw_decisions = assignment.policy_decisions
+        if manifest['schema_version'] in ('2.3', '2.4', '2.5'):
+            from communication.runtime_contract_v23 import validate_allocation_metadata, ContractValidationError
+            from randomization.srp_randomization.williams_candidate import ORDERS
+            metadata = getattr(assignment, 'allocation_metadata', None)
+            try:
+                validate_allocation_metadata(metadata)
+            except ContractValidationError as error:
+                raise SessionCoreError('CONTRACT_' + error.code, error.detail) from error
+            if raw_decisions or sequence != ORDERS[int(metadata['order_id']) - 1]:
+                raise SessionCoreError('WILLIAMS_ASSIGNMENT_MISMATCH')
+            if (manifest['schema_version'] in ('2.4', '2.5')
+                and getattr(assignment, 'pre_measurement_receipt_id', None) != manifest['pre_measurement_receipt_id']):
+                raise SessionCoreError('PRE_MEASUREMENT_RECEIPT_MISMATCH')
+            self._plan = SequencePlan(sequence, (None,) * 4)
+            return self._plan
         if stage in {"stage_1", "stage_3"} and len(raw_decisions) != 4:
             raise SessionCoreError("POLICY_DECISIONS_REQUIRED", stage)
         if stage == "level_c" and raw_decisions:

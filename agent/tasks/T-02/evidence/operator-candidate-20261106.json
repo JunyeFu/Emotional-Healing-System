@@ -1,0 +1,129 @@
+{
+  "task_id": "T-02",
+  "date": "2026-11-06",
+  "scope": "DEVELOPMENT_TD_REQUEST_BACKEND_AND_NATIVE_PYTHON_NOT_TOE_OR_RESEARCH_ACCEPTANCE",
+  "native_cases": [
+    {
+      "scope": "REAL_TD_PYTHON_TCP_DURABLE_HOST_SYNTHETIC_GATES_AND_UNITY_ACK_NO_UI_OR_DEVICE",
+      "arm": "fixed_open_loop",
+      "core_status": "ABORTED",
+      "archive_valid": true,
+      "replay_valid": true,
+      "request_records": 2,
+      "result_records": 2,
+      "capability_token_recorded": false,
+      "native": {
+        "python_version": "3.11.10",
+        "mark": {
+          "schema_version": "1.0",
+          "message_type": "operator_result",
+          "runtime_schema_version": "2.4",
+          "candidate_only": true,
+          "session_id": "S-SYNTHETIC-TD-A",
+          "request_id": "SYNTHETIC-NATIVE-MARK",
+          "action": "manual_mark",
+          "status": "applied",
+          "reason_code": null,
+          "durably_recorded": true,
+          "control_delivery": "not_required",
+          "control_event_ids": []
+        },
+        "abort": {
+          "schema_version": "1.0",
+          "message_type": "operator_result",
+          "runtime_schema_version": "2.4",
+          "candidate_only": true,
+          "session_id": "S-SYNTHETIC-TD-A",
+          "request_id": "SYNTHETIC-NATIVE-ABORT",
+          "action": "abort",
+          "status": "applied",
+          "reason_code": null,
+          "durably_recorded": true,
+          "control_delivery": "unity_applied",
+          "control_event_ids": [
+            "S-SYNTHETIC-TD-A:control:000002"
+          ]
+        },
+        "duplicate_stable": true,
+        "forbidden_action_blocked": true
+      }
+    },
+    {
+      "scope": "REAL_TD_PYTHON_TCP_DURABLE_HOST_SYNTHETIC_GATES_AND_UNITY_ACK_NO_UI_OR_DEVICE",
+      "arm": "native_bounded_adaptive",
+      "core_status": "ABORTED",
+      "archive_valid": true,
+      "replay_valid": true,
+      "request_records": 2,
+      "result_records": 2,
+      "capability_token_recorded": false,
+      "native": {
+        "python_version": "3.11.10",
+        "mark": {
+          "schema_version": "1.0",
+          "message_type": "operator_result",
+          "runtime_schema_version": "2.4",
+          "candidate_only": true,
+          "session_id": "S-SYNTHETIC-TD-B",
+          "request_id": "SYNTHETIC-NATIVE-MARK",
+          "action": "manual_mark",
+          "status": "applied",
+          "reason_code": null,
+          "durably_recorded": true,
+          "control_delivery": "not_required",
+          "control_event_ids": []
+        },
+        "abort": {
+          "schema_version": "1.0",
+          "message_type": "operator_result",
+          "runtime_schema_version": "2.4",
+          "candidate_only": true,
+          "session_id": "S-SYNTHETIC-TD-B",
+          "request_id": "SYNTHETIC-NATIVE-ABORT",
+          "action": "abort",
+          "status": "applied",
+          "reason_code": null,
+          "durably_recorded": true,
+          "control_delivery": "unity_applied",
+          "control_event_ids": [
+            "S-SYNTHETIC-TD-B:control:000002"
+          ]
+        },
+        "duplicate_stable": true,
+        "forbidden_action_blocked": true
+      }
+    }
+  ],
+  "joint_regression": {
+    "passed": 669,
+    "seconds": 51.24
+  },
+  "targeted_request_tests": 30,
+  "independent_contract_tests": 20,
+  "formal_modes_allowed": false,
+  "real_toe_ui_tested": false,
+  "real_device_tested": false,
+  "new_human_signoff": null,
+  "default_request_handler": "DENIED",
+  "authorized_runtime_versions": [
+    "2.4"
+  ],
+  "original_runtime_contracts_changed": false,
+  "capability_token_persisted": false,
+  "required_followup": [
+    "UI13 alarm history and acknowledgement",
+    "UI14/15 actual request buttons and abort confirmation",
+    "UI16 request/audit view and real operator video",
+    "real operator roles and applicable approval"
+  ],
+  "initial_failure": "First native proof sealed/replayed arm A but its mock Unity waited after terminal abort ACK; exact task process stopped, original result retained. Mock peer now closes on terminal abort ACK; two-arm fixed run exited cleanly.",
+  "rerun_script": "agent/tasks/T-02/execution/probe_td_operator_runtime.py",
+  "source_paths": [
+    "agent/modules/communication/contracts/td-operator-v1.schema.json",
+    "agent/modules/communication/td_operator_contract.py",
+    "agent/modules/srp_session_core/operator_requests.py",
+    "agent/modules/touchdesigner/t01_telemetry_panel/t02_operator_client.py"
+  ],
+  "current_material_contract_rechecked": 27,
+  "material_test_scope": "Current status asserts implemented development-only scope, disabled default and null UI/human acceptance; original permission negatives remain."
+}

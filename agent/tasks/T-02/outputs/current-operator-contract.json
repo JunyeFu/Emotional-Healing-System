@@ -1,6 +1,6 @@
 {
   "task_id": "T-02",
-  "review_date": "2026-09-29",
+  "review_date": "2026-11-06",
   "business_status": "READY",
   "claimant": null,
   "reviewer": null,
@@ -8,9 +8,9 @@
     "T-01",
     "P-01"
   ],
-  "request_protocol_status": "NOT_IMPLEMENTED",
-  "request_schema": null,
-  "request_ack_schema": null,
+  "request_protocol_status": "DEVELOPMENT_CANDIDATE_IMPLEMENTED",
+  "request_schema": "agent/modules/communication/contracts/td-operator-v1.schema.json",
+  "request_ack_schema": "agent/modules/communication/contracts/td-operator-v1.schema.json",
   "authorities": {
     "state_and_clock": "Python SessionCore",
     "control_delivery": "Python SessionRuntimeHost and ControlServer",
@@ -23,8 +23,8 @@
     "control_server": "127.0.0.1:5010",
     "transport_version": "1.0",
     "formal_schema_version": "2.2",
-    "td_handshake": "SUPPORTED_ROLE_ONLY",
-    "td_message_result": "TD_STATE_CHANGE_NOT_AVAILABLE"
+    "td_handshake": "ROLE_IS_NOT_AUTHORIZATION",
+    "td_message_result": "DENIED_UNLESS_EXPLICIT_2_4_DEVELOPMENT_CAPABILITY"
   },
   "internal_core_actions": [
     "start",
@@ -35,7 +35,7 @@
     "manual_mark",
     "abort"
   ],
-  "manual_mark_core_action": false,
+  "manual_mark_core_action": true,
   "manual_mark_handler": null,
   "operator_ack_is_unity_ack": false,
   "alarm_ack_changes_quality_or_session": false,
@@ -44,7 +44,7 @@
     "permission_negative_tests",
     "td_operation_video"
   ],
-  "required_evidence_status": "NOT_DELIVERED",
+  "required_evidence_status": "NATIVE_CALLBACKS_TESTED_DESKTOP_AND_REAL_ACCEPTANCE_PENDING",
   "core_workbench_features": [
     "UI13",
     "UI14",
@@ -60,5 +60,68 @@
   "production_gate": "NOT_ESTABLISHED",
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
   "current_design_revision": "agent/tasks/T-02/outputs/design-revision.json",
-  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE"
+  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE",
+  "request_result_message_type": "operator_result",
+  "manual_mark_runtime_versions": [
+    "2.4"
+  ],
+  "local_operator_candidate_20261106": {
+    "runtime_schema": "2.4",
+    "runtime_modes": [
+      "dev_mock",
+      "dev_replay"
+    ],
+    "contract": "agent/modules/communication/contracts/td-operator-v1-development.md",
+    "auth_scope": "EXPLICIT_IN_MEMORY_SESSION_CLIENT_CAPABILITY",
+    "default_enabled": false,
+    "same_durable_proxy_required": true,
+    "allowed_actions": [
+      "manual_mark",
+      "abort"
+    ],
+    "request_result_is_unity_ack": false,
+    "capability_token_persisted": false,
+    "formal_collection_allowed": false,
+    "evidence": "agent/tasks/T-02/evidence/operator-candidate-20261106.json",
+    "toe_ui_acceptance": null,
+    "real_operator_acceptance": null,
+    "new_human_signoff": null,
+    "workbench_candidate": {
+      "builder": "agent/tasks/T-02/execution/build_operator_workbench.py",
+      "runtime": "agent/tasks/T-02/execution/operator_workbench_runtime.py",
+      "native_build": "2025.32820",
+      "features": [
+        "UI13",
+        "UI14",
+        "UI15",
+        "UI16"
+      ],
+      "native_callbacks_tested": true,
+      "synthetic_input": true,
+      "desktop_unobstructed_tested": false,
+      "saved_default_paired": false,
+      "cold_unpaired_disabled": true,
+      "small_window_layout_accepted": false,
+      "software_1280_text_readable": true,
+      "evidence": "agent/tasks/T-02/evidence/operator-ui-20261106.json",
+      "small_window_software_checked": true,
+      "first_software_capture_after_prime_checked": true,
+      "physical_first_frame_verified": false,
+      "software_sizes": [
+        [
+          640,
+          480
+        ],
+        [
+          1280,
+          720
+        ]
+      ],
+      "layout_evidence": "agent/tasks/T-02/evidence/operator-layout-20261106.json"
+    }
+  },
+  "pairing_message_types": [
+    "operator_pair",
+    "operator_pair_result"
+  ]
 }

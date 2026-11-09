@@ -1,8 +1,8 @@
 {
   "task_id": "T-01",
   "title": "T-01 双设备只读显示服务于新测量 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "T-01注册状态DONE仅保留原范围。当前任务更新为双设备只读显示服务于新测量；处理类型RETAIN_WITH_SCOPE_CLARIFICATION。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "T-01原DONE和签收保留原范围。TD自带Python3.11.10核对2.4及旧版遥测13例通过，适配器源码不需修改。没有TOE界面或设备运行证据；教学界面由Unity承担，研究准入仍待。",
   "historical_acceptance": {
     "reviewer": "傅钧烨",
     "date": "2026-09-02 +08:00",
@@ -27,10 +27,12 @@
     {
       "heading": "实际交付",
       "paragraphs": [
-        "本轮交付当前TASK、专项交接、design-revision.json及来源更新；不声称运行或研究已完成。",
+        "设计基线材料包括当前TASK、专项交接、design-revision.json与来源索引；2026-11-06新增软件修复及验证分层见本节，真实研究仍未完成。",
         "双设备只读显示服务于新测量修订交接",
         "预览用途说明",
-        "状态显示核对"
+        "状态显示核对",
+        "2026-11-06消费者增量：统一验证器驱动2.3适配器接收与拒绝；真实TD自带Python核对9例，包括候选正式模式、错步骤、缺字段和旧逐模块决策引用。旧手动模拟与BigRun入口不改。",
+        "2.4遥测新增13例本机解释器核验，沿同一版本化验证器接收/拒绝；旧2.3九例保留，未改手动模拟或BigRun入口。"
       ]
     },
     {
@@ -48,7 +50,9 @@
       "heading": "验证与结果",
       "paragraphs": [
         "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。",
+        "本轮联合422项Python回归通过；各证据按源码/解释器/隔离Editor/TCP互通分层，不转成主工程呈现、真实设备或真人验收。",
+        "TD自带Python3.11.10执行2.4及旧版13例，全部通过；项目解释器的两版本参数化测试2项通过，无TOE界面和设备。"
       ]
     },
     {
@@ -133,6 +137,18 @@
       "id": "T-01-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "双设备只读显示服务于新测量；新业务证据未由文档刷新取得。"
+    },
+    {
+      "id": "T-01-CONSUMER-20261106",
+      "status": "LOCAL_CONSUMER_TESTED",
+      "description": "统一验证器驱动2.3适配器接收与拒绝；真实TD自带Python核对9例，包括候选正式模式、错步骤、缺字段和旧逐模块决策引用。旧手动模拟与BigRun入口不改。",
+      "source": "agent/tasks/T-01/evidence/v23-adapter-20261106.json"
+    },
+    {
+      "id": "T-01-CONSUMER-V24-20261106",
+      "status": "LOCAL_CONSUMER_TESTED",
+      "description": "2.4及旧版13例在TD自带Python通过；仅实际适配器，无TOE界面和设备。",
+      "source": "agent/tasks/T-01/evidence/v24-adapter-20261106.json"
     }
   ],
   "next_task": "按业务注册表及实际依赖推进",
@@ -142,7 +158,7 @@
       "path": "agent/tasks/T-01/outputs/current-td-contract.md"
     },
     {
-      "label": "本轮验证",
+      "label": "原范围软件验证记录",
       "path": "agent/tasks/T-01/evidence/verification.json"
     },
     {
@@ -180,6 +196,18 @@
     {
       "path": "agent/design/design-foundation-20261008/04-review-audit.pdf",
       "label": "当前设计基线 04-review-audit.pdf"
+    },
+    {
+      "label": "2.3消费者分层验证",
+      "path": "agent/tasks/T-01/evidence/v23-adapter-20261106.json"
+    },
+    {
+      "label": "新分配与2.3消费者合同",
+      "path": "agent/modules/communication/contracts/williams-v2-development.md"
+    },
+    {
+      "label": "2.4消费者与验证边界",
+      "path": "agent/tasks/T-01/evidence/v24-adapter-20261106.json"
     }
   ],
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008"

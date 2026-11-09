@@ -27,7 +27,8 @@ check_and_reserve -> allowed=true -> 资格与设备检查 -> 揭示分配
 - 只有`allowed=true`才能揭示分配；
 - 暴露前取消调用`release_before_exposure`；
 - 暴露、完成或暴露后退出均永久阻止跨阶段再次进入；
-- v1.2候选将分条件教学置于前测之后、核心之前；研究暴露不能仅登记核心start。当前P-01仍在首次start登记，教学尚未接入正式编排。P-01与U12-11须冻结教学暴露边界、接入登记并验证“教学后退出仍阻断再次参与”，未完成不得把新时序宣称为正式闭环；此要求不回写历史验收。
+- v1.2候选将分条件教学置于前测之后、核心之前；研究暴露不能仅登记核心start。2026-11-05本地新增`mark_exposed_with_receipt(..., expected_stage=...)`，在原转换事务内返回既有事件ID；`validate_exposure_receipt`核对角色、预约、阶段、暴露事件和当前EXPOSED状态，旧mark_exposed非幂等语义不变。P-01/P-02开发接线已验证教学后退出仍阻断再次参与，展示须等待耐久回执；正式教学UI与获准入口仍待接入，详见[候选合同](../../communication/contracts/condition-training-exposure-candidate.md)。此增量不回写历史验收。
+- 2026-11-06当前消费者订正：2.4文字教学候选已有首显示前登记、同一耐久回执复用及两组首显示前/后退出的保存证据，见[A-01限定回执](../../../tasks/A-01/evidence/teaching-events-20261106.json)。登记、显示、流程完成与理解分开；配对素材、真实理解及获准入口仍须真实证据，不再将当前实现概括为仅在core start登记。
 - X-01只能保存公开决策字段，不得读取或保存HMAC令牌；
 - X-01调用时只传固定角色码`data-admin`；取消原因只传已登记的大写原因码，不传自由文本；
 - `KEY_UNAVAILABLE`、`REGISTRY_UNAVAILABLE`、`UNAUTHORIZED`或未知异常都按拒绝处理。

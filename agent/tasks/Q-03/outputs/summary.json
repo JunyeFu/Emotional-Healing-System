@@ -32,7 +32,8 @@
         "真实预试方案",
         "校准方法",
         "ODES-20261008设计交付：以独立真值校准可辨性、延迟、动作域和故障恢复，不用预试显著性放行效益；设计文件和示意已交付，真实执行及独立复核仍待完成。",
-        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：signal_quality、freshness、phase_identifiability、rate_window、phase_offset_window、slowdown_limit、single_change_limit、absolute_step_limit、stability_window、return_rate、buffer_single_limit、buffer_total_limit、presentation_latency；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。"
+        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：signal_quality、freshness、phase_identifiability、rate_window、phase_offset_window、slowdown_limit、single_change_limit、absolute_step_limit、stability_window、return_rate、buffer_single_limit、buffer_total_limit、presentation_latency；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。",
+        "2026-11-05本地准备：18项参数核验清单由既有parameter_specs派生，明确输入/方法、接受规则、失败处置和承接任务；实际核验未执行，18项正式值保持空，不由清单或合成算术冻结。"
       ]
     },
     {
@@ -70,7 +71,8 @@
       "heading": "上下游交接",
       "paragraphs": [
         "原依赖：I-01、Q-02、A-01、A-03-REAL；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：真实预试方案；校准方法；阈值与未定项表"
+        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：真实预试方案；校准方法；阈值与未定项表",
+        "2026-11-05本地准备：18项参数核验清单由既有parameter_specs派生，明确输入/方法、接受规则、失败处置和承接任务；实际核验未执行，18项正式值保持空，不由清单或合成算术冻结。"
       ]
     },
     {
@@ -200,6 +202,10 @@
     {
       "path": "agent/design/design-foundation-20261008/operational-design.json",
       "label": "操作设计 operational-design.json"
+    },
+    {
+      "path": "agent/tasks/Q-03/outputs/parameter-review.md",
+      "label": "18项参数核验清单"
     }
   ],
   "previous_conclusion_202609": "Q-03仍WAIT_DEP_EXTERNAL、未领取且无签署。两旧执行方案原文归档，85项专项及历史协议检查通过；48个设计单元只是规划预览，真实manifest、标注界面、门报告和冻结工具尚未完成。",

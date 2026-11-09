@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-06",
+  "scope": "SYNTHETIC_ACTUAL_MODULE_CHAIN_AND_READ_ONLY_TRAINING_MILESTONES_NOT_RESEARCH_ACCEPTANCE",
+  "artifact_root": "agent/local/artifacts/advisor-teaching-analysis-20261106",
+  "existing_chain_finding": "The original analysis archive tests already use the actual G-02/X-01/P-01/P-02 modules; admission/pre-measurement snapshots, clocks and display responses remain synthetic.",
+  "observed_consumer_gap": "Archived exposure registration and flow completion events were not exported; zero display receipts alone cannot answer whether registration exists.",
+  "exported_table": "runtime_training_events.csv",
+  "table_fields": [
+    "research_id",
+    "session_id",
+    "source_record_id",
+    "recorded_python_monotonic_ns",
+    "event_id",
+    "payload_json"
+  ],
+  "preserved_event_types": [
+    "condition_training_exposed",
+    "condition_training_completed"
+  ],
+  "session_event_counts": [
+    "training_exposure_count",
+    "training_completion_count"
+  ],
+  "missing_exposure_event_proves_unexposed": false,
+  "display_or_comprehension_inferred": false,
+  "cases": {
+    "scope": "PRESERVED_SYNTHETIC_TEST_CASES_ACTUAL_SQLITE_MODULES_NO_TCP_DEVICE_OR_HUMAN",
+    "cases": [
+      {
+        "case": 0,
+        "original_arm": "fixed_open_loop",
+        "display_receipts": 0,
+        "exposure_events": 1,
+        "flow_completion_events": 0,
+        "core_status": "ABORTED",
+        "g02_status": "WITHDRAWN_AFTER_EXPOSURE",
+        "x01_and_g02_reservation_match": true,
+        "original_allocation_retained": true,
+        "offline_no_sockets_or_live_gates": true,
+        "copied_and_source_original_bytes_preserved": true,
+        "local_reader_sidecars_retained": [
+          "g02.sqlite-wal",
+          "g02.sqlite-shm"
+        ],
+        "core_X_events": 0
+      },
+      {
+        "case": 1,
+        "original_arm": "fixed_open_loop",
+        "display_receipts": 1,
+        "exposure_events": 1,
+        "flow_completion_events": 0,
+        "core_status": "ABORTED",
+        "g02_status": "WITHDRAWN_AFTER_EXPOSURE",
+        "x01_and_g02_reservation_match": true,
+        "original_allocation_retained": true,
+        "offline_no_sockets_or_live_gates": true,
+        "copied_and_source_original_bytes_preserved": true,
+        "local_reader_sidecars_retained": [],
+        "core_X_events": 0
+      },
+      {
+        "case": 2,
+        "original_arm": "native_bounded_adaptive",
+        "display_receipts": 0,
+        "exposure_events": 1,
+        "flow_completion_events": 0,
+        "core_status": "ABORTED",
+        "g02_status": "WITHDRAWN_AFTER_EXPOSURE",
+        "x01_and_g02_reservation_match": true,
+        "original_allocation_retained": true,
+        "offline_no_sockets_or_live_gates": true,
+        "copied_and_source_original_bytes_preserved": true,
+        "local_reader_sidecars_retained": [],
+        "core_X_events": 0
+      },
+      {
+        "case": 3,
+        "original_arm": "native_bounded_adaptive",
+        "display_receipts": 1,
+        "exposure_events": 1,
+        "flow_completion_events": 0,
+        "core_status": "ABORTED",
+        "g02_status": "WITHDRAWN_AFTER_EXPOSURE",
+        "x01_and_g02_reservation_match": true,
+        "original_allocation_retained": true,
+        "offline_no_sockets_or_live_gates": true,
+        "copied_and_source_original_bytes_preserved": true,
+        "local_reader_sidecars_retained": [],
+        "core_X_events": 0
+      }
+    ],
+    "pre_measurement_source_verified": false,
+    "formal_admission": false,
+    "setup_filler_allocations_are_synthetic": true,
+    "repeated_research_id_is_separate_test_case_not_new_participants": true
+  },
+  "baseline_archive_tests": {
+    "passed": 18,
+    "seconds": 17.94
+  },
+  "red_tests": {
+    "failed": 4,
+    "reason": "FileNotFoundError for missing runtime_training_events.csv after actual teaching exits"
+  },
+  "archive_suite": {
+    "passed": 22,
+    "seconds": 16.61
+  },
+  "joint_regression": {
+    "passed": 102,
+    "seconds": 184.92,
+    "scope": "analysis archive, analysis module, A-01 contract and training lifecycle"
+  },
+  "cli_entrypoint": {
+    "command": "agent/runtime/srp-analysis.cmd prepare --bundle agent/local/artifacts/advisor-teaching-analysis-20261106/cases/case-2/originals/bundle.json --out agent/local/artifacts/advisor-teaching-analysis-20261106/cases/case-2/cli-prepared",
+    "output_matches_api": true,
+    "new_table_in_existing_prepared_identity": true
+  },
+  "scope_limits": {
+    "full_live_chain": false,
+    "physical_rendering": false,
+    "validated_actual_X": false,
+    "real_pre_measurement_source": false,
+    "formal_gate_verifier": false,
+    "real_devices": false,
+    "formal_analysis_authorized": false,
+    "new_human_signoff": null
+  },
+  "original_states": {
+    "A01": "WAIT_DEP",
+    "A01_owner": null,
+    "U12_06": "IN_PROGRESS",
+    "claimed_inputs_replaced": false
+  },
+  "verification_reader_failure": {
+    "original_files_changed": false,
+    "reader_sidecars_retained": [
+      "cases/case-0/originals/g02.sqlite-wal",
+      "cases/case-0/originals/g02.sqlite-shm"
+    ],
+    "fixed_scope": "Explicitly close SQLite readers; inspect only closed copied synthetic databases as immutable, preserve original-file bytes and report generated sidecars separately",
+    "source": "https://www.sqlite.org/uri.html"
+  },
+  "source_paths": [
+    "agent/modules/srp_analysis/runtime_archives.py",
+    "agent/modules/tests/session_store/test_analysis_runtime_archive.py",
+    "agent/modules/tests/session_store/test_training_flow.py"
+  ],
+  "claimed_input_check": {
+    "initial_failed": 1,
+    "reason": "Old test compared the entire updated dispatch wrapper to the pre-Oct08 commit, despite the recorded additive design handoff",
+    "correction": "Compare original twelve source snapshots against the original commit; verify nineteen separate design snapshots with the existing policy and recorded impact; keep original snapshot/candidate identity and pending new-scope acceptance",
+    "passed": 12,
+    "seconds": 1.85,
+    "dispatch_files_modified": false,
+    "impact": "agent/governance/planning/2026-08-05_SRP_IJHCI_全项目1-12步规划设计包_v1.0/24_团队任务与项目治理/audit_upgrade/input_impacts/U12-06_design-baseline-20261008.json"
+  }
+}

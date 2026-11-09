@@ -20,5 +20,42 @@
   "normalization_status": "CURRENT_EXECUTION_AND_HISTORICAL_CANDIDATE_SEPARATED",
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
   "current_design_revision": "agent/tasks/U12-03/outputs/design-revision.json",
-  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE"
+  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE",
+  "local_material_candidate_20261106": {
+    "material_version": "U12-03-FIXED-ADAPTIVE-TRAINING-v0.2",
+    "script": "agent/tasks/U12-03/outputs/teaching-v2-candidate.md",
+    "machine_readable": "agent/tasks/U12-03/outputs/teaching-v2-candidate.json",
+    "accurate_condition_scope": "TEXT_CANDIDATE_ONLY",
+    "pre_measurement_gate_version": "2.1",
+    "runtime_24_connected": false,
+    "participant_display_connected": false,
+    "procedure_completion_receipts": null,
+    "independent_review": null,
+    "human_acceptance": null,
+    "runtime_24_python_connected": true,
+    "runtime_24_scope": "TEXT_PLAN_PREVIEW_ONLY",
+    "lifecycle_contract": "agent/modules/communication/contracts/condition-training-v24-development.md",
+    "local_lifecycle_tests_passed": 42,
+    "joint_regression_passed": 532
+  },
+  "local_unity_text_component_20261106": {
+    "runtime_schema": "2.4",
+    "presentation_scope": "text_plan_preview",
+    "isolated_editor_version": "2022.3.62f3",
+    "component_connected": true,
+    "fixed_open_loop_real_clock_seconds": 180.0556914,
+    "software_frame_blocks": 8,
+    "desktop_observation": "OCCLUDED_BY_WINDOWS_SECURITY_MODAL",
+    "unobstructed_desktop_acceptance": false,
+    "native_bounded_adaptive_player_tested": false,
+    "constrained_window_tested": false,
+    "main_project_connected_or_tested": false,
+    "joint_python_regression_passed": 573,
+    "unity_evidence": "agent/tasks/U-01/evidence/v24-consumer-20261106.json",
+    "td_evidence": "agent/tasks/T-01/evidence/v24-adapter-20261106.json",
+    "prior_local_objects_scope": "PREVIOUS_BATCH_OBSERVATIONS_RETAINED",
+    "real_training_acceptance": null,
+    "real_approval": null,
+    "new_human_acceptance": null
+  }
 }

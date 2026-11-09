@@ -17,11 +17,13 @@ def document(title):
 
 def render_summary(summary, output):
     doc = document(summary['title'])
-    compact_sources = bool(summary.get('operational_design_candidate'))
+    compact_sources = bool(summary.get('operational_design_candidate') or summary.get('compact_source_links'))
     doc.add_paragraph(f"审阅日期 {summary['review_date']}    任务 {summary['task_id']}")
     groups = {0: (1, '一、任务定义与交付'), 3: (2, '二、执行与验证'),
               7: (3, '三、审阅与交接')}
     for index, section in enumerate(summary['sections']):
+        if section.get('keep_together'):
+            doc.parts.append(r'\begin{minipage}{\linewidth}')
         if index == 10 and compact_sources:
             doc.parts.append(r'\begin{minipage}{\linewidth}')
         if index in groups:
@@ -42,6 +44,8 @@ def render_summary(summary, output):
             if acceptance.get('commit'):
                 doc.add_paragraph(f"历史审核提交 {acceptance['commit']}")
             doc.add_paragraph(acceptance['method'])
+        if section.get('keep_together'):
+            doc.parts.append(r'\end{minipage}\par')
     if compact_sources:
         # The operation design adds seven links; keep their heading and sources together.
         doc.parts.append(r'\begingroup\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}')
@@ -137,7 +141,11 @@ def main():
             chain.add_paragraph(paragraph)
         for finding in item['findings']:
             findings.append({'task_id': row['task_id'], **finding})
+            if finding.get('keep_together'):
+                chain.parts.append(r'\begin{samepage}')
             chain.add_paragraph(f"{finding['id']} {finding['status']}：{finding['description']}")
+            if finding.get('keep_together'):
+                chain.parts.append(r'\end{samepage}')
     layout = read_json(ROOT / 'agent/root-layout.json')
     chain.add_heading('逐包整理结果', level=1)
     remaining = [r['task_id'] for r in rows if r['task_id'] not in completed]

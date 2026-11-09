@@ -1,8 +1,8 @@
 {
   "task_id": "F-05",
   "title": "F-05 I/G/X事件与受限适应步骤合同 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "F-05注册状态DONE仅保留原范围。当前任务更新为I/G/X事件与受限适应步骤合同；处理类型REVISE_FOR_NEW_BASELINE。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "F-05原DONE与签收保持原范围。2.5步骤/撤下回执、核心/Unity原生回调与P-02/A-01分层消费已验证；本批A目标离屏/同机QPC候选通过。实际联合呈现、独立X/G及TD仍待，18正式值保持空。",
   "historical_acceptance": {
     "reviewer": "傅钧烨",
     "date": "2026-09-01 +08:00",
@@ -32,7 +32,11 @@
         "步骤事件对照",
         "受限动作状态图",
         "ODES-20261008设计交付：形成I/G/X步骤身份、中断语义、合法动作和R01至R10合同候选；设计文件和示意已交付，真实执行及独立复核仍待完成。",
-        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：rate_window、phase_offset_window；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。"
+        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：rate_window、phase_offset_window；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。",
+        "RBC-20261106：显式开发参数、A不消费个人观察、B完整可辨窗、整周期放慢/回归、自然缓冲和中断优先的纯决策库；现有wire合同不改。",
+        "第19批：显式2.5开发合同承载候选周期/步骤时点与中断、剩余预算和输入窗ID；核心/主机/P-02保存并重放，未提交计划不发布。",
+        "第20批：2.5步骤/撤下回执保留客户端、Unity原始时点/帧与控制/周期身份；重发、迟到报告和当前控制上下文分开。Unity解析/镜像/回调、P-02保存及A-01分表已接。",
+        "第21批新增A目标粒子投影/绘制与显式同机QPC开发连接；只验证Storm离屏，未实现B原生天气。"
       ]
     },
     {
@@ -50,14 +54,22 @@
       "heading": "验证与结果",
       "paragraphs": [
         "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。",
+        "第18批纯库：有界控制45个定向例与session_core合计168项 /0.81s通过；输入、门、质量和时钟均合成，不能替代实际S-01/S-02或外部呈现核验。",
+        "第19批18项接线/合同用例，包含它们的385项核心和存储回归 /45.19s通过；另保存10个候选控制、38操作的合成原件，离线重放一致。无TCP、Unity呈现、真设备或真人运行。",
+        "第20批12项定向例与397项核心/存储回归通过；Unity 2022 A/B各8解析例、14/15镜像控制及各7回调检查，旧2.4及更早版本回归通过。全部新回调为合成，没有2.5实际绘制或联合TCP演示。",
+        "实际C#合成包封存为3投递/2报告，35操作重放一致；完整六输入A-01只读消费且原件未改，X事件为0，不推断整周期或时钟映射。",
+        "第21批Storm合成计划驱动实际相机粒子绘制，61项检查通过；A不读X，B抽象圈排除。直接QPC位于Python调用区间，Unity Stopwatch起点不一致已避开；不是延迟/跨设备校准或联合TCP验收。"
       ]
     },
     {
       "heading": "偏离与修复闭环",
       "paragraphs": [
         "旧同反馈与固定Target口径已从当前任务范围撤回；旧PF界、原功效或同Actual题不能自动复用。",
-        "真实缺口：步骤事件对照；受限动作状态图；异常案例表"
+        "真实缺口：步骤事件对照；受限动作状态图；异常案例表",
+        "已完成R01–R10的开发候选反例；有效G/中断/呈现身份、真实质量与对齐窗口仍缺，未关闭原AC的整链验收。",
+        "已修暂停前旧质量重启、同一旧X窗重复调节、跨模块控制状态未重置和新步骤时点允许浮点类型；真实可辨性与效果仍待独立证据。",
+        "修复Unity撤下周期null变空字符串的跨语言差异，Python与Unity同步限制模板步骤身份/顺序。软件首帧报告不补前序或完整周期，迟到报告不按收到时点重写原始时钟。"
       ]
     },
     {
@@ -70,7 +82,8 @@
       "heading": "上下游交接",
       "paragraphs": [
         "原依赖：F-01、P-01、P-02；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：步骤事件对照；受限动作状态图；异常案例表"
+        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：步骤事件对照；受限动作状态图；异常案例表",
+        "第21批A目标层/同机QPC候选交接见U-02限定记录；下一项为真实2.5TCP、目标相机与回执同次运行，再接B原生天气、可靠X/G及TD。离屏像素不转为有效G/整周期/真人验收，领取输入及原签收保持。"
       ]
     },
     {
@@ -117,6 +130,12 @@
       "id": "F-05-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "I/G/X事件与受限适应步骤合同；新业务证据未由文档刷新取得。"
+    },
+    {
+      "id": "F-05-BOUND-20261106",
+      "status": "OFFSCREEN_A_TARGET_VERIFIED_INTEGRATED_PRESENTATION_PENDING",
+      "description": "原生回调/分层消费及本批A目标离屏/同机QPC候选通过；2.5联合TCP呈现、实际回执、B原生天气、可靠X/G和TD仍待。",
+      "source": "agent/tasks/U-02/evidence/target-render-20261106.json"
     }
   ],
   "next_task": "按业务注册表及实际依赖推进",
@@ -180,6 +199,26 @@
     {
       "path": "agent/design/design-foundation-20261008/operational-design.json",
       "label": "操作设计 operational-design.json"
+    },
+    {
+      "label": "有界呼吸控制开发库候选",
+      "path": "agent/tasks/F-05/outputs/bounded-control-candidate.md"
+    },
+    {
+      "label": "有界控制限定验证",
+      "path": "agent/tasks/P-01/evidence/bounded-control-20261106.json"
+    },
+    {
+      "label": "2.5核心与记录限定证据",
+      "path": "agent/tasks/P-01/evidence/bounded-runtime-20261106.json"
+    },
+    {
+      "label": "2.5回执及跨语言消费证据",
+      "path": "agent/tasks/U-01/evidence/breath-receipts-20261106.json"
+    },
+    {
+      "label": "A目标离屏与同机时钟限定证据",
+      "path": "agent/tasks/U-02/evidence/target-render-20261106.json"
     }
   ],
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",

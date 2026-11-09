@@ -7,9 +7,21 @@ using UnityEngine;
 
 namespace SRP.U01
 {
-    public static class ProtocolCodec
+    public static partial class ProtocolCodec
     {
         private const string TransportVersion = "1.0";
+        private static readonly HashSet<string> SupportedSchemas = new() { "2.1", "2.2", "2.3", "2.4", "2.5" };
+        private static readonly string[] TrainingFields =
+        {
+            "action", "material_version", "assignment_arm", "block_index", "block_id", "heading",
+            "body", "duration_seconds", "candidate_only", "presentation_scope"
+        };
+        private static readonly string[] V23ManifestFields =
+        {
+            "schema_version", "message_type", "session_id", "study_stage", "runtime_mode", "cue_mode",
+            "assignment_arm", "randomization_version", "strategy_version", "source_policy",
+            "breath_protocol_config_version", "breath_protocol_config_hash"
+        };
 
         private static readonly string[] ControlFields =
         {
@@ -65,7 +77,7 @@ namespace SRP.U01
         public static bool TryParseControl(string json, string expectedSchema, out ControlEventDto value, out string error)
         {
             value = null;
-            if (!HasFields(json, ControlFields) || HasNonFiniteToken(json))
+            if (!SupportedSchemas.Contains(expectedSchema) || !HasFields(json, ControlFields) || HasNonFiniteToken(json))
             {
                 error = "CONTROL_SCHEMA_INVALID";
                 return false;
@@ -80,13 +92,17 @@ namespace SRP.U01
                 !HasNonNegativeInteger(json, "control_seq") || !HasNonNegativeInteger(json, "issued_monotonic_ns") ||
                 !HasNonNegativeInteger(json, "effective_monotonic_ns") ||
                 value.effective_monotonic_ns < value.issued_monotonic_ns ||
-                string.IsNullOrEmpty(value.clock_domain_id) || value.payload == null || !EventTypes.Contains(value.event_type))
+                string.IsNullOrEmpty(value.clock_domain_id) || value.payload == null ||
+                (!EventTypes.Contains(value.event_type) && !((expectedSchema == "2.4" || expectedSchema == "2.5") && value.event_type == "training") && !(expectedSchema == "2.5" && value.event_type == "breath_control")))
             {
                 error = "CONTROL_SCHEMA_INVALID";
                 return false;
             }
 
-            if (value.event_type == "prepare" && value.payload.manifest == null)
+            if (value.event_type == "prepare" &&
+                (value.payload.manifest == null || !TryGetTopLevelRawValue(json, "payload", out var preparePayload) ||
+                 !TryGetTopLevelRawValue(preparePayload, "manifest", out var prepareManifest) ||
+                 !prepareManifest.TrimStart().StartsWith("{", StringComparison.Ordinal)))
             {
                 error = "PREPARE_MANIFEST_REQUIRED";
                 return false;
@@ -95,6 +111,24 @@ namespace SRP.U01
                 value.payload.manifest.runtime_mode != "dev_replay")
             {
                 error = "FORMAL_V21_FORBIDDEN";
+                return false;
+            }
+            if (value.event_type == "prepare" &&
+                ((expectedSchema == "2.3" && !ValidWilliamsManifest(json, value, "2.3", "2.0")) ||
+                 ((expectedSchema == "2.4" || expectedSchema == "2.5") && !ValidV24Manifest(json, value)) ||
+                 (expectedSchema == "2.5" && !ValidBoundedManifest(json, value))))
+            {
+                error = "WILLIAMS_MANIFEST_INVALID";
+                return false;
+            }
+            if (value.event_type == "breath_control" && !ValidBoundedPayload(json, value))
+            {
+                error = "BOUNDED_PAYLOAD_INVALID";
+                return false;
+            }
+            if (value.event_type == "training" && !ValidTrainingPayload(json, value.payload))
+            {
+                error = "TRAINING_PAYLOAD_INVALID";
                 return false;
             }
             if (value.event_type == "module" &&
@@ -122,8 +156,9 @@ namespace SRP.U01
         public static bool TryParseTelemetry(string json, string expectedSchema, out TelemetryFrameDto value, out string error)
         {
             value = null;
-            if (!HasFields(json, TelemetryFields) ||
-                (expectedSchema == "2.2" && !HasFields(json, V22TelemetryFields)) || HasNonFiniteToken(json))
+            var williams = expectedSchema == "2.3" || expectedSchema == "2.4" || expectedSchema == "2.5";
+            if (!SupportedSchemas.Contains(expectedSchema) || !HasFields(json, TelemetryFields) ||
+                ((expectedSchema == "2.2" || williams) && !HasFields(json, V22TelemetryFields)) || HasNonFiniteToken(json))
             {
                 error = "TELEMETRY_SCHEMA_INVALID";
                 return false;
@@ -161,6 +196,8 @@ namespace SRP.U01
                 !DeviceStates.Contains(value.ecg_device_state) || !CueModes.Contains(value.cue_mode) ||
                 !RuntimeModes.Contains(value.runtime_mode) ||
                 (expectedSchema == "2.1" && value.runtime_mode != "dev_replay") ||
+                (williams && value.runtime_mode != "dev_mock" && value.runtime_mode != "dev_replay") ||
+                (williams && !IsTopLevelNull(json, "policy_decision_id")) ||
                 HasTopLevelField(json, "calm_index"))
             {
                 error = "TELEMETRY_SCHEMA_INVALID";
@@ -176,7 +213,7 @@ namespace SRP.U01
                 return false;
             }
 
-            if (expectedSchema == "2.2" &&
+            if ((expectedSchema == "2.2" || williams) &&
                 (!ValidStepState(json, "target", value.module_id, value.target_phase, value.target_progress,
                      value.target_cycle_index, value.target_step_id) ||
                  !ValidStepState(json, "actual", value.module_id, value.actual_phase, value.actual_progress,
@@ -188,6 +225,61 @@ namespace SRP.U01
 
             error = null;
             return true;
+        }
+
+        private static bool ValidWilliamsManifest(string json, ControlEventDto control, string schema, string allocation)
+        {
+            if (!TryGetTopLevelRawValue(json, "payload", out var payload) ||
+                !TryGetTopLevelRawValue(payload, "manifest", out var raw) || !HasFields(raw, V23ManifestFields))
+                return false;
+            var manifest = control.payload.manifest;
+            var fixedArm = manifest.assignment_arm == "fixed_open_loop" && manifest.cue_mode == "abstract_pacer";
+            var adaptiveArm = manifest.assignment_arm == "native_bounded_adaptive" && manifest.cue_mode == "scene_native";
+            return manifest.schema_version == schema && manifest.message_type == "session_manifest" &&
+                   manifest.session_id == control.session_id && manifest.study_stage == "stage_1" &&
+                   manifest.randomization_version == allocation && IsTopLevelNull(raw, "strategy_version") &&
+                   ((manifest.runtime_mode == "dev_mock" && manifest.source_policy == "mock") ||
+                    (manifest.runtime_mode == "dev_replay" && manifest.source_policy == "replay")) &&
+                   (fixedArm || adaptiveArm) && !string.IsNullOrEmpty(manifest.breath_protocol_config_version) &&
+                   manifest.breath_protocol_config_hash != null &&
+                   Regex.IsMatch(manifest.breath_protocol_config_hash, "^sha256:[0-9a-f]{64}$");
+        }
+
+        private static bool ValidV24Manifest(string json, ControlEventDto control)
+        {
+            if (!ValidWilliamsManifest(json, control, control.schema_version, "2.1") ||
+                !TryGetTopLevelRawValue(json, "payload", out var payload) ||
+                !TryGetTopLevelRawValue(payload, "manifest", out var raw) ||
+                !HasJsonString(raw, "pre_measurement_receipt_id") ||
+                string.IsNullOrEmpty(control.payload.manifest.pre_measurement_receipt_id)) return false;
+            var sequence = control.payload.manifest.weather_sequence;
+            if (sequence == null || sequence.Length != 4 || new HashSet<string>(sequence).Count != 4) return false;
+            foreach (var module in sequence) if (!Modules.Contains(module)) return false;
+            return true;
+        }
+
+        private static bool ValidTrainingPayload(string json, ControlPayloadDto value)
+        {
+            if (!TryGetTopLevelRawValue(json, "payload", out var raw) || !HasFields(raw, TrainingFields) ||
+                !HasOnlyFields(raw, TrainingFields) || !HasNonNegativeInteger(raw, "block_index", 7) ||
+                !HasNonNegativeInteger(raw, "duration_seconds", int.MaxValue) ||
+                !HasJsonBoolean(raw, "candidate_only") || !value.candidate_only ||
+                value.presentation_scope != "text_plan_preview" ||
+                (value.assignment_arm != "fixed_open_loop" && value.assignment_arm != "native_bounded_adaptive")) return false;
+            foreach (var field in new[] { "action", "material_version", "assignment_arm", "block_id", "heading", "body", "presentation_scope" })
+                if (!HasJsonString(raw, field)) return false;
+            if (string.IsNullOrEmpty(value.material_version) || string.IsNullOrEmpty(value.heading) || string.IsNullOrEmpty(value.body)) return false;
+            if (value.action == "complete")
+                return value.block_index == 7 && value.block_id == "completed" && value.duration_seconds == 0;
+            if (value.action != "show") return false;
+            return value.block_index switch
+            {
+                0 => value.block_id == "intro" && value.duration_seconds == 20,
+                5 => value.block_id == "unavailable" && value.duration_seconds == 20,
+                6 => value.block_id == "recap" && value.duration_seconds == 20,
+                >= 1 and <= 4 => Modules.Contains(value.block_id) && value.duration_seconds == 30,
+                _ => false
+            };
         }
 
         public static string CreateHello(string schemaVersion, string clientInstanceId)
@@ -239,6 +331,8 @@ namespace SRP.U01
                    "\",\"segment\":\"" + Escape(value.segment) +
                    "\",\"result\":\"" + Escape(value.result) + "\",\"error_code\":" + NullableString(value.error_code) + "}";
         }
+
+        public static string ToJson(TrainingReceiptDto value) => JsonUtility.ToJson(value);
 
         private static bool Unit(float value) => !float.IsNaN(value) && !float.IsInfinity(value) && value >= 0f && value <= 1f;
 
@@ -339,6 +433,35 @@ namespace SRP.U01
 
         private static bool HasJsonBoolean(string json, string field) =>
             TryGetTopLevelRawValue(json, field, out var raw) && (raw == "true" || raw == "false");
+
+        private static bool HasJsonString(string json, string field)
+        {
+            if (!TryGetTopLevelRawValue(json, field, out var raw)) return false;
+            var index = 0;
+            return TryReadJsonString(raw, ref index, out _) && index == raw.Length;
+        }
+
+        private static bool HasOnlyFields(string json, string[] fields)
+        {
+            var index = 0;
+            SkipWhitespace(json, ref index);
+            if (index >= json.Length || json[index++] != '{') return false;
+            while (index < json.Length)
+            {
+                SkipWhitespace(json, ref index);
+                if (index >= json.Length) return false;
+                if (json[index] == '}') return true;
+                if (!TryReadJsonString(json, ref index, out var key) || Array.IndexOf(fields, key) < 0) return false;
+                SkipWhitespace(json, ref index);
+                if (index >= json.Length || json[index++] != ':') return false;
+                SkipWhitespace(json, ref index);
+                if (!SkipJsonValue(json, ref index)) return false;
+                SkipWhitespace(json, ref index);
+                if (index < json.Length && json[index] == '}') return true;
+                if (index >= json.Length || json[index++] != ',') return false;
+            }
+            return false;
+        }
 
         private static bool TryGetTopLevelRawValue(string json, string field, out string raw)
         {

@@ -1,0 +1,131 @@
+{
+  "candidate_id": "LEVELA-ODES-20261106",
+  "scope": "CURRENT_DESIGN_CANDIDATE_NOT_ACTIVITY_FREEZE_OR_RESULT",
+  "authority": [
+    "agent/design/design-foundation-20261008/operational-design.json#/participants",
+    "agent/design/design-foundation-20261008/07-protocol-candidate.tex sections 5,10,11",
+    "agent/design/design-foundation-20261008/06-paired-storyboards.tex"
+  ],
+  "unique_reviewers_candidate": 8,
+  "independent_rebuilders_subset_candidate": 2,
+  "additional_rebuilders_candidate": 0,
+  "case_ids": [
+    "ST01",
+    "ST02",
+    "ST03",
+    "ST04",
+    "ST05",
+    "FD01",
+    "FD02",
+    "FD03",
+    "FD04",
+    "FD05",
+    "FD06",
+    "FD07"
+  ],
+  "reconstruction_task": "Independently reconstruct G, X and mode from the 12 assigned design cases; preserve ambiguity and discrepancies.",
+  "reconstruction_input_status": "RULE_RECONSTRUCTION_INPUTS_PREPARED_NOT_RENDERING_OR_ACTIVITY_ACCEPTANCE",
+  "reconstruction_distribution_rule": "Only assigned public input to answerers; compare independent original responses with coordinator-only candidate criteria after recording prior exposure. Candidate criteria, actual stimulus adoption and activity are not frozen.",
+  "transfer_deferred": true,
+  "transfer_claim_allowed": false,
+  "review_items": [
+    {
+      "id": "CR01",
+      "topic": "共同I的任务必要性、步骤用途与适用范围，不预设普适最优"
+    },
+    {
+      "id": "CR02",
+      "topic": "A固定场景和引导不由本人数据改变，不把A画面称本人实际反馈"
+    },
+    {
+      "id": "CR03",
+      "topic": "B共同I、有效G和独立X分离，动作/速率/回归边界"
+    },
+    {
+      "id": "CR04",
+      "topic": "多步骤与补吸可辨性，已知漏步骤与未知区分"
+    },
+    {
+      "id": "CR05",
+      "topic": "质量/不可用/恢复含义，未知不补成功、不补播丢失片段"
+    },
+    {
+      "id": "CR06",
+      "topic": "暂停、自然呼吸和停止，不暗示继续停留或无限追赶"
+    },
+    {
+      "id": "CR07",
+      "topic": "教学、可访问与理解题按实际功能适配，不用A/B总正确率排名"
+    },
+    {
+      "id": "CR08",
+      "topic": "负例、功能代价和适用边界；形成性材料不当效益或新实例转移证据"
+    }
+  ],
+  "language_review": {
+    "source_form_id": "SRP-PANASX-GENERAL-ZH-DRAFT-01",
+    "input_material_version": "ZH-REVIEW-01",
+    "preferred_people_within_reviewers": 2,
+    "forward_and_backtranslation_by_distinct_people": true,
+    "additional_people_if_competence_missing": "Record actual additional resource need; do not assume qualified staff exist.",
+    "actual_forward_reviewer": null,
+    "actual_backtranslator": null,
+    "actual_coordinator": null,
+    "backtranslator_receives": [
+      "agent/tasks/Q-01/outputs/backtranslation-input.json",
+      "human/tasks/Q-01/backtranslation-input.pdf"
+    ],
+    "coordinator_only_sources": [
+      "agent/design/design-foundation-20261008/07-protocol-candidate.tex sections 10,11",
+      "agent/design/design-foundation-20261008/operational-design.json#/materials/primary_measurement"
+    ],
+    "backtranslator_prior_english_exposure": null,
+    "review_objects": [
+      "Q01",
+      "Q02",
+      "Q03",
+      "Q04",
+      "Q05",
+      "Q06",
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14",
+      "Q15",
+      "Q16",
+      "Q17",
+      "Q18",
+      "Q19",
+      "Q20",
+      "INSTRUCTION",
+      "ANCHORS"
+    ],
+    "record_template": "agent/tasks/Q-01/outputs/language-review.csv",
+    "review_completed": false
+  },
+  "blank_templates": [
+    "current-roster.csv",
+    "current-expert-reviews.csv",
+    "current-reconstruction-responses.csv",
+    "language-review.csv"
+  ],
+  "legacy_contract": "agent/governance/planning/2026-08-05_SRP_IJHCI_全项目1-12步规划设计包_v1.0/20_产品与场景设计/Q-01_LevelA与独立重建/framework_contract_v1.0.json",
+  "legacy_contract_scope": "15_ROLE_POOL_80_EXPERT_ROWS_16_SCORED_ROWS_AND_CVI_TRANSFER_GATES_ARE_ORIGINAL_SCOPE_ONLY",
+  "current_scoring_contract": null,
+  "scoring_contract_frozen": false,
+  "frozen_reviewer_count": null,
+  "actual_reviewers": [],
+  "actual_completed_count": null,
+  "actual_results": [],
+  "real_activity": "NOT_RUN",
+  "new_human_acceptance": "NOT_SIGNED",
+  "formal_collection_allowed": false,
+  "reconstruction_public_input": "agent/tasks/Q-01/outputs/reconstruction-inputs.json",
+  "reconstruction_public_pdf": "human/tasks/Q-01/reconstruction-inputs.pdf",
+  "reconstruction_private_criteria_candidate": "agent/tasks/Q-01/outputs/reconstruction-coordinator-candidate.json",
+  "visual_interpretation_status": "ORIGINAL_THREE_FRAME_OR_FINAL_MEDIA_CHECK_NOT_EXECUTED"
+}

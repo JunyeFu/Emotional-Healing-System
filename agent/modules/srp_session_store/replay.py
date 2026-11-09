@@ -4,6 +4,7 @@ from collections import defaultdict, deque
 from typing import Any, Mapping
 
 from srp_session_core import AssignmentBundle, GateReceipt, OperatorRequest, SessionCore
+from srp_session_core.errors import SessionCoreError
 
 from .archive import ReplayReader
 from .canonical import domain_hash
@@ -13,8 +14,10 @@ from .serialization import serialize_core_output
 
 
 class _ReplayDependencies:
-    def __init__(self, receipts: Mapping[str, list[Mapping[str, Any]]]) -> None:
+    def __init__(self, receipts: Mapping[str, list[Mapping[str, Any]]], *, condition_training_required: bool = False) -> None:
         self.receipts = {name: deque(values) for name, values in receipts.items()}
+        self.condition_training_required = condition_training_required
+        self.training_validation_rejection: str | None = None
 
     def _take(self, name: str) -> GateReceipt:
         try:
@@ -49,6 +52,17 @@ class _ReplayDependencies:
     def mark_exposed(self, manifest, assignment):
         del manifest, assignment
         return self._take("exposure")
+
+    def record_training_exposure(self, manifest, assignment):
+        del manifest, assignment
+        return self._take('exposure')
+
+    def validate_training_exposure(self, manifest, assignment, receipt):
+        del manifest, assignment
+        if self.training_validation_rejection is not None:
+            raise SessionCoreError(self.training_validation_rejection)
+        if self._take('exposure') != receipt:
+            raise StoreError('REPLAY_GATE_RECEIPT_MISMATCH', 'exposure')
 
 
 class SessionReplayer:
@@ -119,9 +133,13 @@ class SessionReplayer:
         if incomplete:
             raise StoreError("INCOMPLETE_OPERATION", incomplete[0])
         receipts: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+        condition_training_required = False
         for commit in commits:
             output = commit["output"]
             if output.get("output_type") == "CoreUpdate":
+                for event in output.get('session_events', []):
+                    if event.get('event_type') == 'session_prepared':
+                        condition_training_required = event['payload'].get('condition_training_exposure_required', False)
                 gate_receipts = output.get("gate_receipts", [])
                 if not isinstance(gate_receipts, list):
                     raise StoreError("REPLAY_RECORD_INVALID")
@@ -129,7 +147,7 @@ class SessionReplayer:
                     if not isinstance(receipt, dict) or not isinstance(receipt.get("gate"), str):
                         raise StoreError("REPLAY_RECORD_INVALID")
                     receipts[receipt["gate"]].append(receipt)
-        dependencies = _ReplayDependencies(receipts)
+        dependencies = _ReplayDependencies(receipts, condition_training_required=condition_training_required)
         if core_factory is not None and core_factory is not SessionCore:
             raise StoreError("REPLAY_CORE_UNSAFE")
         core = SessionCore(dependencies=dependencies)
@@ -142,6 +160,20 @@ class SessionReplayer:
             if begin is None:
                 raise StoreError("INCOMPLETE_OPERATION", operation_id)
             expected = commit["output"]
+            # Replay the recorded external gate outcome without querying G-02.
+            dependencies.training_validation_rejection = next(
+                (audit['reason_code'] for audit in expected.get('audit_records', [])
+                 if isinstance(audit.get('reason_code'), str)
+                 and audit['reason_code'].startswith('TRAINING_EXPOSURE_')),
+                None,
+            )
+            if dependencies.training_validation_rejection is None:
+                dependencies.training_validation_rejection = next(
+                    (event['payload']['reason_code'] for event in expected.get('control_events', [])
+                     if event.get('event_type') == 'abort'
+                     and str(event.get('payload', {}).get('reason_code', '')).startswith('TRAINING_EXPOSURE_')),
+                    None,
+                )
             try:
                 actual_value = self._execute(core, begin["method"], begin["arguments"])
             except StoreError:
@@ -168,13 +200,24 @@ class SessionReplayer:
         now_ns = int(arguments["now_ns"])
         if method == "prepare":
             assignment = arguments["assignment"]
-            bundle = AssignmentBundle(
+            bundle_type = AssignmentBundle
+            extra = {}
+            if 'allocation_metadata' in assignment:
+                from srp_session_core.models import WilliamsAssignmentBundle
+                bundle_type = WilliamsAssignmentBundle
+                extra['allocation_metadata'] = assignment['allocation_metadata']
+                if 'pre_measurement_receipt_id' in assignment:
+                    from srp_session_core.models import PreparedWilliamsAssignmentBundle
+                    bundle_type = PreparedWilliamsAssignmentBundle
+                    extra['pre_measurement_receipt_id'] = assignment['pre_measurement_receipt_id']
+            bundle = bundle_type(
                 allocation_index=int(assignment["allocation_index"]),
                 randomization_list_hash=str(assignment["randomization_list_hash"]),
                 weather_sequence=tuple(assignment["weather_sequence"]),
                 policy_decisions=tuple(assignment["policy_decisions"]),
                 permit_id=assignment.get("permit_id"),
                 reservation_id=assignment.get("reservation_id"),
+                **extra,
             )
             return core.prepare(arguments["manifest"], bundle, now_ns)
         if method == "apply_operator_request":
@@ -187,6 +230,19 @@ class SessionReplayer:
                 ),
                 now_ns,
             )
+        if method == 'record_condition_training_exposure':
+            return core.record_condition_training_exposure(arguments['material_version'], now_ns)
+        if method == 'begin_condition_training':
+            return core.begin_condition_training(arguments['material'], now_ns)
+        if method == 'advance_condition_training':
+            return core.advance_condition_training(now_ns)
+        if method == 'update_breath_observation':
+            from srp_session_core.bounded_control import ControlObservation, CycleEvidence
+            raw = arguments['observation']
+            observation = ControlObservation(**{**raw,
+                'cycles': tuple(CycleEvidence(**c) for c in raw['cycles'])})
+            return core.update_breath_observation(arguments['module_id'],
+                arguments['module_position'], observation, now_ns)
         if method == "advance":
             return core.advance(now_ns)
         if method == "confirm_delivery":

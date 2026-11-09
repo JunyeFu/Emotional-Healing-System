@@ -159,6 +159,56 @@
     "imputations": 100,
     "power_target": 0.9
   },
+  "candidate_only_scope": "HISTORICAL_PROTOCOL_V1_2_NOT_CURRENT_SAP_OR_FROZEN_PARAMETERS",
+  "current_analysis": {
+    "sap_ref": "agent/tasks/U12-04/outputs/sap.md",
+    "spec_ref": "agent/tasks/U12-04/outputs/power_spec.json",
+    "template_ref": "agent/modules/srp_analysis/analysis-spec.template.json",
+    "spec_id": "U12-04-ANALYSIS-CLOSURE-20261019",
+    "status": "CANDIDATE_NOT_RESEARCH_FROZEN",
+    "model": {
+      "formula": "NA_post ~ B + centered_NA_pre + order_2 + order_3 + order_4",
+      "contrast": "B_minus_A",
+      "variance": "HC3",
+      "alpha": 0.05,
+      "ci_level": 0.95
+    },
+    "missingness": {
+      "method": "statsmodels_MICE_PMM",
+      "pmm_k": 5,
+      "imputations": 50,
+      "iterations": 20,
+      "pooling": "Rubin_HC3_Barnard_Rubin_df",
+      "baseline_carried_forward": false
+    },
+    "delta_pairs_candidate": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        -2,
+        0
+      ],
+      [
+        -4,
+        0
+      ]
+    ],
+    "delta_grid_status": "CANDIDATE_REQUIRES_REAL_FREEZE",
+    "functional_margin": null,
+    "functional_reporting": "I_AND_G_SEPARATE_WITH_UNKNOWN_BOUNDS_NOT_LEGACY_PF_GATE",
+    "formal_n_frozen": false,
+    "formal_collection_allowed": false
+  },
   "old_anchors_not_final_power": [
     48,
     192,

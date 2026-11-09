@@ -1,0 +1,93 @@
+{
+  "batch": 21,
+  "date": "2026-11-06",
+  "scope": "UNITY_2022_ACTUAL_OFFSCREEN_TARGET_PARTICLES_SYNTHETIC_PLAN_TIME_NO_TCP_OR_SCREEN_ACCEPTANCE",
+  "status": "OFFSCREEN_A_TARGET_VERIFIED_INTEGRATED_PRESENTATION_PENDING",
+  "artifact_root": "D:\\Agent\\srp\\agent\\local\\artifacts\\advisor-target-render-20261106",
+  "native_final": {
+    "scope": "UNITY_2022_ACTUAL_OFFSCREEN_TARGET_PARTICLES_SYNTHETIC_PLAN_TIME_NO_TCP_OR_SCREEN_ACCEPTANCE",
+    "engine_version": "2022.3.62f3",
+    "checks": 61,
+    "clock_ns": 84310047720500,
+    "qpc_frequency": 10000000,
+    "stopwatch_ns": 5441417500,
+    "stopwatch_frequency": 10000000,
+    "captures": [
+      "D:\\Agent\\srp\\agent\\local\\artifacts\\advisor-target-render-20261106\\native-final-captures\\target-0.png",
+      "D:\\Agent\\srp\\agent\\local\\artifacts\\advisor-target-render-20261106\\native-final-captures\\target-1.png",
+      "D:\\Agent\\srp\\agent\\local\\artifacts\\advisor-target-render-20261106\\native-final-captures\\target-2.png",
+      "D:\\Agent\\srp\\agent\\local\\artifacts\\advisor-target-render-20261106\\native-final-captures\\target-3.png",
+      "D:\\Agent\\srp\\agent\\local\\artifacts\\advisor-target-render-20261106\\native-final-captures\\target-b-excluded.png"
+    ],
+    "errors": [],
+    "python_process_bracket_ns": [
+      84297155973100,
+      84310574302600
+    ],
+    "native_clock_inside_python_bracket": true,
+    "stopwatch_inside_python_bracket": false
+  },
+  "python_clock": {
+    "version": "3.14.7 (main, Sep  1 2026, 14:17:30) [MSC v.1944 64 bit (AMD64)]",
+    "implementation": "QueryPerformanceCounter()"
+  },
+  "negative_runs": {
+    "native-red.json": "projection type absent",
+    "native-green.log": "isolated project particle module absent",
+    "native-module-fix.json": "Unity Stopwatch epoch differs from raw Windows QPC",
+    "native-qpc-fix.json": "clock fixed but stopped particle system produced zero bright pixels"
+  },
+  "repairs": [
+    "actual A-only absolute-plan projection and ParticleSystem renderer",
+    "explicit loopback development connection and direct QPC clock",
+    "particle Play state; no automatic emission or simulation advance",
+    "camera/step/receipt gate binding source present, not integration-executed"
+  ],
+  "regressions": {
+    "v25": "8 codec / 14 mirror / 7 callback; two synthetic packets Python-valid",
+    "v24": "58 cases / 27 control / 57 legacy / 6 mirror / 4 teaching callbacks"
+  },
+  "boundaries": [
+    "synthetic Storm plan/time; actual offscreen camera pixels only",
+    "no new 2.5 joint TCP, actual callback, accepted receipt, whole-cycle G, X or external display acceptance",
+    "same-host clock source/epoch check is not latency calibration or cross-device sync",
+    "B abstract ring excluded; native weather not implemented here",
+    "shared Unity version/dependencies, original signatures/snapshots and 18 formal nulls retained"
+  ],
+  "remaining_local": [
+    "actual 2.5 TCP/render/receipt/P02/A01 chain",
+    "other weather steps/Fade supplemental inhale, pause/resume/reconnect rendering",
+    "B native weather and independent X/G binding",
+    "TD read-only 2.5 consumer"
+  ],
+  "real_dependencies": [
+    "manual dismissal of existing system prompt for unobstructed screen verification",
+    "final scene/assets/build",
+    "dual-device independent cycle/phase/quality labels",
+    "CAL/held-out verification and formal values",
+    "human comprehension/accessibility, permissions and independent acceptance"
+  ],
+  "material_checks": {
+    "task_design": "71 plans / 632 links / 3 frozen claims; statuses/signatures retained",
+    "review_sources": "71 task LaTeX/PDF/source checks passed",
+    "pages": {
+      "U-01": 4,
+      "U-02": 4,
+      "F-05": 4,
+      "chain": 44
+    },
+    "visual": "All 12 final summary pages, chain 3-9 and 44 inspected; original U02 closeout split and chain finding split retained as negative QA contact sheets; final splits fixed",
+    "fonts_logs": "Four PDFs embedded fonts; four actual build logs no Overfull or Missing character",
+    "originals": "Three historical acceptance objects, archive and original verification files equal HEAD; shared Unity version/dependencies unchanged; three claims verified by baseline checker",
+    "formal_values": "18 parameter_specs.final_value remain null",
+    "business_status": "unchanged; no registry renderer necessary",
+    "space": {
+      "files": 60,
+      "bytes": 25704113,
+      "largest_bytes": 1716893,
+      "action": "retained; no cleanup"
+    },
+    "publication": "no staging, commit, push or cleanup; unrelated BigRun not edited"
+  },
+  "continuation_state": "User cleared the persistent goal during closeout; do not automatically start another batch. Outstanding work remains."
+}

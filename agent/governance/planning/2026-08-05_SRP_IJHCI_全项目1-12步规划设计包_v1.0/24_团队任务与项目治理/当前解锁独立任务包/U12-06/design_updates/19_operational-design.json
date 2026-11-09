@@ -1216,7 +1216,7 @@
     "next_owner": "F-02/U12-04核准译本、时间指令与词义；F-02/G-05取得适用说明；不自动发送联系邮件",
     "report": "agent/work/2026-10-08_科学来源补获与量表侧证.md",
     "document_export": {
-      "07-protocol-candidate.pdf": "PREVIOUS_DISK_EXPORT_NOT_UPDATED_EDITOR_PREVIEW_COMPILED",
+      "07-protocol-candidate.pdf": "REBUILT_VERIFIED",
       "02-science.pdf": "REBUILT_VERIFIED",
       "03-decisions.pdf": "REBUILT_VERIFIED",
       "04-review-audit.pdf": "REBUILT_VERIFIED"
@@ -1258,7 +1258,8 @@
       "file": "07-protocol-candidate.tex",
       "status": "SUCCESS",
       "font_fix": "系统字体族Microsoft YaHei、Microsoft YaHei Bold、SimHei；字号与版式不变",
-      "disk_pdf_exported": false
+      "disk_pdf_exported": true,
+      "export_date": "2026-11-05"
     },
     "additional_form_evidence": {
       "source": "https://pdf.hanspub.org/ap20220600000_21602996.pdf",

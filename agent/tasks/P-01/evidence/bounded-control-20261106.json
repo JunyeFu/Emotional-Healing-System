@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-06",
+  "scope": "DEVELOPMENT_PURE_DECISION_KERNEL_NOT_APPLIED_G_OR_RENDERED_ACCEPTANCE",
+  "candidate_id": "RBC-20261106",
+  "source_rules": "agent/design/design-foundation-20261008/05-control-spec.tex",
+  "implementation": "agent/modules/srp_session_core/bounded_control.py",
+  "tests": "agent/modules/tests/session_core/test_bounded_control.py",
+  "checks": [
+    {
+      "stage": "initial_red_import",
+      "passed": 0,
+      "failed": 1
+    },
+    {
+      "stage": "initial_R07_green",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "stage": "priority_and_isolation_red",
+      "passed": 1,
+      "failed": 17
+    },
+    {
+      "stage": "priority_and_isolation_green",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "stage": "scale_limit_red",
+      "passed": 26,
+      "failed": 1
+    },
+    {
+      "stage": "scale_limit_green",
+      "passed": 27,
+      "failed": 0
+    },
+    {
+      "stage": "phase_return_red",
+      "passed": 32,
+      "failed": 7
+    },
+    {
+      "stage": "phase_return_green",
+      "passed": 39,
+      "failed": 0
+    },
+    {
+      "stage": "finite_freshness_red",
+      "passed": 43,
+      "failed": 2
+    },
+    {
+      "stage": "session_core_regression",
+      "passed": 168,
+      "failed": 0,
+      "seconds": 0.81,
+      "bounded_control_cases": 45
+    }
+  ],
+  "scope_limits": [
+    "Synthetic numeric configuration and X/Q/timing/context only",
+    "Pure library not called by SessionCore or SessionRuntimeHost",
+    "No new wire schema, P-02 applied-G original or render receipt",
+    "Formal modes refused; 18 formal values remain null",
+    "No real device, participant, independent review, new signoff or research acceptance"
+  ],
+  "teaching_consumer_correction": "P01-N03 now cites existing A-01 teaching-events-20261106.json; old pending wording corrected without inventing a new run.",
+  "remaining_local_work": [
+    "P-01 cycle/state/clock integration and budget accounting",
+    "F-05/P-02 plan versus effective G versus interruption/render identities and original records",
+    "Unity/TD consumers and actual source adapters"
+  ],
+  "remaining_real_work": [
+    "Real quality/phase and second-inhale identifiability with independent evidence",
+    "Calibrated parameter sets, formal freeze and real approvals",
+    "Final build, physical presentation and independent acceptance"
+  ],
+  "preserved": [
+    "historical_acceptance",
+    "original verification.json",
+    "claimed input snapshots",
+    "business registry states",
+    "18 formal parameter nulls",
+    "parallel BigRun edits"
+  ],
+  "material_checks": {
+    "task_design": "71 plans / 626 links / 3 frozen claims passed",
+    "summaries": "P-01 4 pages, F-05 3 pages; source/content/embedded-font checks passed",
+    "chain": "43 pages; changed pages 3-5 visually inspected",
+    "visual": "All 7 task summary pages and 3 changed chain pages inspected; no clipping/overlap observed",
+    "compile": "All three actual build logs have no Overfull or Missing character",
+    "protected": "P-01/F-05 historical_acceptance, historical archive and original verification records unchanged",
+    "formal": "18 parameter_specs final_value fields still null",
+    "qa_tool_adjustments": "pdffonts absent: used embedded font descriptors; logs reside under task-latex build, not human output; parameter_specs is a mapping, inspected before using values()",
+    "preview": "10 PNG files, 2.17 MiB; largest 0.36 MiB; retained; no cleanup"
+  },
+  "queued_consumer_correction": "G-02 summary G02-N04 still says exposure registered only at core start; correct against existing A-01 receipts next, without changing real acceptance.",
+  "git_finish": {
+    "branch": "main",
+    "dirty_entries": 284,
+    "staged_committed_pushed": false,
+    "parallel_bigrun": "untouched"
+  }
+}

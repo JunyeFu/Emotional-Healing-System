@@ -38,7 +38,7 @@
   "clock_drift_limit_ppm": null,
   "sync_uncertainty_limit_ns": null,
   "stress_duration_hours": null,
-  "teaching_exposure_registration": "PENDING_P01_U12_11_INTEGRATION",
+  "teaching_exposure_registration": "IMPLEMENTED_DEVELOPMENT_CANDIDATE_REAL_ACCEPTANCE_PENDING",
   "required_evidence": [
     "LIVE_E2E",
     "dual_device_logs",
@@ -62,5 +62,15 @@
   ],
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
   "current_design_revision": "agent/tasks/I-01/outputs/design-revision.json",
-  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE"
+  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE",
+  "teaching_evidence_scope": "SYNTHETIC_INPUTS_ACTUAL_MODULES_NOT_LIVE_E2E",
+  "teaching_development_evidence": "agent/tasks/A-01/evidence/teaching-events-20261106.json",
+  "teaching_contract": "agent/modules/communication/contracts/condition-training-v24-development.md",
+  "teaching_runtime_version": "2.4_DEVELOPMENT_ONLY",
+  "teaching_remaining_real_requirements": [
+    "Actual approved eligibility and pre-measurement source",
+    "Participant-approved teaching materials and measured comprehension",
+    "Same-session real devices, actual presentation and external timing",
+    "Named owner and independent real acceptance"
+  ]
 }

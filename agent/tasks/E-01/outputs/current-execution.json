@@ -30,5 +30,10 @@
   "requires_entire_g05_done": false,
   "design_baseline_id": "SRP-FIXED-VS-ADAPTIVE-NATIVE-20261008",
   "current_design_revision": "agent/tasks/E-01/outputs/design-revision.json",
-  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE"
+  "existing_runtime_fields_scope": "ORIGINAL_IMPLEMENTATION_FACTS_NOT_NEW_DESIGN_ACCEPTANCE",
+  "current_review_plan": "agent/tasks/Q-01/outputs/current-review-plan.json",
+  "current_activity_decision": "NOT_EXECUTED",
+  "actual_completed_count": null,
+  "frozen_reviewer_count": null,
+  "legacy_counts_scope": "LEGACY_FRAMEWORK_V1_NOT_CURRENT_ACTIVITY"
 }

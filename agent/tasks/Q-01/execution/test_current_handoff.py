@@ -20,7 +20,7 @@ def read(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
-def test_current_roles_and_decision_boundary_match_original():
+def test_legacy_roles_and_decision_boundary_preserve_original_contract():
     current = read(TASK / 'outputs/current-level-a.json')
     contract = read(PACKAGE / 'framework_contract_v1.0.json')
     with (PLAN / '24_团队任务与项目治理/05_可领取任务包.csv').open(encoding='utf-8-sig', newline='') as stream:
@@ -34,6 +34,58 @@ def test_current_roles_and_decision_boundary_match_original():
     assert current['current_revision_acceptance'] == 'NOT_SIGNED'
     assert not current['real_people_verified']
     assert not current['affect_comparison_gated_by_reconstruction']
+
+
+def test_current_candidate_uses_eight_reviewers_and_existing_subsets():
+    current = read(TASK / 'outputs/current-level-a.json')
+    plan = read(ROOT / current['current_review_plan'])
+    design = read(ROOT / 'agent/design/design-foundation-20261008/operational-design.json')
+    assert current['role_counts_scope'] == 'LEGACY_FRAMEWORK_V1_NOT_CURRENT_ACTIVITY'
+    assert plan['unique_reviewers_candidate'] == design['participants']['expert_review'] == 8
+    assert plan['independent_rebuilders_subset_candidate'] == design['participants']['independent_rebuilders_subset'] == 2
+    assert plan['additional_rebuilders_candidate'] == 0
+    assert plan['case_ids'] == design['scenarios'] and len(plan['case_ids']) == 12
+    assert plan['transfer_deferred'] == design['participants']['transfer_deferred'] is True
+    assert plan['language_review']['preferred_people_within_reviewers'] == 2
+    assert plan['language_review']['actual_forward_reviewer'] is None
+    assert plan['language_review']['actual_backtranslator'] is None
+    assert plan['actual_reviewers'] == [] and plan['actual_completed_count'] is None
+    assert plan['frozen_reviewer_count'] is None
+    assert not plan['scoring_contract_frozen'] and not plan['formal_collection_allowed']
+    assert plan['new_human_acceptance'] == 'NOT_SIGNED'
+
+
+@pytest.mark.parametrize('name,header', [
+    ('current-roster.csv', 'person_code,activity_role,competence_ref,independence_ref,consent_ref,activity_permission_ref,prior_materials_exposure_ref,source_ref'),
+    ('current-expert-reviews.csv', 'reviewer_code,review_item_id,material_version,observation_ref,issue_code,severity,disposition,proposed_change_ref,source_ref'),
+    ('current-reconstruction-responses.csv', 'reviewer_code,case_id,material_version,stimulus_ref,prior_key_exposure,independent_response_ref,g_interpretation_ref,x_interpretation_ref,mode_interpretation_ref,uncertainty_ref,discrepancy_ref,resolution_ref,source_ref'),
+    ('language-review.csv', 'object_id,material_version,forward_reviewer_ref,blind_backtranslator_ref,prior_english_exposure,independent_backtranslation_ref,disagreement_ref,disposition,proposed_wording_ref,reviewer_ref,source_ref'),
+])
+def test_current_review_templates_have_headers_only(name, header):
+    with (TASK / 'outputs' / name).open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.DictReader(stream)
+        assert reader.fieldnames == header.split(',')
+        assert list(reader) == []
+
+
+def test_backtranslation_input_is_exact_chinese_whitelist():
+    draft = read(ROOT / 'agent/design/design-foundation-20261008/operational-design.json')['materials']['primary_measurement']['working_chinese_form']
+    public = read(TASK / 'outputs/backtranslation-input.json')
+    assert set(public) == {'material_version', 'instruction', 'anchors', 'items'}
+    assert public['material_version'] == 'ZH-REVIEW-01'
+    assert public['instruction'] == draft['instruction']
+    assert public['anchors'] == draft['anchors']
+    assert public['items'] == [{'id': item['id'], 'text': item['zh_draft']} for item in draft['items']]
+    assert len(public['items']) == 20
+    payload = json.dumps(public, ensure_ascii=False)
+    for item in draft['items']:
+        assert not re.search(r'\b' + item['english'] + r'\b', payload, re.I)
+    assert not re.search(r'\b(?:NA|PA|PANAS)\b', payload)
+    generator = runpy.run_path(str(TASK / 'execution/build_current_review_materials.py'))
+    assert generator['material_files']() == {
+        TASK / 'outputs/backtranslation-input.json': (TASK / 'outputs/backtranslation-input.json').read_bytes(),
+        ROOT / 'human/tasks/Q-01/backtranslation-input.tex': (ROOT / 'human/tasks/Q-01/backtranslation-input.tex').read_bytes(),
+    }
 
 
 def test_current_degradation_matches_runtime_design():

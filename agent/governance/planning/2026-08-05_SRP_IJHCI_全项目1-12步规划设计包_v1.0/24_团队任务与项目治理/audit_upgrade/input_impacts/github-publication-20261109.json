@@ -1,0 +1,239 @@
+{
+  "date": "2026-11-09",
+  "authorization": "用户要求完整提交当前项目到GitHub；发布前按既有独立任务包合同同步已更新材料。",
+  "scope": "刷新显式design_updates；仅READY未领取包更新输入。既有任务状态、历史签收、三项已领取输入和候选身份不变。",
+  "current_scope_acceptance": "PENDING_NOT_INHERITED_FROM_ORIGINAL_REVIEW",
+  "tasks": [
+    {
+      "task_id": "V-05",
+      "status": "READY",
+      "previous_input_snapshot_id": "B6CC5EA9229CB9CD926D52B694C4259906DC448A182700FB42C49BB0378D4D02",
+      "current_input_snapshot_id": "A15929EBE533D41AE8909EF3D369386E4FC7AABB4923A65E56632C6E93168C5F",
+      "candidate_identity": null,
+      "changes": [
+        {
+          "group": "source_files",
+          "source_path": "agent/design/design-foundation-20261008/02-science.tex",
+          "previous_sha256": "03AD1A02FE781406C6D15CCAC639D5A7F2497F320314507F0955DE5656B64F46",
+          "current_sha256": "2958AABB0A155DB2ED8B12799E7EA7C943D2D9BB261CCBAE585A2BDDF0398919"
+        },
+        {
+          "group": "source_files",
+          "source_path": "agent/design/design-foundation-20261008/02-science.pdf",
+          "previous_sha256": "E422C0F56D5898FC1C7D16CE9D13A49B5A60672C6C7FA89DD82B9E8F09B3FD0D",
+          "current_sha256": "4CA4720F28DCC18612C6F1358B6FFB734D2B728B61E2591DCFD41D02F71C8895"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/02-science.tex",
+          "previous_sha256": "03AD1A02FE781406C6D15CCAC639D5A7F2497F320314507F0955DE5656B64F46",
+          "current_sha256": "2958AABB0A155DB2ED8B12799E7EA7C943D2D9BB261CCBAE585A2BDDF0398919"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/02-science.pdf",
+          "previous_sha256": "E422C0F56D5898FC1C7D16CE9D13A49B5A60672C6C7FA89DD82B9E8F09B3FD0D",
+          "current_sha256": "4CA4720F28DCC18612C6F1358B6FFB734D2B728B61E2591DCFD41D02F71C8895"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/07-protocol-candidate.tex",
+          "previous_sha256": "94A840BC078B862F409C65CB4C674C5133E69E4699F436BF568E47F79D28A441",
+          "current_sha256": "D1FA2E62B5EEFD8B62C9B95F6A33BF30F196995FF331FDDF77BA0DA3233BF62E"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/07-protocol-candidate.pdf",
+          "previous_sha256": "69219843B56BF4B9950B07ACE502F31D96B3D51D6F0F55E57952C16F4CCBDE1F",
+          "current_sha256": "E5A4A9649B93E2642A822F1C621CAC2D8E9B5BDF734F29961054A15A6F934783"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/operational-design.json",
+          "previous_sha256": "81738308099D660D614C25914C27458F4FC0E82CA1F158DAE7DA635FBD28EB9D",
+          "current_sha256": "06F2C3A873828EF5C961E13233359FBF1739A622930A1F149F603F32C58CF271"
+        }
+      ]
+    },
+    {
+      "task_id": "T-02",
+      "status": "READY",
+      "previous_input_snapshot_id": "609DB99CE0A24A2CB6AC3ABF13D555AAD2BD932B5DC605D3A9CD3A403AC37BA8",
+      "current_input_snapshot_id": "F5AE266968BB5349A5F4EAF7B8B729A14596DC7F5742036D73B30DB9243E00E9",
+      "candidate_identity": null,
+      "changes": [
+        {
+          "group": "source_files",
+          "source_path": "agent/design/design-foundation-20261008/02-science.tex",
+          "previous_sha256": "03AD1A02FE781406C6D15CCAC639D5A7F2497F320314507F0955DE5656B64F46",
+          "current_sha256": "2958AABB0A155DB2ED8B12799E7EA7C943D2D9BB261CCBAE585A2BDDF0398919"
+        },
+        {
+          "group": "source_files",
+          "source_path": "agent/design/design-foundation-20261008/02-science.pdf",
+          "previous_sha256": "E422C0F56D5898FC1C7D16CE9D13A49B5A60672C6C7FA89DD82B9E8F09B3FD0D",
+          "current_sha256": "4CA4720F28DCC18612C6F1358B6FFB734D2B728B61E2591DCFD41D02F71C8895"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/02-science.tex",
+          "previous_sha256": "03AD1A02FE781406C6D15CCAC639D5A7F2497F320314507F0955DE5656B64F46",
+          "current_sha256": "2958AABB0A155DB2ED8B12799E7EA7C943D2D9BB261CCBAE585A2BDDF0398919"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/02-science.pdf",
+          "previous_sha256": "E422C0F56D5898FC1C7D16CE9D13A49B5A60672C6C7FA89DD82B9E8F09B3FD0D",
+          "current_sha256": "4CA4720F28DCC18612C6F1358B6FFB734D2B728B61E2591DCFD41D02F71C8895"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/07-protocol-candidate.tex",
+          "previous_sha256": "94A840BC078B862F409C65CB4C674C5133E69E4699F436BF568E47F79D28A441",
+          "current_sha256": "D1FA2E62B5EEFD8B62C9B95F6A33BF30F196995FF331FDDF77BA0DA3233BF62E"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/07-protocol-candidate.pdf",
+          "previous_sha256": "69219843B56BF4B9950B07ACE502F31D96B3D51D6F0F55E57952C16F4CCBDE1F",
+          "current_sha256": "E5A4A9649B93E2642A822F1C621CAC2D8E9B5BDF734F29961054A15A6F934783"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/operational-design.json",
+          "previous_sha256": "81738308099D660D614C25914C27458F4FC0E82CA1F158DAE7DA635FBD28EB9D",
+          "current_sha256": "06F2C3A873828EF5C961E13233359FBF1739A622930A1F149F603F32C58CF271"
+        }
+      ]
+    },
+    {
+      "task_id": "A-03",
+      "status": "IN_PROGRESS",
+      "previous_input_snapshot_id": "570E00EC295CE4ABDBB1C1EF2C19FDFB3FADD6CEF7B63BDAE2CCF0F929E64309",
+      "current_input_snapshot_id": "570E00EC295CE4ABDBB1C1EF2C19FDFB3FADD6CEF7B63BDAE2CCF0F929E64309",
+      "candidate_identity": "4071c84bc03ab9d80f7ce5997034fe27737e5d51",
+      "changes": [
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/02-science.tex",
+          "previous_sha256": "03AD1A02FE781406C6D15CCAC639D5A7F2497F320314507F0955DE5656B64F46",
+          "current_sha256": "2958AABB0A155DB2ED8B12799E7EA7C943D2D9BB261CCBAE585A2BDDF0398919"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/02-science.pdf",
+          "previous_sha256": "E422C0F56D5898FC1C7D16CE9D13A49B5A60672C6C7FA89DD82B9E8F09B3FD0D",
+          "current_sha256": "4CA4720F28DCC18612C6F1358B6FFB734D2B728B61E2591DCFD41D02F71C8895"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/07-protocol-candidate.tex",
+          "previous_sha256": "94A840BC078B862F409C65CB4C674C5133E69E4699F436BF568E47F79D28A441",
+          "current_sha256": "D1FA2E62B5EEFD8B62C9B95F6A33BF30F196995FF331FDDF77BA0DA3233BF62E"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/07-protocol-candidate.pdf",
+          "previous_sha256": "69219843B56BF4B9950B07ACE502F31D96B3D51D6F0F55E57952C16F4CCBDE1F",
+          "current_sha256": "E5A4A9649B93E2642A822F1C621CAC2D8E9B5BDF734F29961054A15A6F934783"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/operational-design.json",
+          "previous_sha256": "81738308099D660D614C25914C27458F4FC0E82CA1F158DAE7DA635FBD28EB9D",
+          "current_sha256": "06F2C3A873828EF5C961E13233359FBF1739A622930A1F149F603F32C58CF271"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/modules/srp_analysis/README.md",
+          "previous_sha256": "40653C239C928B35C91C94368B2B966E716E227D8B309705C81A7382ED99D9AC",
+          "current_sha256": "CE7C18613A5FF99424B3DECB3EBEEBFA264A1E1E53FA9C1EEFB821320AC9B280"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/tasks/U12-04/outputs/sap.md",
+          "previous_sha256": "8A336AE23E7BEF1541EA5D02647967DFD8B0A7674D8C06BB1784A3CCD86D97ED",
+          "current_sha256": "8766D5CDCEAE20BD91CF207C996DBBFD72CC108F4E6AB240D7BAF5FFD6891906"
+        }
+      ]
+    },
+    {
+      "task_id": "U12-03",
+      "status": "IN_REVIEW",
+      "previous_input_snapshot_id": "6DE6369FB49BDA2E6F5AD2B2F7406FAFF68566B78A3D2CC1FD69657C6D9042F2",
+      "current_input_snapshot_id": "6DE6369FB49BDA2E6F5AD2B2F7406FAFF68566B78A3D2CC1FD69657C6D9042F2",
+      "candidate_identity": "9317f0b649547c2ae1d900fb39f6f486a9407baa",
+      "changes": [
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/02-science.tex",
+          "previous_sha256": "03AD1A02FE781406C6D15CCAC639D5A7F2497F320314507F0955DE5656B64F46",
+          "current_sha256": "2958AABB0A155DB2ED8B12799E7EA7C943D2D9BB261CCBAE585A2BDDF0398919"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/02-science.pdf",
+          "previous_sha256": "E422C0F56D5898FC1C7D16CE9D13A49B5A60672C6C7FA89DD82B9E8F09B3FD0D",
+          "current_sha256": "4CA4720F28DCC18612C6F1358B6FFB734D2B728B61E2591DCFD41D02F71C8895"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/07-protocol-candidate.tex",
+          "previous_sha256": "94A840BC078B862F409C65CB4C674C5133E69E4699F436BF568E47F79D28A441",
+          "current_sha256": "D1FA2E62B5EEFD8B62C9B95F6A33BF30F196995FF331FDDF77BA0DA3233BF62E"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/07-protocol-candidate.pdf",
+          "previous_sha256": "69219843B56BF4B9950B07ACE502F31D96B3D51D6F0F55E57952C16F4CCBDE1F",
+          "current_sha256": "E5A4A9649B93E2642A822F1C621CAC2D8E9B5BDF734F29961054A15A6F934783"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/operational-design.json",
+          "previous_sha256": "81738308099D660D614C25914C27458F4FC0E82CA1F158DAE7DA635FBD28EB9D",
+          "current_sha256": "06F2C3A873828EF5C961E13233359FBF1739A622930A1F149F603F32C58CF271"
+        }
+      ]
+    },
+    {
+      "task_id": "U12-06",
+      "status": "IN_PROGRESS",
+      "previous_input_snapshot_id": "3D3852D6A8F68C093B6963F03D1A7524BAD429C56D20D34B458AA6610C29F95B",
+      "current_input_snapshot_id": "3D3852D6A8F68C093B6963F03D1A7524BAD429C56D20D34B458AA6610C29F95B",
+      "candidate_identity": "d601d25dc2be112177e8c20481b17d6f2fe3b1fd",
+      "changes": [
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/02-science.tex",
+          "previous_sha256": "03AD1A02FE781406C6D15CCAC639D5A7F2497F320314507F0955DE5656B64F46",
+          "current_sha256": "2958AABB0A155DB2ED8B12799E7EA7C943D2D9BB261CCBAE585A2BDDF0398919"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/02-science.pdf",
+          "previous_sha256": "E422C0F56D5898FC1C7D16CE9D13A49B5A60672C6C7FA89DD82B9E8F09B3FD0D",
+          "current_sha256": "4CA4720F28DCC18612C6F1358B6FFB734D2B728B61E2591DCFD41D02F71C8895"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/07-protocol-candidate.tex",
+          "previous_sha256": "94A840BC078B862F409C65CB4C674C5133E69E4699F436BF568E47F79D28A441",
+          "current_sha256": "D1FA2E62B5EEFD8B62C9B95F6A33BF30F196995FF331FDDF77BA0DA3233BF62E"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/07-protocol-candidate.pdf",
+          "previous_sha256": "69219843B56BF4B9950B07ACE502F31D96B3D51D6F0F55E57952C16F4CCBDE1F",
+          "current_sha256": "E5A4A9649B93E2642A822F1C621CAC2D8E9B5BDF734F29961054A15A6F934783"
+        },
+        {
+          "group": "design_updates",
+          "source_path": "agent/design/design-foundation-20261008/operational-design.json",
+          "previous_sha256": "81738308099D660D614C25914C27458F4FC0E82CA1F158DAE7DA635FBD28EB9D",
+          "current_sha256": "06F2C3A873828EF5C961E13233359FBF1739A622930A1F149F603F32C58CF271"
+        }
+      ]
+    }
+  ]
+}

@@ -54,6 +54,7 @@ class ControlServer:
         self._delivery_updates: dict[str, CoreUpdate] = {}
         self._client_tasks: set[asyncio.Task[Any]] = set()
         self._expected_schema_version: str | None = None
+        self._td_request_handler = None
 
     @property
     def bound_port(self) -> int | None:
@@ -221,7 +222,10 @@ class ControlServer:
             await self._send_welcome(writer, handshake, accepted=True, error_code=None)
 
             while not reader.at_eof():
-                raw = await reader.readline()
+                try:
+                    raw = await reader.readline()
+                except ConnectionResetError:
+                    break
                 if not raw:
                     break
                 message = self._decode_line(raw)
@@ -239,10 +243,9 @@ class ControlServer:
                             continue
                         raise
                 else:
-                    await self._write_json(
-                        writer,
-                        self._transport_error("TD_STATE_CHANGE_NOT_AVAILABLE"),
-                    )
+                    result = (self._transport_error('TD_STATE_CHANGE_NOT_AVAILABLE')
+                              if self._td_request_handler is None else await self._td_request_handler(handshake, message))
+                    await self._write_json(writer, result)
         except (
             TimeoutError,
             ValueError,
@@ -283,7 +286,7 @@ class ControlServer:
         connection_generation: int | None = None,
     ) -> None:
         message_type = message.get("message_type")
-        if message_type not in {"ack", "render_receipt"}:
+        if message_type not in {"ack", "render_receipt", "training_receipt", "breath_receipt"}:
             raise TransportError("MESSAGE_NOT_ALLOWED_FOR_ROLE", str(message_type))
         actual_generation = (
             self._unity_generation
@@ -292,6 +295,14 @@ class ControlServer:
         )
         if actual_generation != self._unity_generation:
             raise TransportError("CONTROL_ACK_CONNECTION_MISMATCH")
+        if message_type == 'breath_receipt':
+            if str(message.get('event_id', '')) not in self._sent_event_ids | self._delivered_event_ids:
+                raise TransportError('BREATH_CONTROL_NOT_SENT')
+            if message.get('client_instance_id') != self._unity_client_id:
+                raise TransportError('BREATH_RECEIPT_CLIENT_MISMATCH')
+        if (message_type == 'training_receipt'
+            and str(message.get('event_id', '')) not in self._sent_event_ids | self._delivered_event_ids):
+            raise TransportError('TRAINING_CONTROL_NOT_SENT')
         if message_type == "ack":
             event_id = str(message.get("event_id", ""))
             if event_id in self._delivered_event_ids:
@@ -515,6 +526,13 @@ class SessionRuntimeHost:
         self.control_server = control_server
         self._operation_lock = asyncio.Lock()
 
+    def enable_td_operator_requests(self, capability):
+        from .operator_requests import TDOperatorGateway
+        gateway = TDOperatorGateway(self, capability)
+        self.control_server.expect_schema_version(self.core.snapshot().schema_version)
+        self.control_server._td_request_handler = gateway.handle
+        return gateway
+
     async def prepare(
         self,
         manifest: Mapping[str, Any],
@@ -540,9 +558,31 @@ class SessionRuntimeHost:
             update = self.core.apply_operator_request(request, now_ns)
             return await self._deliver(update, now_ns)
 
+    async def record_condition_training_exposure(
+        self, material_version: str, now_ns: int
+    ) -> CoreUpdate:
+        async with self._operation_lock:
+            update = self.core.record_condition_training_exposure(material_version, now_ns)
+            return await self._deliver(update, now_ns)
+
+    async def begin_condition_training(self, material: Mapping[str, Any], now_ns: int) -> CoreUpdate:
+        async with self._operation_lock:
+            update = self.core.begin_condition_training(material, now_ns)
+            return await self._deliver(update, now_ns)
+
+    async def advance_condition_training(self, now_ns: int) -> CoreUpdate:
+        async with self._operation_lock:
+            update = self.core.advance_condition_training(now_ns)
+            return await self._deliver(update, now_ns)
+
     async def advance(self, now_ns: int) -> CoreUpdate:
         async with self._operation_lock:
             update = self.core.advance(now_ns)
+            return await self._deliver(update, now_ns)
+
+    async def update_breath_observation(self, module_id, module_position, observation, now_ns):
+        async with self._operation_lock:
+            update = self.core.update_breath_observation(module_id, module_position, observation, now_ns)
             return await self._deliver(update, now_ns)
 
     async def _deliver(self, update: CoreUpdate, now_ns: int) -> CoreUpdate:

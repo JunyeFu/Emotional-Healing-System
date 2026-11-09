@@ -1,8 +1,8 @@
 {
   "task_id": "Q-02",
   "title": "Q-02 校园需求与方案认知访谈 · 新基线审阅",
-  "review_date": "2026-10-08",
-  "conclusion": "Q-02注册状态WAIT_DEP仅保留原范围。当前任务更新为校园需求与方案认知访谈；处理类型REVISE_FOR_NEW_BASELINE。任务正文、设计输入、验收与人类PDF按新基线同步；新的业务证据及真实签收尚未由本次文档更新取得。",
+  "review_date": "2026-11-06",
+  "conclusion": "Q-02保持WAIT_DEP、未领取未签收。当前候选已与07协议对齐：12名学生、两条件各6，8名需求访谈为子集，两轮各6且修订轮用新人。交付A7/B8题文候选与需求/完整成本空模板；活动冻结、真实素材和执行仍待完成。",
   "historical_acceptance": {
     "reviewer": "未签收",
     "date": "无",
@@ -13,7 +13,7 @@
     {
       "heading": "当前结论",
       "paragraphs": [
-        "本包采用固定A与受限适应B整包基线；共享I、独立G/X及同预算。新设计、真实运行与正式许可分别成立。"
+        "当前11题蓝图按COMMON四题加A三题/B四题分别发放，参与者文件无评分键或真值。旧八题/15组合成材料保留历史身份，不自动成为当前题本。"
       ]
     },
     {
@@ -27,12 +27,9 @@
     {
       "heading": "实际交付",
       "paragraphs": [
-        "本轮交付当前TASK、专项交接、design-revision.json及来源更新；不声称运行或研究已完成。",
-        "校园需求与方案认知访谈修订交接",
-        "需求访谈",
-        "条件适配题蓝图",
-        "ODES-20261008设计交付：需求访谈计入认知阶段子集，验证舒适性、教学及状态材料；设计文件和示意已交付，真实执行及独立复核仍待完成。",
-        "NORM-20261008：普通学习间隙、不诱发压力、不按NA筛选；校准前10/保留核验后10，正式冻结在前置验证之后。设计材料已交付，M01唯一中文题本/映射/指令与M02使用条件仍未关闭。本包承接参数规格：slowdown_limit、absolute_step_limit、cumulative_rule；核对定义、单位、方法、接受依据和失败收缩，真实数值不由文档冻结。"
+        "候选人数、两轮及8人子集在Q-02/E-02机器交接一致；旧12–16/24–32范围仅作历史估算。",
+        "needs-interviews.csv、costs.csv为空表头；原responses.csv/revisions.csv不改。完整阶段与暂停/帮助/退出事件分记，未测不填零，REUSE仍为意向。",
+        "协议8.1只展示所属条件中性示意；需求既有经历先问，首张条件示意展示前也须取得相应暴露登记回执。"
       ]
     },
     {
@@ -49,15 +46,15 @@
     {
       "heading": "验证与结果",
       "paragraphs": [
-        "任务包/PDF/来源一致性由verify_task_design_baseline.py和build_task_reviews.py --check核查；这些静态结果仅证明当前文档一致。",
-        "原软件测试与签收见archive/pre-design-baseline-20261008/summary.json，保持原范围，不能支持本包新增要求。"
+        "81项Q-02/E-02/U12-02/步骤测量检查通过，先保留人数、题蓝图及旧检查器失败再修复。静态结果不证明实际材料有效或活动完成。",
+        "旧再现器现区分内容再现与来源身份；只修正迁移派生副本中过期索引，签收归档、题目、答案及来源记录不改。当前来源差异显式报告。"
       ]
     },
     {
       "heading": "偏离与修复闭环",
       "paragraphs": [
-        "旧同反馈与固定Target口径已从当前任务范围撤回；旧PF界、原功效或同Actual题不能自动复用。",
-        "真实缺口：需求访谈；条件适配题蓝图；用时及负担记录"
+        "当前人数候选矛盾与A示意跨条件问题已修正；未冻结人数、实际完成、角色和许可继续为空。",
+        "真实缺口为实际素材与11题适用性独立复核、需求访谈与完整成本、双人编码分歧及新人复测。"
       ]
     },
     {
@@ -69,8 +66,8 @@
     {
       "heading": "上下游交接",
       "paragraphs": [
-        "原依赖：U-08、Q-01、U12-02、U12-03；必须核对新范围交接，原DONE不自动证明修订完成。",
-        "消费design-foundation-20261008主稿、科学附录、决策影响和14项审稿攻击；本包真实证据：需求访谈；条件适配题蓝图；用时及负担记录"
+        "E-02复用Q-02四份空模板，在获批仓库外记录；每人一条件，后轮用新人，禁止用A/B总正确率直接排名。",
+        "执行前取得E-01真实关闭、适用活动凭证、实名角色及材料/人数冻结；首张条件示意前登记暴露，失败不展示。"
       ]
     },
     {
@@ -83,8 +80,7 @@
     {
       "heading": "收尾与下一包",
       "paragraphs": [
-        "新修订状态：NEW_SCOPE_NOT_EXECUTED",
-        "先完成本包当前验收，再按实际依赖交接；可选策略扩展不成为首版核心研究依赖。"
+        "材料候选已补齐，业务WAIT_DEP及新范围未执行边界不变；真实执行和独立复核后再走签收。"
       ]
     },
     {
@@ -103,8 +99,8 @@
     },
     {
       "id": "Q02-N02",
-      "status": "OPEN_SAMPLE_AND_ROLE_FREEZE",
-      "description": "旧24至32与E-02当前12至16人数口径不同；当前人数、轮次和真实负责人未冻结",
+      "status": "CANDIDATE_ALIGNED_REAL_FREEZE_AND_ROLE_PENDING",
+      "description": "当前12学生/8需求子集/两轮6人候选已对齐；旧范围保留历史，活动冻结、实际完成和角色仍缺",
       "source": "agent/tasks/Q-02/outputs/current-level-b.json"
     },
     {
@@ -117,6 +113,12 @@
       "id": "Q-02-DESIGN-BASELINE",
       "status": "PLAN_UPDATED_EVIDENCE_PENDING",
       "description": "校园需求与方案认知访谈；新业务证据未由文档刷新取得。"
+    },
+    {
+      "id": "Q02-20261106-MATERIALS",
+      "status": "LOCAL_CANDIDATES_AND_EMPTY_TEMPLATES_READY",
+      "description": "当前11题文分成A7/B8，新增需求/完整成本空模板；真实素材、访谈和独立复核未执行",
+      "source": "agent/tasks/Q-02/evidence/levelb-materials-20261106.json"
     }
   ],
   "next_task": "按业务注册表及实际依赖推进",
@@ -200,6 +202,22 @@
     {
       "path": "agent/design/design-foundation-20261008/operational-design.json",
       "label": "操作设计 operational-design.json"
+    },
+    {
+      "label": "本批材料及失败修复证据",
+      "path": "agent/tasks/Q-02/evidence/levelb-materials-20261106.json"
+    },
+    {
+      "label": "当前参与者题文候选",
+      "path": "agent/tasks/Q-02/outputs/participant-item-blueprint.json"
+    },
+    {
+      "label": "需求访谈空模板",
+      "path": "agent/tasks/Q-02/outputs/needs-interviews.csv"
+    },
+    {
+      "label": "完整成本空模板",
+      "path": "agent/tasks/Q-02/outputs/costs.csv"
     }
   ],
   "previous_conclusion_202609": "Q-02仍WAIT_DEP、未领取且无签署。本轮补齐固定结构、访谈提纲与空白记录，53项专项通过；真实人数、两臂四结构片段、活动与最终回归未完成，不把材料整理当Level B关闭。",

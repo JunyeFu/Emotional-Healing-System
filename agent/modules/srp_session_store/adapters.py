@@ -202,15 +202,57 @@ class RecordingSessionCore:
             now_ns,
         )
 
+    def record_td_operator_fact(self, record_type, payload, now_ns):
+        if self.core.schema_version != '2.4' or record_type not in ('td_operator_request', 'td_operator_result'):
+            raise StoreError('TD_OPERATOR_DEVELOPMENT_SCOPE_REQUIRED')
+        try:
+            self._archive().append_l1(record_type, payload, now_ns)
+        except StoreError as error:
+            self.core.finish('STORAGE_APPEND_FAILED', now_ns)
+            raise StoreError('TD_OPERATOR_NOT_COMMITTED') from error
+
+    def record_condition_training_exposure(self, material_version: str, now_ns: int):
+        return self._invoke(
+            'record_condition_training_exposure',
+            {'material_version': material_version, 'now_ns': now_ns},
+            lambda: self.core.record_condition_training_exposure(material_version, now_ns),
+            now_ns,
+        )
+
+    def begin_condition_training(self, material: Mapping[str, Any], now_ns: int):
+        return self._invoke(
+            'begin_condition_training', {'material': json_value(material), 'now_ns': now_ns},
+            lambda: self.core.begin_condition_training(material, now_ns), now_ns,
+        )
+
+    def advance_condition_training(self, now_ns: int):
+        return self._invoke('advance_condition_training', {'now_ns': now_ns},
+                            lambda: self.core.advance_condition_training(now_ns), now_ns)
+
+    def training_progress(self):
+        return self.core.training_progress()
+
     def advance(self, now_ns: int):
         return self._invoke(
             "advance", {"now_ns": now_ns}, lambda: self.core.advance(now_ns), now_ns
         )
 
+    def update_breath_observation(self, module_id, module_position, observation, now_ns):
+        return self._invoke('update_breath_observation',
+            {'module_id': module_id, 'module_position': module_position,
+             'observation': json_value(observation), 'now_ns': now_ns},
+            lambda: self.core.update_breath_observation(module_id, module_position, observation, now_ns),
+            now_ns)
+
     def confirm_delivery(self, message: Mapping[str, Any], now_ns: int):
         message_type = str(message.get("message_type", ""))
         validated = validate_message(message_type, message)
-        self._archive().append_l1(message_type, validated, now_ns)
+        try:
+            self._archive().append_l1(message_type, validated, now_ns)
+        except StoreError:
+            if self.core.schema_version in ('2.4', '2.5'):
+                return self._storage_failure(now_ns, method='confirm_delivery')
+            raise
         return self._invoke(
             "confirm_delivery",
             {"message": validated, "now_ns": now_ns},
@@ -249,7 +291,7 @@ class RecordingSessionCore:
         except StoreError:
             if method == "finish":
                 raise
-            return self._storage_failure(now_ns)
+            return self._storage_failure(now_ns, method=method)
         try:
             result = call()
         except Exception as error:
@@ -263,7 +305,7 @@ class RecordingSessionCore:
         except StoreError:
             if method == "finish":
                 raise
-            return self._storage_failure(now_ns, prior_result=result)
+            return self._storage_failure(now_ns, prior_result=result, method=method)
         return result
 
     def _record_completed(
@@ -328,7 +370,18 @@ class RecordingSessionCore:
             now_ns,
         )
 
-    def _storage_failure(self, now_ns: int, prior_result: Any | None = None):
+    def _storage_failure(
+        self, now_ns: int, prior_result: Any | None = None, *, method: str | None = None
+    ):
+        if self.core.schema_version == '2.5':
+            self.core.finish('STORAGE_APPEND_FAILED', now_ns)
+            raise StoreError('BOUNDED_CONTROL_NOT_COMMITTED')
+        if self.core.schema_version == '2.4':
+            self.core.finish('STORAGE_APPEND_FAILED', now_ns)
+            raise StoreError('TRAINING_FLOW_NOT_COMMITTED')
+        if method == "record_condition_training_exposure":
+            self.core.finish("STORAGE_APPEND_FAILED", now_ns)
+            raise StoreError("TRAINING_EXPOSURE_NOT_COMMITTED")
         if prior_result is not None and any(
             event.get("event_type") == "abort"
             for event in getattr(prior_result, "control_events", ())

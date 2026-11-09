@@ -25,6 +25,16 @@ class AssignmentBundle:
 
 
 @dataclass(frozen=True)
+class WilliamsAssignmentBundle(AssignmentBundle):
+    allocation_metadata: Mapping[str, Any] = field(kw_only=True)
+
+
+@dataclass(frozen=True)
+class PreparedWilliamsAssignmentBundle(WilliamsAssignmentBundle):
+    pre_measurement_receipt_id: str = field(kw_only=True)
+
+
+@dataclass(frozen=True)
 class OperatorRequest:
     request_id: str
     action: str
@@ -125,7 +135,7 @@ class SessionSnapshot:
             "cue_mode": self.cue_mode,
             "protocol_config_hash": self.protocol_config_hash,
         }
-        if self.schema_version == "2.2":
+        if self.schema_version in ("2.2", "2.5"):
             payload.update(
                 schema_version=self.schema_version,
                 breath_protocol_config_version=self.breath_protocol_config_version,
